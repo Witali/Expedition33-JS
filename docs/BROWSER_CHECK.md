@@ -189,3 +189,22 @@ compact version, including Verso's disabled skills. Clicking the narrower Slash
 card started its skill. No captured console errors or warnings. The shared
 renderer is used by both variants. The current ZIP is 13,143 bytes (169 free);
 syntax, decoder and archive checks passed.
+
+## Live GitHub Pages verification
+
+The user-authorized public release is available at
+https://witali.github.io/Expedition33-JS/ and
+https://witali.github.io/Expedition33-JS/compact/. Both returned HTTP 200 and
+matched their reviewed local HTML files byte for byte. Anonymous GitHub API
+access confirmed that Witali/Expedition33-JS is public.
+
+Pages workflow run 46954051494 completed successfully for commit
+5740063115e1c9256503357e9b2054772311d41f. The first run uploaded the artifact
+but could not discover its metadata; explicit contents/actions read permissions
+were added to the deployment job before the successful run.
+
+Opened both live versions in the built-in browser. E opened the detailed skill
+menu; in the packed compact game E then Q selected Fencing Fury and a Space
+QTE dealt 64 damage. No captured browser console errors or warnings. Returned
+the single retained game tab to the detailed public URL and closed the old
+local preview tab. Audible sound quality remains unverified as stated above.

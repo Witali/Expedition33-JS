@@ -1,6 +1,6 @@
 # Branch catalog
 
-Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known to this repository. Origin is a private GitHub backup. Remote heads were verified after the authorized push on this date; no unrelated fetch was performed.
+Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known to this repository. Origin is the public GitHub repository; GitHub Pages is configured for the game. Remote heads were verified after the authorized push on this date; no unrelated fetch was performed.
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
@@ -8,9 +8,9 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 | `codex/uniform-text-rendering` | Local | Retained | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
 | `main` | Local | Active | Current game, compact build and GitHub Pages workflow. |
 | `origin/codex/github-pages` | Remote-tracking | Integrated | Reviewed publication work, including PC bindings and compact hero menus; included in local main. |
-| `origin/codex/uniform-text-rendering` | Remote-tracking | Retained | Private backup of the reviewed visual, control and 13 KiB build improvements. |
-| `origin/main` | Remote-tracking | Active | Private GitHub backup of the reviewed main history. |
+| `origin/codex/uniform-text-rendering` | Remote-tracking | Retained | Public backup of the reviewed visual, control and 13 KiB build improvements. |
+| `origin/main` | Remote-tracking | Active | Public GitHub main branch containing the current game and Pages workflow. |
 
-Remote-tracking refs reflect the verified private backup on 2026-12-02. Future remote changes require a fresh snapshot.
+Remote-tracking refs reflect the verified public repository on 2026-12-02. Future remote changes require a fresh snapshot.
 
 Both task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus.
