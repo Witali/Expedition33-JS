@@ -11,8 +11,8 @@ Visually checked the normal HUD, centered battle notices, skill menus, victory
 and defeat screens. The text helper now draws complete strings using native
 Canvas letter spacing where supported, preserving whole-string alignment and
 kerning. The optional `THE PAINTRESS` caption below the glowing 33 is removed.
-The glowing number remains. The compact variant and original archives were
-not changed.
+The glowing number remains. This initially applied to the detailed variant; the compact follow-up below
+includes these changes too. Original archives are unchanged.
 
 ## Battle
 
@@ -80,3 +80,38 @@ The available browser interface does not provide an audio listening or
 loopback capture channel. Audible playback, volume, clipping and musical
 quality therefore remain unverified. No local soundtrack file was selected
 or uploaded.
+
+## Full cast and menu attachment follow-up
+
+Maelle, Verso, Lune and Renoir now share individually drawn facial features
+between battlefield figures and HUD portraits. Costumes and hair were compared
+with the [official model sheets](https://www.expedition33.com/post/cosplay-guides)
+and [official portraits](https://www.expedition33.com/overview/characters).
+Renoir carries a grounded cane; Verso's sword points outward instead of crossing
+his chest. Maelle's pelvis and thighs are rounded and closer together, with
+narrower lower legs. These remain small procedural 2D interpretations, not
+imported official models.
+
+Checked Verso's idle sword and Slash attack, all four idle faces, and the party
+status panels centered beneath their matching figures. Fan-menu connector dots
+now use the scene camera transform, individual model scale and idle bobbing;
+each dot sits on the acting hero's shoulder. Lune's card angles also keep
+neighboring action and skill names visible. Visually checked both actions and
+skills for Maelle, Verso and Lune. No captured console errors or warnings.
+
+## Generated compact build
+
+Loaded the actual packed compact/index.html through the loopback server in the
+built-in browser. Checked the shared models and status panels in landscape and
+portrait layouts, numeric skill selection, a perfect Maelle Fencing Fury QTE
+(64 damage), passing, potion use, timed X parries and counterattacks. Reached
+victory with five counterattacks after that skill; reached defeat in a separate
+run by leaving attacks undefended. The end-screen button/hidden controls and
+Enter restart restored normal battle actions. Repeated presses were used for
+functional defense checks, as in the detailed run.
+
+The compact sound button toggled off and on without captured console errors
+or warnings. Audible playback remains unverified for the same tooling reason
+described above. The actual ZIP was 13,268 bytes, with one root index.html;
+packing decoded to the same parsed program and ZIP extraction matched the HTML
+byte for byte. See BUILD.md for commands and size details.

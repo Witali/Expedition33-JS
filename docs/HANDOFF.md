@@ -63,3 +63,13 @@ Maintain `docs/BRANCHES.md` on main for branch changes. Future task worktrees
 belong under repository-root `.worktree/`, each on its own branch. Preserve
 unrelated changes. Reply to the user in Russian and communicate with other
 agents or Codex chats in English; do not message other chats without consent.
+
+## Development follow-up (2026-12-02)
+
+The recovered-state statements above describe the initial transfer. Subsequent
+user-authorized development is on codex/uniform-text-rendering: typography,
+controls, end screens, all four character figures/faces, status-panel placement
+and fan-menu attachments were revised. A generated compact build now shares
+these changes and meets the 13,312-byte ZIP target. See BUILD.md for its source
+ownership and build command, and BROWSER_CHECK.md for observed behavior. The
+original archives remain unchanged.
