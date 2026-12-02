@@ -4,7 +4,7 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
-| `codex/center-turn-labels` | Local | Active | Center the initiative title and battle caption above and below the turn-order diamonds. |
+| `codex/center-turn-labels` | Local | Active | Center initiative labels around the turn-order row and move allied weapons/casting to the characters' right hands. |
 | `codex/face-safe-menus` | Local | Integrated | Original-style action fans and parallel skill rows below faces, selection outline removal and Lune scale adjustment; integrated into main. |
 | `codex/github-pages` | Local | Integrated | PC combat bindings, compact menus beside all heroes and GitHub Pages deployment; integrated into main. |
 | `codex/uniform-text-rendering` | Local | Retained | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
