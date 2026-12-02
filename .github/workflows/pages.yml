@@ -42,6 +42,32 @@ jobs:
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
+      - name: Wait for the uploaded artifact to appear in the GitHub API
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const url = process.env.GITHUB_API_URL + '/repos/' + process.env.GITHUB_REPOSITORY
+            + '/actions/runs/' + process.env.GITHUB_RUN_ID + '/artifacts?per_page=100';
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+            'Cache-Control': 'no-cache'
+          };
+          for (let attempt = 0; attempt < 30; attempt++) {
+            const response = await fetch(url, { headers, signal: AbortSignal.timeout(10000) });
+            if (!response.ok) throw new Error('Artifact metadata HTTP ' + response.status);
+            const result = await response.json();
+            if (result.artifacts?.some(a => a.name === 'github-pages' && !a.expired)) {
+              console.log('Pages artifact is available for deployment.');
+              process.exit(0);
+            }
+            console.log('Waiting for Pages artifact metadata (' + (attempt + 1) + '/30)...');
+            await new Promise(resolve => setTimeout(resolve, 2000));
+          }
+          throw new Error('Uploaded Pages artifact did not become visible within one minute.');
+          NODE
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
