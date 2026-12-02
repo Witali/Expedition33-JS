@@ -29,3 +29,24 @@ Reviewed baseline: 2 commits,
 2 archive visits (including
 nested and historical occurrences). The review itself and branch catalog
 updates were checked separately before upload.
+
+## Public release review
+
+Date: 2026-12-02. The user explicitly authorized public repository visibility
+and GitHub Pages publication. Before changing visibility, reviewed all known
+local and remote branch history, commit messages, file versions, both original
+ZIPs and their extracted HTML, and decoded packed game programs. Standard Git
+author and committer attribution is retained under the user's standing rule.
+No unresolved personal-data or credential findings remained.
+
+The GitHub pre-publication snapshot had no issues, pull requests, comments,
+releases, Actions runs/artifacts or deployments; wiki and discussions were
+disabled. The recorded SSH clone URL is a Git transport address, not a contact
+email. Private recovery bundles and conversation exports are local and are not
+in the reviewed Git history. No player-selected audio files were added.
+
+The Pages artifact is restricted to the detailed and compact game HTML files,
+served at the site root and /compact/. Local credentials are used only in
+process memory for GitHub administration and are not written to the repository
+or website artifact. Future releases still require review of new outgoing
+content and history.
