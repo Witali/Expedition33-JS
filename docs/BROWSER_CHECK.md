@@ -39,15 +39,36 @@ Exercised Z, Space, V, B, N, X, C, Down, Escape and numeric skill shortcuts 2
 and 3, plus action buttons and fullscreen entry/exit. Inspected portrait and
 landscape desktop layouts. Physical touch controls were not tested.
 
-Two existing UI issues remain outside the requested visual fixes:
+Follow-up on the same date resolved the two control issues found in the first
+check:
 
-- The footer advertises Left/Right and 1-4 selection. Right, 4 in the skill
-  menu and 1 in the main menu did not perform that advertised action. Down
-  changed the selected skill. Source inspection shows Up/Down and Enter for
-  skill selection, with 1-3 executing skills directly; Up and Enter were not
-  separately exercised.
-- End screens retain the preceding action-button labels, such as Boost after
-  victory or Parry/Dodge after defeat. Restart still works.
+- Hints now match the current state: normal actions, skill selection,
+  defense, QTE or waiting. Skill buttons show the direct shortcuts 1-3.
+  Up/Down changed the selected skill, Enter executed it, Space resolved its
+  QTE, and Backspace returned to the main menu in the follow-up browser check.
+- Victory and defeat immediately replace the action controls with one enabled
+  `FIGHT AGAIN` button; the three unused action buttons are hidden and
+  disabled. The footer and canvas show restart instructions. Reached both
+  outcomes again through gameplay. Clicking the button after defeat and
+  pressing Enter after victory restored all four normal action buttons.
+  Pressing V on an end screen did not accidentally restart the battle.
+
+## Character visual follow-up
+
+Maelle and Lune now have connected torsos, hips and legs, fitted waists,
+narrower coat tails and more distinct footwear. Maelle uses a dark and violet
+uniform with short asymmetric tails, auburn ponytail and boots. Lune uses a
+charcoal coat with gold seam work, cropped trousers and bare feet. The party
+stands higher in the frame so the health panels no longer cover the feet.
+
+References viewed: [official character model sheets](https://www.expedition33.com/post/cosplay-guides)
+and a [Maelle gameplay screenshot](https://www.vaudevillegho.st/criticizing-expedition-33s-fencing-postures/).
+The demo retains its procedural Canvas rendering; no reference images were
+embedded or added as runtime dependencies.
+
+Visually checked idle figures, Maelle's attack, defense movement and Lune's
+Fire Rain with a successful Space QTE (69 damage). No errors or warnings
+appeared in the captured browser console during these checks.
 
 ## Sound
 
