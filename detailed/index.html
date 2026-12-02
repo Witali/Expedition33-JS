@@ -217,14 +217,14 @@ function drawBackHeroBody(ac,breath,ghost){
  path([-23,-120,-8,-125,9,-119,23,-113],'#c4a97199',.9);
  path([-20,-117,-14,-121,-9,-118,-14,-115,-20,-117],'#a08b5f88',.8);
  poly([25,-111,29,-110,30+sway,-60,27+sway,-58],'#b49a62');
- poly([-22,-116,-31,-103,-28,-82,-19,-77,-14,-101],'#202630',edge,1);
- ell(-23,-78,5,5,'#b9937e');
+ poly([22,-116,31,-103,28,-82,19,-77,14,-101],'#202630',edge,1);
+ ell(23,-78,5,5,'#b9937e');
  poly([-9,-131,5,-131,8,-121,-7,-120],'#c6a18a');drawCharacterHead(0,0,-145+breath);
  poly([-10,-125,-2,-121,8,-125,10,-119,-2,-116,-12,-121],'#252c34',edge,.7);
- g.save();g.translate(23,-108);g.rotate(ac*.2);
+ g.save();g.scale(-1,1);g.translate(23,-108);g.rotate(ac*.75);
  poly([-3,0,9,5,22,35,12,43,5,30,-7,15],'#242b31',edge,1);
  path([6,12,15,33],'#66527c88',2);ell(18,36,5,6,'#c7a28b');
- g.translate(20,36);g.rotate(.53+ac*.12);g.shadowBlur=ghost?0:16;g.shadowColor='#d4f4ff';
+ g.translate(20,36);g.rotate(-.18-ac*1.9);g.shadowBlur=ghost?0:16;g.shadowColor='#d4f4ff';
  poly([-4,6,0,-82,4,-101,6,-80,4,6],'#d6e6e7','#fff7d0',.8);path([1,-78,4,-96],'#ffffffba',1);
  path([-16,-3,15,-3],'#d4a56a',3);path([0,6,0,22],'#3b2831',5);ell(0,6,5,5,'#f1d08c');g.shadowBlur=0;g.restore();
 }
@@ -249,15 +249,15 @@ function drawLuneBody(cast,sway){
  poly([-25,-124,-9,-132,9,-128,29,-113,12,-109,-5,-117,-29,-111],'#2b3034','#baa471',1);
  path([-22,-120,-8,-126,10,-119,24,-113],'#ceaf6eaa',1);
  path([-5,-125,-8,-121,-4,-119,0,-123,4,-120,8,-122],'#ceaf6e88',.9);
- poly([-24,-116,-34,-100,-28,-79,-18,-76,-14,-100],'#1b242c',edge,.9);ell(-23,-77,5,5,'#283139');
+ poly([24,-116,34,-100,28,-79,18,-76,14,-100],'#1b242c',edge,.9);ell(23,-77,5,5,'#283139');
  poly([25,-112,29,-112,31+sway*.3,-63,28+sway*.3,-61],'#a99057');
- g.save();g.translate(24,-111);g.rotate(-.25-cast*.8);
+ g.save();g.scale(-1,1);g.translate(24,-111);g.rotate(-.25-cast*.8);
  poly([-4,0,8,6,22,32,17,41,10,28,-7,14],'#b99b84','#d0b18c99',.8);
  path([-2,7,10,14],'#bfa76f',4);path([9,20,15,29],'#786f6599',.8);ell(20,36,5,5,'#b99b84');
  glow(30,-9,34+cast*45,cast?'#80f7c985':'#79d9ce34');ell(30,-9,5+cast*6,5+cast*6,'#a7ebcd');g.restore();
  poly([-8,-133,5,-133,9,-123,-10,-122],'#bd9f87');drawCharacterHead(2,0,-148);
 }
-function drawVersoBody(sway){
+function drawVersoBody(sway,ac){
  const edge='#a8a28e88';
  // Heavy boots, layered coat and purple sash follow the official expedition outfit.
  poly([-22,-79,-3,-77,-6,-45,-9,-14,-25,-13,-26,-45],'#232932',edge,.8);
@@ -278,11 +278,11 @@ function drawVersoBody(sway){
  // Broken tufts suggest the grey fur collar without a bright wireframe outline.
  poly([-27,-126,-21,-134,-16,-132,-11,-137,-5,-134,1,-136,7,-132,13,-134,20,-128,24,-124,18,-120,13,-123,8,-120,2,-125,-4,-121,-11,-126,-17,-122,-21,-125],'#aaa99e','#d0cbb76b',.6);
  poly([25,-114,29,-112,32+sway*.2,-64,28+sway*.2,-61],'#ab965e');
- poly([-27,-116,-38,-99,-29,-77,-19,-75,-16,-100],'#202832',edge,.9);
- path([-31,-93,-21,-87],'#6d666b',3);ell(-24,-75,5,5,'#252b31');
- g.save();g.translate(27,-114);g.rotate(-.08+Math.sin(T)*.08);
+ poly([27,-116,38,-99,29,-77,19,-75,16,-100],'#202832',edge,.9);
+ path([31,-93,21,-87],'#6d666b',3);ell(24,-75,5,5,'#252b31');
+ g.save();g.scale(-1,1);g.translate(27,-114);g.rotate(Math.sin(T)*.03+ac*.75);
  poly([-4,0,9,6,22,32,13,41,4,26,-9,10],'#282d36',edge,1);path([8,20,18,30],'#706b7388',3);
- ell(17,33,5,6,'#31343a');g.translate(17,33);g.rotate(.4);
+ ell(17,33,5,6,'#31343a');g.translate(17,33);g.rotate(-.18-ac*1.9);
  g.shadowColor='#b8d9e8';g.shadowBlur=4;
  poly([-5,8,-5,-81,0,-110,7,-87,6,8],'#8cabb9','#c7dce1',.9);poly([-1,-89,0,-105,3,-87,2,7,-1,7],'#4c6472');
  path([-16,7,17,7],'#b5a06d',3);path([1,10,1,25],'#26202b',5);ell(1,26,3,3,'#a99568');g.shadowBlur=0;g.restore();
@@ -290,10 +290,10 @@ function drawVersoBody(sway){
 }
 function drawBackAlly(x,y,mage){
  g.save();g.translate(x-cl((dodging-T)/.55,0,1)*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
- if(attack?.hero===(mage?2:1))g.translate(Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI)*44,-7);
+ const ac=attack?.hero===(mage?2:1)?Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI):0;g.translate(ac*44,-ac*7);
  const w=Math.sin(T*1.5+(mage?1:0))*4,cast=mage&&attack?.hero===2?Math.sin(cl((T-attack.start)/1.04,0,1)*Math.PI):0;
  ell(0,0,48,9,'#04081099');glow(0,-96,85,mage?'#55b9ae19':'#cae4f418');
- if(mage)drawLuneBody(cast,w);else drawVersoBody(w);
+ if(mage)drawLuneBody(cast,w);else drawVersoBody(w,ac);
  g.restore();
 }
 
@@ -402,10 +402,11 @@ function fanMenu(){
  }
 }
 function hud(){const sky=g.createLinearGradient(0,0,0,123);sky.addColorStop(0,'#061018e8');sky.addColorStop(1,'#07111804');g.fillStyle=sky;g.fillRect(0,0,960,124);
- txt('CLAIR OBSCUR',28,31,13,'#d8c9b3','left','Georgia',2);txt('EXPEDITION',28,58,17,'#ecd8b4','left','Georgia',1.4);txt('33',28,112,57,'#f1dab2','left','Georgia');txt('EXPEDITION VS RENOIR',182,86,13,'#b9a699','left','Georgia',1);
+ txt('CLAIR OBSCUR',28,31,13,'#d8c9b3','left','Georgia',2);txt('EXPEDITION',28,58,17,'#ecd8b4','left','Georgia',1.4);txt('33',28,112,57,'#f1dab2','left','Georgia');
  txt('RENOIR',910,40,26,'#f3ddc0','right','Georgia',3);txt('KEEPER OF THE CANVAS',910,59,10,'#a99d94','right','system-ui',1.6);bar(640,70,268,15,boss/3.6,'#ab5360');txt(boss+'/360 HP',905,102,11,'#e4d2bb','right','system-ui');if(bossGuard&&phase==='select')txt('✧ PARRY STANCE',697,119,12,'#aeeaf2','left','Georgia');
  // Visible initiative sequence; the enemy may act between two allied turns.
- txt('TURN ORDER',290,28,10,'#d9b884','left','system-ui',1.6);for(let i=0;i<6;i++){let who=order[(turnPointer+i)%6],x=297+i*42,y=60,col=who===3?'#ce7764':party[who].color;g.fillStyle=who===3?'#4b292a':'#1a2834';g.strokeStyle=i===0?'#f8db9e':'#9c8a7777';g.lineWidth=i===0?2.5:1;g.beginPath();g.moveTo(x,y-14);g.lineTo(x+12,y);g.lineTo(x,y+14);g.lineTo(x-12,y);g.closePath();g.fill();g.stroke();txt(who===3?'R':party[who].abbr,x,y+4,12,col,'center','Georgia')}
+ g.save();g.textBaseline='middle';txt('TURN ORDER',402,26,10,'#d9b884','center','system-ui',1.6);txt('EXPEDITION VS RENOIR',402,94,13,'#b9a699','center','Georgia',1);g.restore();
+ for(let i=0;i<6;i++){let who=order[(turnPointer+i)%6],x=297+i*42,y=60,col=who===3?'#ce7764':party[who].color;g.fillStyle=who===3?'#4b292a':'#1a2834';g.strokeStyle=i===0?'#f8db9e':'#9c8a7777';g.lineWidth=i===0?2.5:1;g.beginPath();g.moveTo(x,y-14);g.lineTo(x+12,y);g.lineTo(x,y+14);g.lineTo(x-12,y);g.closePath();g.fill();g.stroke();txt(who===3?'R':party[who].abbr,x,y+4,12,col,'center','Georgia')}
  // Each panel stays centered below its hero's resting position in the scene.
  for(let i=0;i<3;i++){let p=party[i],x=475+(heroX[i]-475)*1.12-82,y=306+(heroY[i]-306)*1.12+12,on=phase==='select'&&actor===i,dead=p.hp<=0;g.globalAlpha=dead?.36:1;g.fillStyle=on?'#2b2e33e9':'#111822df';g.fillRect(x,y,164,65);g.strokeStyle=on?'#ecd49e':'#8a7e6b66';g.lineWidth=on?1.6:1;g.strokeRect(x+.5,y+.5,163,64);g.save();g.beginPath();g.arc(x+27,y+25,18,0,TAU);g.clip();g.fillStyle='#242c34';g.fillRect(x+7,y+4,39,43);drawCharacterHead(i,x+27,y+26,.68);g.restore();txt(p.name,x+45,y+22,14,'#e8d7bf','left','Georgia');bar(x+44,y+30,108,9,p.hp/p.max*100,p.color);txt(`${p.hp}/${p.max}`,x+45,y+53,10,'#ccbfb1','left','system-ui');for(let j=0;j<Math.min(p.ap,9);j++){let xx=x+82+j*8;poly([xx,y+52,xx+3,y+48,xx+6,y+52,xx+3,y+56],'#93badd')}if(dead)txt('DOWN',x+99,y+42,13,'#e7a1a4','center','system-ui');g.globalAlpha=1}
  if(phase==='select')fanMenu();else menuHits.length=0;
