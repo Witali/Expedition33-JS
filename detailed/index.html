@@ -338,6 +338,7 @@ function drawParticles(dt){for(let i=particles.length-1;i>=0;i--){let p=particle
 for(let i=textFX.length-1;i>=0;i--){let a=textFX[i];a.life-=dt;if(a.life<=0){textFX.splice(i,1);continue}a.y-=dt*32;g.globalAlpha=Math.min(1,a.life*2);g.shadowBlur=9;g.shadowColor='#1c1e24';txt(a.s,a.x,a.y,a.sz,a.col,'center','system-ui');g.shadowBlur=0}g.globalAlpha=1}
 function bar(x,y,w,h,p,col){g.fillStyle='#091017dd';g.fillRect(x,y,w,h);g.fillStyle='#41373b';g.fillRect(x+2,y+2,w-4,h-4);let gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,col);gr.addColorStop(1,'#e9d6b0');g.fillStyle=gr;g.fillRect(x+2,y+2,(w-4)*cl(p/100,0,1),h-4);g.strokeStyle='#baaa8d8e';g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1)}
 function getImpact(){return phase==='enemy'?enemySeq?.hits[enemySeq.index]:null}
+function prepareEnemyHit(){const h=getImpact();if(!h)return;const alive=live();h.targets=enemySeq.aoe?alive:h.targets.filter(i=>alive.includes(i));if(!h.targets.length&&alive.length)h.targets=[alive[(enemyCount+enemySeq.index)%alive.length]]}
 let itemCount=3,baseGuard=0,selectedSkill=0;
 const live=()=>party.map((p,i)=>p.hp>0?i:-1).filter(i=>i>=0),allDead=()=>party.every(p=>p.hp<=0);
 const heroX=[312,158,498],heroY=[435,425,425];
@@ -373,7 +374,7 @@ function updateBattle(){if(over)return;
  if(phase==='playerAnim'&&attack&&!attack.resolved&&T>=attack.impact){if(attack.type==='skill'){phase='qte';hitAt=T+.75;qteEnd=hitAt+.15;message('PRESS SPACE AT THE FLASH','#ffe6be');tone(500,.2,'sine',.045,1.5);updateControls()}else resolvePlayer()}
  if(phase==='qte'&&T>qteEnd&&attack&&!attack.resolved)resolvePlayer(false);
  if(phase==='enemy'&&enemySeq){const h=getImpact();if(!h)return;if(!h.swish&&T>=h.at-.28){h.swish=true;air(enemySeq.aoe?1.6:1.1)}if(!h.done&&T>=h.at+.12)resolveEnemyHit(h);
- if(h.done&&T>=h.at+.48){enemySeq.index++;if(enemySeq.index>=enemySeq.hits.length){if(enemySeq.allParry&&!over){let n=27+live().length*13;bossDamage(n,755);message('PARTY COUNTERATTACK!','#a9efff');clang(1.25);combo++;}if(!over)goTransition(1)}else {message('NEXT STRIKE!','#e4d6c0');tone(260,.16,'triangle',.02,1.25)}}}}
+ if(h.done&&T>=h.at+.48){enemySeq.index++;if(enemySeq.index>=enemySeq.hits.length){if(enemySeq.allParry&&!over){let n=27+live().length*13;bossDamage(n,755);message('PARTY COUNTERATTACK!','#a9efff');clang(1.25);combo++;}if(!over)goTransition(1)}else {prepareEnemyHit();message('NEXT STRIKE!','#e4d6c0');tone(260,.16,'triangle',.02,1.25)}}}}
 function useSlot(index){if(over){restart();return}if(phase==='qte'){if(index===0)hitQTE();return}if(phase==='enemy'){if(index===1)defend('parry');if(index===2)defend('dodge');return}if(phase!=='select')return;
  if(menu==='skills'){if(index===3){menu='main';menuSince=T;updateControls();return}let sk=skills[actor][index];if(sk)startPlayerMove('skill',sk);return}
  if(index===0)startPlayerMove('attack');else if(index===1){menu='skills';menuSince=T;updateControls()}else if(index===2)startPlayerMove('item');else if(index===3)startPlayerMove('skip')}

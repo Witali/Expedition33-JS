@@ -299,3 +299,23 @@ No captured console errors or warnings. Syntax, decoder and ZIP checks passed:
 The detailed scenery always draws its two floating islands. The generated
 compact scenery omits them under the existing size-saving policy; switching
 between the two preview URLs explains the observed change in background.
+
+## Living targets during enemy combos
+
+Before each subsequent combo strike starts its wind-up, area targets are
+refreshed from the living party and a defeated single target is replaced with
+a survivor. The current telegraphed strike is not redirected mid-wind-up.
+This also prevents later parries awarding AP to heroes who fell earlier in
+the same combo.
+
+Four Node regression checks cover death during an area combo, a stale single
+target, parry AP for survivors and immediate defeat when nobody survives.
+Three checks fail against the preceding source and all four pass after the
+fix. Run them with npm test.
+
+Reproduced the case through normal controls in the packed compact browser
+game: passed Maelle and Verso, used potions on Lune and then Maelle, and let
+the fourth enemy combo hit. After Verso and Lune fell on its second strike,
+the third strike displayed TARGET: MAELLE and only her target ring; both
+defeated heroes remained at 0 HP. No captured console errors or warnings.
+Syntax, decoder and ZIP checks passed: 13,038 bytes, with 274 bytes remaining.
