@@ -4,12 +4,13 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
-| `codex/living-combo-targets` | Local | Active | Refresh Renoir's combo targets before each strike so defeated heroes are excluded. |
+| `codex/living-combo-targets` | Local | Integrated | Refresh Renoir's combo targets before each strike so defeated heroes are excluded; regression checks included and integrated into main. |
 | `codex/center-turn-labels` | Local | Integrated | Centered initiative labels, right-handed allied poses and animated forward sword swings; integrated into main. |
 | `codex/face-safe-menus` | Local | Integrated | Original-style action fans and parallel skill rows below faces, selection outline removal and Lune scale adjustment; integrated into main. |
 | `codex/github-pages` | Local | Integrated | PC combat bindings, compact menus beside all heroes and GitHub Pages deployment; integrated into main. |
 | `codex/uniform-text-rendering` | Local | Retained | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
 | `main` | Local | Active | Current game, compact build and GitHub Pages workflow. |
+| `origin/codex/living-combo-targets` | Remote-tracking | Integrated | Reviewed living-target fix and battle regression checks; included in main. |
 | `origin/codex/center-turn-labels` | Remote-tracking | Integrated | Reviewed centered labels and right-handed poses/sword swings; included in main. |
 | `origin/codex/face-safe-menus` | Remote-tracking | Integrated | Reviewed menu layout, selection outline removal and Lune scale adjustment; included in main. |
 | `origin/codex/github-pages` | Remote-tracking | Integrated | Reviewed publication work, including PC bindings and compact hero menus; included in local main. |
@@ -18,4 +19,4 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 Remote-tracking refs reflect the verified public repository on 2026-12-02. Future remote changes require a fresh snapshot.
 
-The four earlier task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus. The turn-label branch also includes the later right-handed poses and sword swings. The living-combo-targets branch is active locally and has not been pushed in this snapshot.
+All five task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus. The turn-label branch also includes the later right-handed poses and sword swings. The living-combo-targets branch contains the enemy combo correction and regression checks.
