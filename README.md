@@ -19,19 +19,21 @@ also load a soundtrack file selected locally by the player.
 
 | Situation | Controls |
 | --- | --- |
-| Hero turn | Z / Space: attack; V: skills; B: potion; N: pass |
-| Skills | Up / Down: select; Enter: use; 1–3: use directly; Esc / Backspace: back |
-| Enemy attack | X: parry; C: dodge |
-| Attack QTE | Z / Space at the shrinking ring |
+| Hero turn | F: attack; E: skills; W: potion; Tab: pass |
+| Skills | Q / W / E: use slots; Up / Down: select; Enter: use; Esc / Backspace: back |
+| Enemy attack | E: parry; Q: dodge |
+| Attack QTE | Space at the shrinking ring |
 | End screen | R / Enter or Fight Again |
 
 The on-screen action buttons and fan-shaped menu also accept pointer input.
+The implemented combat actions use the original PC defaults, including the
+context-dependent Q/W/E skill slots and E parry / Q dodge.
 
 ## Source and compact build
 
 The detailed HTML owns shared models, battle rules and UI. The compact file is
 generated from that source with the recovered compact scenery/sound policy and
-a smaller color palette. Its current complete contest ZIP is **13,232 bytes**,
+a smaller color palette. Its current complete contest ZIP is **13,257 bytes**,
 within the **13,312-byte** target; that limit applies to the entire ZIP, not raw
 HTML. The recovered archives remain unchanged under original-archives/.
 

@@ -34,11 +34,11 @@ canvas,main:fullscreen canvas{width:100%;height:100%;aspect-ratio:auto;object-fi
 <div class="topline"><div class="brand">CLAIR OBSCUR <b>· 33</b></div><div class="mini"><span class="tagline">REACTIVE TURN-BASED COMBAT · FAN DEMO</span><button title="Music" class="headbtn" id="sound">♫ EVERY STEP</button><button title="Load soundtrack" class="headbtn" id="music">♪ LOAD MUSIC</button><input id="musicfile" type="file" accept="audio/*" hidden><button title="Fullscreen" class="headbtn" id="full">⛶ FULLSCREEN</button></div></div>
 <div class="frame"><canvas id="screen" width="960" height="540" tabindex="0" aria-label="Turn-based battle: choose an action on a hero turn; parry or dodge during enemy attacks"></canvas></div>
 <div class="controls">
-<button data-slot="0">⚔ ATTACK<small>Z / SPACE</small></button>
-<button data-slot="1">✦ SKILLS<small>V</small></button>
-<button data-slot="2">✚ ITEM<small>B</small></button>
-<button data-slot="3">⤳ PASS<small>N</small></button>
-</div><div class="foot"><span class="controlhint">Z / Space — attack · V — skills · B — potion · N — pass.</span><button id="restart">↻ RESTART</button></div>
+<button data-slot="0">⚔ ATTACK<small>F</small></button>
+<button data-slot="1">✦ SKILLS<small>E</small></button>
+<button data-slot="2">✚ ITEM<small>W</small></button>
+<button data-slot="3">⤳ PASS<small>TAB</small></button>
+</div><div class="foot"><span class="controlhint">F — attack · E — skills · W — potion · Tab — pass.</span><button id="restart">↻ RESTART</button></div>
 </main><!-- Original music based on user-provided humming; no copyrighted soundtrack embedded. -->
 <script>
 (()=>{'use strict';
@@ -371,15 +371,15 @@ function resolveEnemyHit(h){h.done=true;if(h.defended){if(h.defended==='parry')s
  enemySeq.allParry=false;for(const i of h.targets)hurtHero(i,18+(enemyCount%3)*3);if(over)return;message(h.targets.length>1?'ENTIRE PARTY HIT!':'HIT!','#ffb1a6');tone(100,.38,'sawtooth',.08,.35)}
 function updateBattle(){if(over)return;
  if(phase==='transition'&&T>=changeAt){nextTurn();return}
- if(phase==='playerAnim'&&attack&&!attack.resolved&&T>=attack.impact){if(attack.type==='skill'){phase='qte';hitAt=T+.75;qteEnd=hitAt+.15;message('PRESS Z / SPACE AT THE FLASH','#ffe6be');tone(500,.2,'sine',.045,1.5);updateControls()}else resolvePlayer()}
+ if(phase==='playerAnim'&&attack&&!attack.resolved&&T>=attack.impact){if(attack.type==='skill'){phase='qte';hitAt=T+.75;qteEnd=hitAt+.15;message('PRESS SPACE AT THE FLASH','#ffe6be');tone(500,.2,'sine',.045,1.5);updateControls()}else resolvePlayer()}
  if(phase==='qte'&&T>qteEnd&&attack&&!attack.resolved)resolvePlayer(false);
  if(phase==='enemy'&&enemySeq){const h=getImpact();if(!h)return;if(!h.swish&&T>=h.at-.28){h.swish=true;air(enemySeq.aoe?1.6:1.1)}if(!h.done&&T>=h.at+.12)resolveEnemyHit(h);
  if(h.done&&T>=h.at+.48){enemySeq.index++;if(enemySeq.index>=enemySeq.hits.length){if(enemySeq.allParry&&!over){let n=27+live().length*13;bossDamage(n,755);message('PARTY COUNTERATTACK!','#a9efff');clang(1.25);combo++;}if(!over)goTransition(1)}else {message('NEXT STRIKE!','#e4d6c0');tone(260,.16,'triangle',.02,1.25)}}}}
 function useSlot(index){if(over){restart();return}if(phase==='qte'){if(index===0)hitQTE();return}if(phase==='enemy'){if(index===1)defend('parry');if(index===2)defend('dodge');return}if(phase!=='select')return;
  if(menu==='skills'){if(index===3){menu='main';menuSince=T;updateControls();return}let sk=skills[actor][index];if(sk)startPlayerMove('skill',sk);return}
  if(index===0)startPlayerMove('attack');else if(index===1){menu='skills';menuSince=T;updateControls()}else if(index===2)startPlayerMove('item');else if(index===3)startPlayerMove('skip')}
-function updateControls(){const labels=over?[['↻ FIGHT AGAIN','R / ENTER']]:phase==='enemy'?[['⏳','ENEMY TURN'],['✧ PARRY','X · PRECISE TIMING'],['↝ DODGE','C · LONGER WINDOW'],['⚔','GET READY']]:phase==='qte'?[['✦ BOOST','Z / SPACE · AT FLASH'],['',''],['',''],['','']]:phase==='select'&&menu==='skills'?skills[actor].map((s,i)=>['✦ '+s[0],(i+1)+' · '+s[1]+' AP']).concat([['↶ BACK','ESC / BACKSPACE']]):[['⚔ ATTACK','Z / SPACE · +1 AP'],['✦ SKILLS','V · OPEN MENU'],['✚ POTION','B · '+itemCount+' LEFT'],['⤳ PASS','N · +1 AP']];
- document.querySelector('.controlhint').textContent=over?'R / Enter / Z / Space — fight again · Click or tap the battlefield to restart.':phase==='enemy'?'X — parry · C — dodge · Defend when the target ring closes.':phase==='qte'?'Z / Space — boost at the flash.':phase==='select'&&menu==='skills'?'↑ / ↓ — select skill · Enter — use selected · 1–3 — use directly · Esc / Backspace — back.':phase==='select'?'Z / Space — attack · V — skills · B — potion · N — pass.':'Resolving action — wait for the next turn.';
+function updateControls(){const labels=over?[['↻ FIGHT AGAIN','R / ENTER']]:phase==='enemy'?[['⏳','ENEMY TURN'],['✧ PARRY','E · PRECISE TIMING'],['↝ DODGE','Q · LONGER WINDOW'],['⚔','GET READY']]:phase==='qte'?[['✦ BOOST','SPACE · AT FLASH'],['',''],['',''],['','']]:phase==='select'&&menu==='skills'?skills[actor].map((s,i)=>['✦ '+s[0],'QWE'[i]+' · '+s[1]+' AP']).concat([['↶ BACK','ESC / BACKSPACE']]):[['⚔ ATTACK','F · +1 AP'],['✦ SKILLS','E · OPEN MENU'],['✚ POTION','W · '+itemCount+' LEFT'],['⤳ PASS','TAB · +1 AP']];
+ document.querySelector('.controlhint').textContent=over?'R / Enter — fight again · Click or tap the battlefield to restart.':phase==='enemy'?'E — parry · Q — dodge · Defend when the target ring closes.':phase==='qte'?'Space — boost at the flash.':phase==='select'&&menu==='skills'?'Q / W / E — use skill · ↑ / ↓ — select · Enter — use selected · Esc / Backspace — back.':phase==='select'?'F — attack · E — skills · W — potion · Tab — pass.':'Resolving action — wait for the next turn.';
  document.querySelectorAll('[data-slot]').forEach((b,i)=>{let label=labels[i]||['',''];const html=label[0]+'<small>'+label[1]+'</small>';if(b.innerHTML!==html)b.innerHTML=html;b.hidden=!!over&&i!==0;b.disabled=over?i!==0:phase!=='select'&&!(phase==='enemy'&&[1,2].includes(i))&&!(phase==='qte'&&i===0);if(phase==='select'&&menu==='skills'&&i<3)b.disabled=party[actor].ap<skills[actor][i][1];b.classList.toggle('active',(!!over&&i===0)||(phase==='enemy'&&i===1)||(phase==='qte'&&i===0)||(phase==='select'&&menu==='skills'&&i===selectedSkill))})}
 function swordEffects(){if(attack&&(phase==='playerAnim'||phase==='qte'||phase==='transition')&&T-attack.start<1.15){const d=T-attack.start,q=cl(d/.72,0,1),s=Math.sin(q*Math.PI),x=740,y=277;
  g.save();g.globalCompositeOperation='screen';if(attack.type==='skill'&&attack.hero===2){let x2=510+q*235,y2=321-Math.sin(q*Math.PI)*94;glow(x2,y2,48+24*s,'#6feddd95');g.shadowBlur=21;g.shadowColor='#95e3f1';path([503,319,x2,y2],'#89eddb',8*s+1);for(let i=0;i<7;i++){let a=T*4+i*TAU/7;ell(x2+Math.cos(a)*22*s,y2+Math.sin(a)*22*s,2.4,2.4,'#f5f1d0')} }
@@ -404,11 +404,11 @@ function fanMenu(){
  g.restore();ell(anchorX,anchorY,4,4,'#ffe3ad');
  const headX=heroX[actor]+shift[0],headY=Y[0]-27;
  txt((sk?'SKILLS':'ACTION')+' · '+n,headX,headY,12,'#e8d09c','left','Georgia',.6);
- const actions=[['ATTACK','NORMAL STRIKE · +1 AP'],['SKILLS','SPEND AP'],['ITEM','POTIONS LEFT: '+itemCount],['PASS TURN','END TURN · +1 AP']];
+ const actions=[['F · ATTACK','NORMAL STRIKE · +1 AP'],['E · SKILLS','SPEND AP'],['W · ITEM','POTIONS LEFT: '+itemCount],['TAB · PASS TURN','END TURN · +1 AP']];
  for(let i=0;i<4;i++){let x=heroX[actor]+shift[i],y=Y[i]-(actor===2?i*5:0),a=angles[i];
   g.save();g.globalAlpha=appear;
   if(sk){let back=i===3,s=back?null:skills[actor][i],ready=back||party[actor].ap>=s[1];
-   fanCard(x,y,w,h,back?'↶ BACK':s[0],back?'RETURN TO ACTIONS':s[3],back?null:s[1],i,back?'main3':'skill'+i,ready&&!back&&i===selectedSkill,a);
+   fanCard(x,y,w,h,back?'↶ BACK':'QWE'[i]+' · '+s[0],back?'RETURN TO ACTIONS':s[3],back?null:s[1],i,back?'main3':'skill'+i,ready&&!back&&i===selectedSkill,a);
    if(!ready){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#07111b96';g.fillRect(6,5,w-12,h-9);g.restore()}
   }else{fanCard(x,y,w,h,actions[i][0],actions[i][1],null,i,'main'+i,i===0,a)}
   g.restore();
@@ -423,7 +423,7 @@ function hud(){const sky=g.createLinearGradient(0,0,0,123);sky.addColorStop(0,'#
  for(let i=0;i<3;i++){let p=party[i],x=475+(heroX[i]-475)*1.12-82,y=306+(heroY[i]-306)*1.12+12,on=phase==='select'&&actor===i,dead=p.hp<=0;g.globalAlpha=dead?.36:1;g.fillStyle=on?'#2b2e33e9':'#111822df';g.fillRect(x,y,164,65);g.strokeStyle=on?'#ecd49e':'#8a7e6b66';g.lineWidth=on?1.6:1;g.strokeRect(x+.5,y+.5,163,64);g.save();g.beginPath();g.arc(x+27,y+25,18,0,TAU);g.clip();g.fillStyle='#242c34';g.fillRect(x+7,y+4,39,43);drawCharacterHead(i,x+27,y+26,.68);g.restore();txt(p.name,x+45,y+22,14,'#e8d7bf','left','Georgia');bar(x+44,y+30,108,9,p.hp/p.max*100,p.color);txt(`${p.hp}/${p.max}`,x+45,y+53,10,'#ccbfb1','left','system-ui');for(let j=0;j<Math.min(p.ap,9);j++){let xx=x+82+j*8;poly([xx,y+52,xx+3,y+48,xx+6,y+52,xx+3,y+56],'#93badd')}if(dead)txt('DOWN',x+99,y+42,13,'#e7a1a4','center','system-ui');g.globalAlpha=1}
  if(phase==='select')fanMenu();else menuHits.length=0;
  if(phase==='enemy'){let h=getImpact();if(h){let all=h.targets.length>1;g.fillStyle='#090c14b8';g.fillRect(340,124,320,60);txt('RENOIR’S TURN · STRIKE '+(enemySeq.index+1)+'/'+enemySeq.hits.length,500,147,17,'#ffe0be','center','Georgia');txt(all?'TARGET: ENTIRE PARTY':'TARGET: '+party[h.targets[0]].name,500,170,12,'#c9d0d3','center','system-ui');if(h.defended)txt(h.defended==='parry'?'✧ PARRIED':'↝ DODGE',495,210,19,'#9ce9eb','center','Georgia')}}
- if(phase==='qte'){const d=hitAt-T,u=cl(1-d/.75,0,1),radius=13+78*(1-u);g.save();g.strokeStyle=Math.abs(d)<.18?'#f8ffff':'#ffe3a7';g.lineWidth=4;g.shadowBlur=20;g.shadowColor='#fff4a4';g.beginPath();g.arc(742,268,radius,0,TAU);g.stroke();g.restore();txt('QTE · Z / SPACE',741,198,16,'#ffe9c9','center','Georgia');txt('TIME IT AS THE RING SHRINKS',741,219,10,'#ffdea1','center','system-ui')}
+ if(phase==='qte'){const d=hitAt-T,u=cl(1-d/.75,0,1),radius=13+78*(1-u);g.save();g.strokeStyle=Math.abs(d)<.18?'#f8ffff':'#ffe3a7';g.lineWidth=4;g.shadowBlur=20;g.shadowColor='#fff4a4';g.beginPath();g.arc(742,268,radius,0,TAU);g.stroke();g.restore();txt('QTE · SPACE',741,198,16,'#ffe9c9','center','Georgia');txt('TIME IT AS THE RING SHRINKS',741,219,10,'#ffdea1','center','system-ui')}
  if(phase==='transition')txt('NEXT TURN…',481,184,17,'#d5bd9e','center','Georgia',1.3);
  if(noticeUntil>T&&!over){g.globalAlpha=cl((noticeUntil-T)/.25,0,1);g.fillStyle='#070b11cc';g.fillRect(284,115,392,36);txt(notice,480,138,14,noticeTone,'center','Georgia',.3);g.globalAlpha=1}
  // Cinematic frame marks.
@@ -431,9 +431,15 @@ function hud(){const sky=g.createLinearGradient(0,0,0,123);sky.addColorStop(0,'#
 function endScreen(){if(!over)return;let alpha=cl((T-wonAt)/.6,0,1);g.fillStyle=`rgba(4,9,14,${alpha*.88})`;g.fillRect(0,0,960,540);glow(479,257,260,over==='victory'?'#f8cb7e36':'#aa40512b');txt('CLAIR OBSCUR · EXPEDITION 33',480,173,19,'#d3bb9b','center','Georgia',1.6);txt(over==='victory'?'EXPEDITION VICTORY':'THE EXPEDITION HAS FALLEN',480,266,38,over==='victory'?'#ffe2ab':'#dba8aa','center','Georgia',1.2);txt('Successful parries: '+goodParries+'   ·   Counterattacks: '+combo,480,306,16,'#cac1bd','center','Georgia');g.strokeStyle='#c8a878';g.strokeRect(330,343,300,50);txt('FIGHT AGAIN · R / ENTER',480,375,17,'#f0dabc','center','Georgia')}
 function frame(ms){let dt=last?Math.min(.036,(ms-last)/1e3):0;last=ms;T+=dt;shake=Math.max(0,shake-dt*37);flash=Math.max(0,flash-dt*1.2);parX=lerp(parX,mouseX,Math.min(1,dt*1.7));updateBattle();g.save();g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake*.6);g.translate(475,306);g.scale(1.12,1.12);g.translate(-475,-306);drawSky(parX*.95);ruins(parX);drawGround(parX);foreground(parX*.9);for(const f of debris){let x=f.x+Math.sin(T*f.spd+f.phase)*15+parX*4,y=f.y+Math.sin(T*.3+f.phase)*8;ell(x,y,f.r*.4,f.r*.7,'#f3d9a12c')}
  glow(335,343,90,'#f4c6990a');drawBackAlly(heroX[1],heroY[1],false);drawBackAlly(heroX[2],heroY[2],true);drawRenoir(744,436);drawBackHero(heroX[0],heroY[0]);swordEffects();drawParticles(dt);g.restore();hud();if(flash){g.fillStyle=`rgba(244,219,184,${flash*.32})`;g.fillRect(0,0,960,540)}endScreen();requestAnimationFrame(frame)}
-function inputKey(e){const k=e.key.toLowerCase(),direct={'z':0,' ':0,'v':1,'b':2,'n':3};if(over){if(['r','enter','z',' '].includes(k)){e.preventDefault();if(!e.repeat)restart()}return}if(k==='x'){if(phase==='enemy'){e.preventDefault();defend('parry')}return}if(k==='c'){if(phase==='enemy'){e.preventDefault();defend('dodge')}return}if(k==='escape'||k==='backspace'){if(menu==='skills'&&phase==='select'){e.preventDefault();menu='main';updateControls()}return}if(phase==='select'&&menu==='skills'&&['1','2','3'].includes(k)){e.preventDefault();useSlot(+k-1);return}
- if(k==='arrowup'||k==='arrowdown'){if(phase==='select'&&menu==='skills'){selectedSkill=(selectedSkill+(k==='arrowup'?2:1))%3;updateControls();e.preventDefault()}return}if(k==='enter'&&phase==='select'&&menu==='skills'){useSlot(selectedSkill);e.preventDefault();return}
- if(k in direct){e.preventDefault();if(!e.repeat)useSlot(direct[k])}}
+function inputKey(e){const k=(e.code?.startsWith('Key')?e.code.slice(3):e.key).toLowerCase();
+ if(over){if(['r','enter'].includes(k)){e.preventDefault();if(!e.repeat)restart()}return}
+ if(phase==='qte'){if(k===' '){e.preventDefault();if(!e.repeat)hitQTE()}return}
+ if(phase==='enemy'){if(k==='e'||k==='q'){e.preventDefault();defend(k==='e'?'parry':'dodge')}return}
+ if(k==='escape'||k==='backspace'){if(menu==='skills'&&phase==='select'){e.preventDefault();menu='main';updateControls()}return}
+ if(phase==='select'&&menu==='skills'){const slot='qwe'.indexOf(k);if(slot>=0){e.preventDefault();if(!e.repeat)useSlot(slot);return}}
+ if(k==='arrowup'||k==='arrowdown'){if(phase==='select'&&menu==='skills'){selectedSkill=(selectedSkill+(k==='arrowup'?2:1))%3;updateControls();e.preventDefault()}return}
+ if(k==='enter'&&phase==='select'&&menu==='skills'){useSlot(selectedSkill);e.preventDefault();return}
+ const direct={f:0,e:1,w:2,tab:3};if(k in direct){e.preventDefault();if(!e.repeat)useSlot(direct[k])}}
 window.addEventListener('keydown',inputKey);
 document.querySelectorAll('[data-slot]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();useSlot(+b.dataset.slot)}));
 function coord(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}c.addEventListener('pointermove',e=>{let [x]=coord(e);mouseX=cl((x/W-.5)*1.4,-.6,.6)});

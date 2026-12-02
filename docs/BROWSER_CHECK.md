@@ -130,3 +130,24 @@ browser. The compact console reported no errors or warnings. Syntax, packed
 program structure and ZIP extraction checks passed; the updated ZIP is 13,232
 bytes with 80 bytes remaining. This was a visual correction; the previously
 recorded battle checks were not repeated.
+
+## PC combat key bindings
+
+The active bindings now follow the original keyboard combat scheme: F attack,
+E skills/parry, W potion, Q dodge, Tab pass, Space QTE, and Q/W/E for skill
+slots. Arrow selection, Enter confirmation and Escape/Backspace return remain
+available. Letter controls use KeyboardEvent.code so their physical positions
+remain consistent across keyboard layouts; a non-Latin OS layout was not
+exercised in this browser check.
+
+Reference: the [firsthand PC keybind guide and game settings screenshot](https://primagames.com/tips/clair-obscur-expedition-33-complete-controls).
+Only actions implemented by this demo are mapped.
+
+Checked the detailed version: E opens skills, W selects Spark, Space gives a
+perfect QTE (38 damage); F performs a normal attack; E parries and Q dodges
+enemy strikes; W on the main menu spends one potion. In the packed compact
+version Q selects Fencing Fury (64 damage with Space), E selects Virtuose
+Stance (51 with Space), and five native Tab passes plus E parries reached
+victory. R restarted afterward. Repeated defense presses were used to test
+functionality rather than human timing difficulty. Button, fan-card, QTE and
+footer prompts were updated together.
