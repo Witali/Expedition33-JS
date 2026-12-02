@@ -4,6 +4,7 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
+| `codex/full-13k` | Local | Active | Refactor shared CSS, drawing and audio operations and package the complete detailed game within a 13,312-byte ZIP without feature reduction. |
 | `codex/living-combo-targets` | Local | Integrated | Refresh Renoir's combo targets before each strike so defeated heroes are excluded; regression checks included and integrated into main. |
 | `codex/center-turn-labels` | Local | Integrated | Centered initiative labels, right-handed allied poses and animated forward sword swings; integrated into main. |
 | `codex/face-safe-menus` | Local | Integrated | Original-style action fans and parallel skill rows below faces, selection outline removal and Lune scale adjustment; integrated into main. |
@@ -19,4 +20,4 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 Remote-tracking refs reflect the verified public repository on 2026-12-02. Future remote changes require a fresh snapshot.
 
-All five task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus. The turn-label branch also includes the later right-handed poses and sword swings. The living-combo-targets branch contains the enemy combo correction and regression checks.
+The five earlier task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus. The turn-label branch also includes the later right-handed poses and sword swings. The living-combo-targets branch contains the enemy combo correction and regression checks. The full-13k branch is active locally and has not been pushed in this snapshot.
