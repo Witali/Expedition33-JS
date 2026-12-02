@@ -178,3 +178,14 @@ the detailed browser version. Checked the packed compact version and clicked
 Lune's relocated Ice Lance card; it launched the expected skill and a Space
 QTE dealt 45 damage. No captured console errors or warnings. The complete ZIP
 is 13,094 bytes, with 218 bytes remaining; decoder and ZIP checks passed.
+
+## Content-sized fan cards
+
+Each fan card measures its title and subtitle using their actual fonts, adds
+text padding and any AP badge, and shrinks within the existing maximum width.
+The measured width also controls hit testing and the unaffordable-skill overlay.
+Visually checked short/long action and skill names plus AP badges in the packed
+compact version, including Verso's disabled skills. Clicking the narrower Slash
+card started its skill. No captured console errors or warnings. The shared
+renderer is used by both variants. The current ZIP is 13,143 bytes (169 free);
+syntax, decoder and archive checks passed.
