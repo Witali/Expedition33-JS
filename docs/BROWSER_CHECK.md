@@ -260,3 +260,13 @@ existing blue outline still depends on his active parry stance, not selection.
 Visually checked the detailed and packed compact opening screens without the
 selection oval. No captured console errors or warnings. Build, packed-program
 and ZIP checks passed: 13,004 bytes, with 308 bytes remaining.
+
+## Lune scale follow-up
+
+Increased Lune's uniform body scale from 0.99 to 1.08, matching Verso's scale
+while preserving her proportions and ground position. Inspected the detailed
+opening action and skill menus, plus the compact opening and Lune's own action
+and skill menus. Lune is now approximately Verso's height, neighboring faces
+remain visible, and status panels still sit under the corresponding heroes.
+No captured console errors or warnings. Syntax, packed-program structure and
+ZIP checks passed: 13,002 bytes, with 310 bytes remaining.

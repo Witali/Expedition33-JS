@@ -289,7 +289,7 @@ function drawVersoBody(sway){
  poly([-9,-136,7,-136,10,-124,-10,-123],'#b49780');drawCharacterHead(1,0,-151);
 }
 function drawBackAlly(x,y,mage){
- g.save();g.translate(x-cl((dodging-T)/.55,0,1)*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(mage?.99:1.08,mage?.99:1.08);
+ g.save();g.translate(x-cl((dodging-T)/.55,0,1)*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
  if(attack?.hero===(mage?2:1))g.translate(Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI)*44,-7);
  const w=Math.sin(T*1.5+(mage?1:0))*4,cast=mage&&attack?.hero===2?Math.sin(cl((T-attack.start)/1.04,0,1)*Math.PI):0;
  ell(0,0,48,9,'#04081099');glow(0,-96,85,mage?'#55b9ae19':'#cae4f418');
