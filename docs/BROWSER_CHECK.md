@@ -164,3 +164,17 @@ Clicked the reflected Ice Lance card directly on the compact canvas; the
 correct skill started and a Space QTE produced 45 damage. No captured console
 errors or warnings. The rebuilt complete ZIP is 13,293 bytes, with 19 bytes
 remaining. Packed-program and ZIP extraction checks passed.
+
+## Fan menus beside every hero
+
+The user superseded the mirrored-Lune layout: all three heroes now use a
+compact fan immediately to their right, including Lune between the party and
+Renoir. Connecting curves, shoulder dots and the duplicate action heading were
+removed. Card placement uses the hero's projected scene position and model
+scale; titles retain space before the AP badge.
+
+Visually checked actions for Maelle, Verso and Lune, plus the skill menu, in
+the detailed browser version. Checked the packed compact version and clicked
+Lune's relocated Ice Lance card; it launched the expected skill and a Space
+QTE dealt 45 damage. No captured console errors or warnings. The complete ZIP
+is 13,094 bytes, with 218 bytes remaining; decoder and ZIP checks passed.
