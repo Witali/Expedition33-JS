@@ -279,3 +279,23 @@ center at y=60. Visually checked both generated compact and detailed opening
 screens in the built-in browser; the labels form a centered stack with the
 turn-order diamonds. No captured console errors or warnings. Syntax, decoder
 and ZIP checks passed: 13,008 bytes, with 304 bytes remaining.
+
+## Right-handed allied poses and sword swings
+
+Moved Maelle's and Verso's sword arms and Lune's casting arm to their anatomical
+right, swapping the free arms accordingly. Their faces, clothing details and
+Renoir's already right-handed cane retain their orientation. Both swords lean
+toward the enemy at rest. Shoulder and wrist rotations now turn the blades
+through a forward slash during attacks; Verso's body lunge returns smoothly
+to its resting height.
+
+Inspected detailed idle poses and both sword attacks in the built-in browser:
+Maelle's normal attack dealt 19 damage and Verso's dealt 24. Lune's right-hand
+Ice Lance reached the QTE. Rechecked the final idle poses and moving blades in
+the detailed game, plus Maelle's forward slash in the packed compact build.
+No captured console errors or warnings. Syntax, decoder and ZIP checks passed:
+13,006 bytes, with 306 bytes remaining.
+
+The detailed scenery always draws its two floating islands. The generated
+compact scenery omits them under the existing size-saving policy; switching
+between the two preview URLs explains the observed change in background.
