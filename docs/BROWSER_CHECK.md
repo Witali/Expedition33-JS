@@ -115,3 +115,18 @@ or warnings. Audible playback remains unverified for the same tooling reason
 described above. The actual ZIP was 13,268 bytes, with one root index.html;
 packing decoded to the same parsed program and ZIP extraction matched the HTML
 byte for byte. See BUILD.md for commands and size details.
+
+## Maelle costume correction
+
+Compared the highlighted waist area with the official Maelle cosplay model
+sheet again. Removed the invented scalloped lower outline below the belt; the
+trouser area now continues without a separate jacket-hem border. The long
+side/back coat panels remain. The visible ponytail extension is omitted in the
+current front-facing battlefield figure and matching HUD portrait, with its
+stray highlight shortened to the hair outline.
+
+Visually checked the detailed and generated compact versions in the built-in
+browser. The compact console reported no errors or warnings. Syntax, packed
+program structure and ZIP extraction checks passed; the updated ZIP is 13,232
+bytes with 80 bytes remaining. This was a visual correction; the previously
+recorded battle checks were not repeated.

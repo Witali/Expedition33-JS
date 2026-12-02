@@ -178,7 +178,6 @@ function drawCharacterHead(id,x,y,size=1){
  const tone=[['#debca1','#b88974'],['#c8ab91','#95775f'],['#c6a78a','#987863'],['#cfb39c','#a08270']][id];
  // Hair volume, face planes and features are reused in the battle and HUD portraits.
  g.beginPath();g.moveTo(-13,-15);g.bezierCurveTo(-23,-28,3,-34,13,-22);g.bezierCurveTo(22,-14,13,4,20,19);g.lineTo(id===0?5:11,id===0?7:25);g.lineTo(-19,23);g.bezierCurveTo(-13,11,-23,0,-13,-15);g.closePath();g.fillStyle=hair;g.fill();
- if(id===0){g.beginPath();g.moveTo(-12,-18);g.bezierCurveTo(-28,-17,-16,14,-28,34);g.bezierCurveTo(-11,28,-10,3,-7,-13);g.closePath();g.fill();}
  const skin=g.createLinearGradient(-13,-8,15,7);skin.addColorStop(0,tone[1]);skin.addColorStop(.6,tone[0]);skin.addColorStop(1,tone[1]);
  ell(-10,3,3,5,skin);path([-11,1,-9,5],'#886d5c88',.7);
  g.beginPath();g.moveTo(-10,-13);g.bezierCurveTo(-4,-21,8,-19,11,-10);g.quadraticCurveTo(11,-5,15,0);g.lineTo(12,2);g.bezierCurveTo(13,8,9,14,male?2:1,17);g.quadraticCurveTo(male?-8:-6,16,-10,7);g.quadraticCurveTo(-13,-3,-10,-13);g.closePath();g.fillStyle=skin;g.fill();
@@ -190,8 +189,8 @@ function drawCharacterHead(id,x,y,size=1){
  if(old){path([-6,-13,5,-12],'#8d746555',.7);path([-7,-10,2,-9],'#8d746555',.6);path([-6,-2,-3,-.7],'#8d746577',.6);path([5,-1,6,4,4,7],'#8d746577',.7);}
  if(id===1)path([7,-1,6,3,8,6],'#87786d99',.7);
  if(id===0){for(let i=0;i<3;i++)ell(2+i*3,2+(i%2),.35,.35,'#966f5877');}
- // Individual fringes retain Maelle's ponytail, Lune's waves and the men's grey streaks.
- if(id===0){g.beginPath();g.moveTo(-13,-14);g.bezierCurveTo(-16,-29,7,-33,13,-18);g.bezierCurveTo(6,-20,1,-11,-9,-6);g.lineTo(-10,5);g.lineTo(-16,9);g.lineTo(-13,-14);g.closePath();g.fillStyle=hair;g.fill();path([-13,-19,-7,-24,4,-25,10,-20],'#b3754d88',1.2);path([-15,-8,-16,9,-23,27],'#a3613e88',1.1);ell(-15,-16,2,1.5,'#c2a578');}
+ // Maelle's ponytail is occluded in this front view; retain Lune's waves and the men's grey streaks.
+ if(id===0){g.beginPath();g.moveTo(-13,-14);g.bezierCurveTo(-16,-29,7,-33,13,-18);g.bezierCurveTo(6,-20,1,-11,-9,-6);g.lineTo(-10,5);g.lineTo(-16,9);g.lineTo(-13,-14);g.closePath();g.fillStyle=hair;g.fill();path([-13,-19,-7,-24,4,-25,10,-20],'#b3754d88',1.2);path([-15,-8,-14,4,-13,12],'#a3613e88',1.1);ell(-15,-16,2,1.5,'#c2a578');}
  else if(id===2){g.beginPath();g.moveTo(-17,-12);g.bezierCurveTo(-18,-28,8,-32,14,-17);g.bezierCurveTo(6,-25,4,-16,11,-6);g.lineTo(15,11);g.lineTo(19,20);g.lineTo(10,21);g.bezierCurveTo(7,10,10,-9,1,-18);g.bezierCurveTo(-8,-12,-7,8,-17,19);g.lineTo(-21,20);g.bezierCurveTo(-13,8,-20,0,-17,-12);g.closePath();g.fillStyle=hair;g.fill();path([-9,-19,-14,-10,-12,2,-18,14],'#4b566177',1);path([6,-21,12,-10,12,4,17,15],'#4b566166',1);}
  else{g.beginPath();g.moveTo(-15,-14);g.bezierCurveTo(-20,-29,6,-34,14,-20);g.lineTo(15,-10);g.bezierCurveTo(6,-18,-1,-23,-9,-13);g.lineTo(-13,-2);g.closePath();g.fillStyle=hair;g.fill();g.beginPath();g.moveTo(-13,-21);g.bezierCurveTo(-6,-29,8,-24,9,-18);g.bezierCurveTo(3,-23,-1,-16,-9,-9);g.strokeStyle=old?'#c5ceca':'#c0c9c6';g.lineWidth=old?1.7:3.3;g.stroke();path([-15,-18,-6,-24,3,-22],'#929fa499',1);}
  g.restore();
@@ -208,7 +207,8 @@ function drawBackHeroBody(ac,breath,ghost){
  g.fillStyle='#111821';g.strokeStyle='#a9a18c77';
  g.beginPath();g.moveTo(-18,-40);g.quadraticCurveTo(-22,-31,-18,-18);g.lineTo(-17,-6);g.lineTo(-21,-1);g.quadraticCurveTo(-11,2,-2,0);g.lineTo(-2,-3);g.lineTo(-7,-7);g.quadraticCurveTo(-7,-23,-5,-39);g.closePath();g.fill();g.stroke();
  g.beginPath();g.moveTo(1,-40);g.quadraticCurveTo(-1,-23,4,-8);g.lineTo(3,-2);g.quadraticCurveTo(12,1,23,0);g.lineTo(23,-3);g.lineTo(15,-7);g.quadraticCurveTo(17,-28,15,-41);g.closePath();g.fill();g.stroke();
- g.beginPath();g.moveTo(-15,-90);g.bezierCurveTo(-21,-87,-24,-80,-21,-71);g.lineTo(-18,-61);g.quadraticCurveTo(-10,-56,-3,-62);g.quadraticCurveTo(0,-65,3,-62);g.quadraticCurveTo(10,-57,18,-62);g.bezierCurveTo(23,-71,22,-81,16,-88);g.lineTo(12,-91);g.closePath();g.fillStyle='#282631';g.strokeStyle=edge;g.fill();g.stroke();
+ // The trousers continue below the belt; there is no separate scalloped jacket hem.
+ g.beginPath();g.moveTo(-15,-90);g.bezierCurveTo(-21,-87,-24,-80,-21,-71);g.lineTo(-18,-61);g.lineTo(18,-61);g.bezierCurveTo(23,-71,22,-81,16,-88);g.lineTo(12,-91);g.closePath();g.fillStyle='#20232e';g.fill();
  path([-18,-52,-3,-52],'#b7a06c88',1.4);path([3,-51,17,-52],'#b7c1bd66',1.3);
  const jacket=g.createLinearGradient(-22,-120,22,-83);jacket.addColorStop(0,'#37304b');jacket.addColorStop(.48,'#4e3b65');jacket.addColorStop(1,'#242733');
  poly([-24,-119,-7,-127,13,-121,25,-109,15,-91,17,-84,-17,-84,-16,-96,-28,-109],jacket,edge,1);
