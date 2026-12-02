@@ -18,3 +18,7 @@ Desktop.ini
 # Generated Python caches
 __pycache__/
 *.py[cod]
+
+# Local build dependencies and generated release archives
+/node_modules/
+/dist/
