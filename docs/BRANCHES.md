@@ -4,11 +4,11 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
-| `codex/face-safe-menus` | Local | Integrated | Action and skill fans raised and angled to keep neighboring faces visible; integrated into main. |
+| `codex/face-safe-menus` | Local | Integrated | Original-style action fans and parallel skill rows below faces, selection outline removal and Lune scale adjustment; integrated into main. |
 | `codex/github-pages` | Local | Integrated | PC combat bindings, compact menus beside all heroes and GitHub Pages deployment; integrated into main. |
 | `codex/uniform-text-rendering` | Local | Retained | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
 | `main` | Local | Active | Current game, compact build and GitHub Pages workflow. |
-| `origin/codex/face-safe-menus` | Remote-tracking | Integrated | Reviewed menu face-clearance change; included in main. |
+| `origin/codex/face-safe-menus` | Remote-tracking | Integrated | Reviewed menu layout, selection outline removal and Lune scale adjustment; included in main. |
 | `origin/codex/github-pages` | Remote-tracking | Integrated | Reviewed publication work, including PC bindings and compact hero menus; included in local main. |
 | `origin/codex/uniform-text-rendering` | Remote-tracking | Retained | Public backup of the reviewed visual, control and 13 KiB build improvements. |
 | `origin/main` | Remote-tracking | Active | Public GitHub main branch containing the current game and Pages workflow. |
