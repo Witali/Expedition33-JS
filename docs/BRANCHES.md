@@ -4,6 +4,7 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
+| `codex/github-pages` | Local | Active | Prepare the reviewed current game for a public repository and GitHub Pages deployment. |
 | `codex/uniform-text-rendering` | Local | Active | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
 | `main` | Local | Active | Recovered Expedition 33 JavaScript demo sources and the main line for future work. |
 | `origin/codex/uniform-text-rendering` | Remote-tracking | Active | Private backup of the reviewed visual, control and 13 KiB build improvements. |
