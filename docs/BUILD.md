@@ -15,14 +15,14 @@ Verified on 2026-12-02 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 17,136 |
-| Generated contest ZIP | 13,153 |
-| Remaining ZIP budget | 159 |
-| Same build with minification and ZIP only | 15,559 |
+| Generated compact HTML | 16,927 |
+| Generated contest ZIP | 13,002 |
+| Remaining ZIP budget | 310 |
+| Same build with minification and ZIP only | 15,368 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-c24920a859d9f6e8f43fbed1eec6009bf44f7a4f7a92a96c2cfaea85962e747e
+55f092918d409ff6acecbc4ff923e0759f4b2140207e2c56f584c575cfe41911
 
 ## Rebuild
 

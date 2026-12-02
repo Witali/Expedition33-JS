@@ -226,3 +226,47 @@ Clicked the repositioned Healing Light card on the compact canvas; it launched
 the correct skill, and a Space QTE was followed by 44 HP restored to each
 living hero. No captured console errors or warnings. Syntax, packed-program
 and ZIP checks passed. The current contest ZIP is 13,153 bytes (159 free).
+
+## Original-game menu layout follow-up
+
+This supersedes the raised, converging cards above. The original main menu
+shows three short Items / Skills / Attack strips spreading beside the hand;
+the skill menu uses parallel inclined rows. Skip Turn and Back are separate
+controls. Visual references: the [main-menu gameplay screenshot in this
+review](https://tvsonic.medium.com/clair-obscur-expedition-33-review-ef80ff7203ca)
+and the [official press screenshot of the skill menu](https://images.rpgsite.net/image/da49c9a1/142618/original/Clair-Obscur-Expedition-33_20241016_03.png).
+No reference images were added to the game or repository.
+
+The demo now uses three content-sized main cards in that order, fanning to the
+right below neighboring faces, and three parallel skill cards with AP costs.
+Pass and Back remain on the outer buttons and their Tab / Esc / Backspace
+bindings. Inspected both menus for Maelle, Verso and Lune in the detailed
+browser version: all neighboring faces remained visible. Clicking the top
+Item card reduced the potion count from three to two; clicking Verso's bottom
+Attack card dealt 24 damage, confirming the reordered pointer targets.
+
+Inspected the generated compact skill menu and clicked the first Fencing Fury
+card on the canvas. Space produced a perfect QTE for 64 damage (Renoir
+360 to 296 HP). No captured console errors or warnings. Syntax, packed-program
+structure and ZIP extraction checks passed. The complete ZIP is 13,087 bytes,
+leaving 225 bytes of the 13,312-byte budget.
+
+## Selection outline removal
+
+Removed the tall oval and its ground ring from all three hero selection
+markers. The active hero remains indicated by the status-panel border and
+action-menu position. Heroes currently have no shield mechanic; Renoir's
+existing blue outline still depends on his active parry stance, not selection.
+Visually checked the detailed and packed compact opening screens without the
+selection oval. No captured console errors or warnings. Build, packed-program
+and ZIP checks passed: 13,004 bytes, with 308 bytes remaining.
+
+## Lune scale follow-up
+
+Increased Lune's uniform body scale from 0.99 to 1.08, matching Verso's scale
+while preserving her proportions and ground position. Inspected the detailed
+opening action and skill menus, plus the compact opening and Lune's own action
+and skill menus. Lune is now approximately Verso's height, neighboring faces
+remain visible, and status panels still sit under the corresponding heroes.
+No captured console errors or warnings. Syntax, packed-program structure and
+ZIP checks passed: 13,002 bytes, with 310 bytes remaining.
