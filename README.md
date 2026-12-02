@@ -26,6 +26,8 @@ also load a soundtrack file selected locally by the player.
 | End screen | R / Enter or Fight Again |
 
 The on-screen action buttons and fan-shaped menu also accept pointer input.
+The three main actions fan out beside the hero below face level; skill cards
+use parallel rows. Pass and Back remain on the outer controls.
 The implemented combat actions use the original PC defaults, including the
 context-dependent Q/W/E skill slots and E parry / Q dodge.
 
@@ -33,7 +35,7 @@ context-dependent Q/W/E skill slots and E parry / Q dodge.
 
 The detailed HTML owns shared models, battle rules and UI. The compact file is
 generated from that source with the recovered compact scenery/sound policy and
-a smaller color palette. Its current complete contest ZIP is **13,153 bytes**,
+a smaller color palette. Its current complete contest ZIP is **13,087 bytes**,
 within the **13,312-byte** target; that limit applies to the entire ZIP, not raw
 HTML. The recovered archives remain unchanged under original-archives/.
 
