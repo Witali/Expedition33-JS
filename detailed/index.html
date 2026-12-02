@@ -111,7 +111,12 @@ function clang(s=1){if(!soundOn)return;initAudio();if(!audio)return;
 function poly(pts,fill,stroke='',width=1){g.beginPath();g.moveTo(pts[0],pts[1]);for(let j=2;j<pts.length;j+=2)g.lineTo(pts[j],pts[j+1]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
 function path(points,color,width=1){g.beginPath();g.moveTo(points[0],points[1]);for(let j=2;j<points.length;j+=2)g.lineTo(points[j],points[j+1]);g.lineWidth=width;g.strokeStyle=color;g.stroke()}
 function ell(x,y,rx,ry,color){g.beginPath();g.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,TAU);g.fillStyle=color;g.fill()}
-function txt(s,x,y,size,color='#f8ebd1',align='left',font='Georgia',spacing=0){g.save();g.font=`${size}px ${font}`;g.textAlign=align;g.fillStyle=color;if(spacing){const letters=[...s],wid=letters.map(v=>g.measureText(v).width+spacing),total=wid.reduce((a,b)=>a+b,0);let p=x-(align==='center'?total/2:align==='right'?total:0);for(let i=0;i<letters.length;i++){g.fillText(letters[i],p,y);p+=wid[i]}}else g.fillText(s,x,y);g.restore()}
+function txt(s,x,y,size,color='#f8ebd1',align='left',font='Georgia',spacing=0){
+ g.save();g.font=`${size}px ${font}`;g.textAlign=align;g.fillStyle=color;
+ // Keep kerning and alignment on the complete string, including tracked text.
+ if('letterSpacing' in g)g.letterSpacing=spacing+'px';
+ g.fillText(s,x,y);g.restore()
+}
 function glow(x,y,r,color){let h=g.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,color);h.addColorStop(1,'#0000');g.fillStyle=h;g.fillRect(x-r,y-r,2*r,2*r)}
 function activeMark(x,y,w,h,col='#f2d7a1'){g.save();g.globalCompositeOperation='screen';g.shadowColor=col;g.shadowBlur=18;g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.ellipse(x,y,w,h,.06,0,TAU);g.stroke();g.globalAlpha=.55;g.beginPath();g.ellipse(x,2,w*.74,10,0,0,TAU);g.stroke();g.globalAlpha=.4;glow(x,y-6,88,'#f4d79d16');g.restore()}
 function strokedBezier(a,b,ctrl,color,width){g.beginPath();g.moveTo(...a);g.quadraticCurveTo(...ctrl,...b);g.lineWidth=width;g.strokeStyle=color;g.stroke()}
