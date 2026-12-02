@@ -73,3 +73,11 @@ and fan-menu attachments were revised. A generated compact build now shares
 these changes and meets the 13,312-byte ZIP target. See BUILD.md for its source
 ownership and build command, and BROWSER_CHECK.md for observed behavior. The
 original archives remain unchanged.
+
+## GitHub Pages publication
+
+The user subsequently authorized making the repository public and publishing
+the current game on GitHub Pages. See README.md for the playable links. The
+Pages workflow on main uploads only the detailed and compact HTML files. Local
+private conversation exports, recovery bundles, credentials and player-chosen
+audio files remain excluded from Git and deployment.

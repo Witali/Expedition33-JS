@@ -1,0 +1,46 @@
+# Expedition 33 — JavaScript battle demo
+
+A small, unofficial fan battle demo inspired by Clair Obscur: Expedition 33.
+It uses procedural Canvas drawing, turn-based actions, timed parries/dodges,
+QTE attack boosts and synthesized Web Audio music and effects.
+
+- [Play the detailed version](https://witali.github.io/Expedition33-JS/)
+- [Play the compact version](https://witali.github.io/Expedition33-JS/compact/)
+
+This is a fan demo, not the original game or its engine. Character drawings are
+procedural 2D interpretations; official character images are not embedded.
+
+## Play locally
+
+Open detailed/index.html or compact/index.html in a modern browser. The HTML
+files are self-contained and need no install or runtime network requests.
+Enable sound through an action or the music button. The detailed version can
+also load a soundtrack file selected locally by the player.
+
+| Situation | Controls |
+| --- | --- |
+| Hero turn | Z / Space: attack; V: skills; B: potion; N: pass |
+| Skills | Up / Down: select; Enter: use; 1–3: use directly; Esc / Backspace: back |
+| Enemy attack | X: parry; C: dodge |
+| Attack QTE | Z / Space at the shrinking ring |
+| End screen | R / Enter or Fight Again |
+
+The on-screen action buttons and fan-shaped menu also accept pointer input.
+
+## Source and compact build
+
+The detailed HTML owns shared models, battle rules and UI. The compact file is
+generated from that source with the recovered compact scenery/sound policy and
+a smaller color palette. Its current complete contest ZIP is **13,232 bytes**,
+within the **13,312-byte** target; that limit applies to the entire ZIP, not raw
+HTML. The recovered archives remain unchanged under original-archives/.
+
+See [build instructions](docs/BUILD.md), [browser verification](docs/BROWSER_CHECK.md)
+and the [branch catalog](docs/BRANCHES.md).
+
+## GitHub Pages
+
+The Pages workflow deploys detailed/index.html at the site root and
+compact/index.html under /compact/. It uploads only those two HTML files from
+main. Repository documentation, source archives and local build files are not
+part of the website artifact.
