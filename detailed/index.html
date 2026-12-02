@@ -390,11 +390,12 @@ function fanCard(x,y,w,h,label,sub,cost,index,hot,highlight=false,rot=null){g.sa
 function fanMenu(){
  menuHits.length=0;if(phase!=='select')return;
  const sk=menu==='skills',w=sk?217:196,h=sk?43:38,scale=[1.2,1.08,.99][actor];
- const baseX=475+(heroX[actor]-475)*1.12+28,baseY=306+(heroY[actor]-112*scale-306)*1.12;
- const angles=[-.3,-.12,.06,.24],shift=[4,12,20,28];
+ const baseX=475+(heroX[actor]-475)*1.12+28,baseY=306+(heroY[actor]-112*scale-306)*1.12-(actor===1?14:0);
+ // Keep the outward edges above neighboring faces, including the longest skill cards.
+ const angles=[-.05,-.13,-.21,-.29],shift=[4,12,20,28];
  const appear=1-Math.pow(1-cl((T-menuSince)*5.5,0,1),3);
  const actions=[['F · ATTACK','NORMAL STRIKE · +1 AP'],['E · SKILLS','SPEND AP'],['W · ITEM','POTIONS LEFT: '+itemCount],['TAB · PASS TURN','END TURN · +1 AP']];
- for(let i=0;i<4;i++){let x=baseX+shift[i],y=baseY-130+i*34,a=angles[i];
+ for(let i=0;i<4;i++){let x=baseX+shift[i],y=baseY-190+i*34,a=angles[i];
   g.save();g.globalAlpha=appear;
   if(sk){let back=i===3,s=back?null:skills[actor][i],ready=back||party[actor].ap>=s[1];
    const cardWidth=fanCard(x,y,w,h,back?'↶ BACK':'QWE'[i]+' · '+s[0],back?'RETURN TO ACTIONS':s[3],back?null:s[1],i,back?'main3':'skill'+i,ready&&!back&&i===selectedSkill,a);

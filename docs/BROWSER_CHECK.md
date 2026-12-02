@@ -208,3 +208,21 @@ menu; in the packed compact game E then Q selected Fencing Fury and a Space
 QTE dealt 64 damage. No captured browser console errors or warnings. Returned
 the single retained game tab to the detailed public URL and closed the old
 local preview tab. Audible sound quality remains unverified as stated above.
+
+## Menus clear of neighboring faces
+
+Raised the action/skill fan and changed the card angles so the outward edges
+sweep above the neighboring heads. Verso's fan is raised a further 14 canvas
+pixels to leave additional space above Maelle's head. The cards remain to the
+right of the acting hero, with their existing content-sized widths and AP
+badges; connecting lines/dots remain absent.
+
+Visited all three hero turns and inspected actions and skills in the detailed
+and generated compact variants, including the long Virtuose Stance,
+Breakthrough and Healing Light cards. Maelle's menu leaves Lune's face clear,
+Verso's menu leaves Maelle's face clear, and Lune's menu leaves Renoir's face
+clear. The final extra Verso offset was rechecked in the compact skill menu.
+Clicked the repositioned Healing Light card on the compact canvas; it launched
+the correct skill, and a Space QTE was followed by 44 HP restored to each
+living hero. No captured console errors or warnings. Syntax, packed-program
+and ZIP checks passed. The current contest ZIP is 13,153 bytes (159 free).
