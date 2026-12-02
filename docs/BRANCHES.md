@@ -4,6 +4,7 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
+| `codex/face-safe-menus` | Local | Active | Keep action and skill fans clear of the faces of neighboring characters. |
 | `codex/github-pages` | Local | Integrated | PC combat bindings, compact menus beside all heroes and GitHub Pages deployment; integrated into main. |
 | `codex/uniform-text-rendering` | Local | Retained | Improve both demo variants: typography, control hints, battle-end buttons, cast models/faces, status panels and menu attachments; generate a ZIP within 13,312 bytes. |
 | `main` | Local | Active | Current game, compact build and GitHub Pages workflow. |
@@ -13,4 +14,4 @@ Snapshot: 2026-12-02. Scope: all local branches and remote-tracking refs known t
 
 Remote-tracking refs reflect the verified public repository on 2026-12-02. Future remote changes require a fresh snapshot.
 
-Both task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus.
+The earlier two task branches are ancestors of main. The original visual task branch is retained as an approved historical snapshot; the publication branch contains the subsequent PC bindings and compact hero menus.
