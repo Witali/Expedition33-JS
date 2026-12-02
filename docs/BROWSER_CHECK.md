@@ -151,3 +151,16 @@ Stance (51 with Space), and five native Tab passes plus E parries reached
 victory. R restarted afterward. Repeated defense presses were used to test
 functionality rather than human timing difficulty. Button, fan-card, QTE and
 footer prompts were updated together.
+
+## Mirrored Lune fan
+
+Lune's action and skill cards now use mirrored angles and wider vertical
+spacing, fanning left from her shoulder. Connector endpoints include each
+card's rotation. The heading is placed left of the upper card, and label width
+is limited before the AP badge so long skill names remain readable.
+
+Visually checked both menus in the detailed and packed compact variants.
+Clicked the reflected Ice Lance card directly on the compact canvas; the
+correct skill started and a Space QTE produced 45 damage. No captured console
+errors or warnings. The rebuilt complete ZIP is 13,293 bytes, with 19 bytes
+remaining. Packed-program and ZIP extraction checks passed.
