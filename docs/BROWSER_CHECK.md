@@ -250,3 +250,13 @@ card on the canvas. Space produced a perfect QTE for 64 damage (Renoir
 360 to 296 HP). No captured console errors or warnings. Syntax, packed-program
 structure and ZIP extraction checks passed. The complete ZIP is 13,087 bytes,
 leaving 225 bytes of the 13,312-byte budget.
+
+## Selection outline removal
+
+Removed the tall oval and its ground ring from all three hero selection
+markers. The active hero remains indicated by the status-panel border and
+action-menu position. Heroes currently have no shield mechanic; Renoir's
+existing blue outline still depends on his active parry stance, not selection.
+Visually checked the detailed and packed compact opening screens without the
+selection oval. No captured console errors or warnings. Build, packed-program
+and ZIP checks passed: 13,004 bytes, with 308 bytes remaining.
