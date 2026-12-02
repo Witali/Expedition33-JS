@@ -68,3 +68,85 @@ claim of lower startup memory. Compatibility and audible sound quality were
 not tested on physical mobile devices.
 
 See BROWSER_CHECK.md for observed gameplay results and remaining test limits.
+
+## Full-feature compression work
+
+The separate full build preserves the detailed scenery, exact geometry and
+palette, all current synthesis layers, local soundtrack loading and responsive
+controls. It is still **over the 13,312-byte limit** and does not replace either
+published HTML variant.
+
+Measured on 2026-12-02 with the pinned build dependencies, Java 25, 7-Zip and
+ECT 0.9.5:
+
+| Full detailed build | Complete ZIP bytes |
+| --- | ---: |
+| Readable HTML with comments, 7-Zip | 23,635 |
+| Same source with JS/HTML comments removed, 7-Zip | 22,299 |
+| Minification and 7-Zip | 19,499 |
+| Earlier Roadroller packing, 7-Zip | 16,375 |
+| Current full build, 7-Zip | 15,613 |
+| Current full build, ECT Deflate recompression | 15,391 |
+| Remaining reduction needed after ECT | 2,079 |
+
+Only index.html is stored in these ZIPs. Documentation, tests, original archives,
+build dependencies and development source files are excluded. The source keeps
+its comments; the generated runtime removes ordinary comments during compilation.
+
+Install Java 25 or newer and run:
+
+    npm ci
+    npm test
+    npm run build:full -- --measure
+
+The repository npm configuration skips install scripts and unused optional
+native dependencies. The full build uses Closure Compiler, Terser and the
+Roadroller fork pinned to commit
+85f46f296b122648d997a7c015306164153916d0 from
+https://github.com/burntcustard/roadroller . All are build-time dependencies.
+The unpacked game needs no network access or external runtime assets.
+
+To apply ECT, install it from its official release, put its executable on PATH
+or set ECT to its executable path, then run:
+
+    npm run build:full -- --measure --ect
+
+Outputs are dist/full/index.html, dist/expedition33-full.zip and
+dist/full-build-report.json. The report includes all packing options, including
+SSE, precision and the memory budget, and records the complete ZIP hash. Without
+--measure, an oversized result exits with an error. --optimize searches packing
+parameters; adopt changes only after comparing the complete ZIP and verifying
+behavior. Existing published files are never overwritten by this command.
+
+The source refactor shares audio graph wiring, impact envelopes and allied
+attack/dodge progress. Full-only compilation drops a private instrument branch
+only after proving no game call can select it; the separately scheduled bowed
+layer and its periodic wave remain intact. CSS processing removes overwritten
+declarations and consolidates rules before minification. No coordinate rounding,
+palette quantization or audio-quality reduction is applied to the full build.
+
+Exact Canvas-operation and audio-event baselines cover all three heroes' skill
+menus, both sword animations and synthesized music/effects. Additional checks
+compare reachable operations after full-only pruning and Closure/Terser
+compilation, plus the existing enemy-target regressions. The historical baseline
+is retained without refreshing its hashes. Decoder structure and ZIP extraction
+are independently checked by the build. These checks do not establish audible
+quality on physical devices.
+
+## Compression findings
+
+Final ZIP size is the deciding measurement. Most scenery detail, particles and
+the sound noise buffer are already generated procedurally rather than stored as
+random data files. The JavaScript contains 147 polyline/polygon coordinate lists
+with 1,302 coordinates, and 366 distinct hex color literals, 345 used once.
+
+Lossless experiments with per-axis coordinate differences, printable variable
+length integers, cross-shape prediction, exact RGB channel differences, palette
+tables, SVG paths and drawing operation streams made the measured ZIP larger.
+They were excluded from the maintained build. This does not establish that every
+possible representation is worse, but shorter source text alone was insufficient.
+
+For the same minified full JavaScript, the tested LZ4 frame was 29,852 bytes and
+the smallest tested LZMA stream was 18,400 bytes, before decoder and HTML costs.
+Neither replaced Roadroller. See the primary format implementations at
+https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .

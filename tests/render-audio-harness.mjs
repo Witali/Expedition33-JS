@@ -1,7 +1,21 @@
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 
-export function characterize(html){
+export function instrumentGame(html,{includeUnusedInstrument=true}={}){
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ const expose=`globalThis['__expTest']={
+  'scene'(id){T=1.25;phase='select';actor=id;menu='skills';bossGuard=true;drawSky(.2);ruins(.1);drawGround(.3);foreground(.2);drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawRenoir(744,436);drawBackHero(312,435);hud()},
+  'strike'(id){T=.32;phase='playerAnim';attack={hero:id,type:'attack',start:0};drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawBackHero(312,435);swordEffects()},
+  'music'(){initAudio();chordSound(1,0,.48);bowBar(1,0,.48);for(let i of ${JSON.stringify(includeUnusedInstrument?[0,1,2,3]:[0,1,3])})instrument(440,1,.7,i,.05);tone();air();air(1,0,true);clang();songScheduler()}
+ };`;
+ const marker='updateControls();requestAnimationFrame(frame);';
+ if(!script.includes(marker))throw Error('Game startup marker changed');
+ return script.replace(marker,expose);
+}
+
+export function characterize(html,options){return captureProgram(instrumentGame(html,options));}
+
+export function captureProgram(program){
  const log=[];let nextId=0,seed=1234567;
  const normalize=v=>ArrayBuffer.isView(v)?Array.from(v):v&&typeof v==='object'?v.traceId??v:v;
  const call=(name,args)=>log.push([name,...Array.from(args,normalize)]);
@@ -32,13 +46,10 @@ export function characterize(html){
   createPeriodicWave(re,im){call('wave',[re,im]);return resource('wave');}
  }
  const math=Object.create(Math);math.random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
- const expose=`return {
-  scene(id){T=1.25;phase='select';actor=id;menu='skills';bossGuard=true;drawSky(.2);ruins(.1);drawGround(.3);foreground(.2);drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawRenoir(744,436);drawBackHero(312,435);hud()},
-  strike(id){T=.32;phase='playerAnim';attack={hero:id,type:'attack',start:0};drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawBackHero(312,435);swordEffects()},
-  music(){initAudio();chordSound(1,0,.48);bowBar(1,0,.48);for(let i=0;i<4;i++)instrument(440,1,.7,i,.05);tone();air();air(1,0,true);clang();songScheduler()}
- };`;
- const api=new Script(script.replace('updateControls();requestAnimationFrame(frame);',expose)).runInNewContext({document,window:{AudioContext,addEventListener(){}},Math:math,atob:s=>Buffer.from(s,'base64').toString('binary'),setInterval(){return 1;},clearInterval(){}});
+ const runtime={document,window:{AudioContext,addEventListener(){}},Math:math,atob:s=>Buffer.from(s,'base64').toString('binary'),setInterval(){return 1;},clearInterval(){}};
+ new Script(program).runInNewContext(runtime);
+ const api=runtime.__expTest;
+ if(!api)throw Error('Instrumented game did not export the test interface');
  const result={};
  for(const [name,run]of [['maelle',()=>api.scene(0)],['verso',()=>api.scene(1)],['lune',()=>api.scene(2)],['maelleStrike',()=>api.strike(0)],['versoStrike',()=>api.strike(1)],['music',()=>api.music()]]){
   log.length=0;run();result[name]={operations:log.length,sha256:createHash('sha256').update(JSON.stringify(log)).digest('hex')};
