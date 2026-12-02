@@ -270,3 +270,12 @@ and skill menus. Lune is now approximately Verso's height, neighboring faces
 remain visible, and status panels still sit under the corresponding heroes.
 No captured console errors or warnings. Syntax, packed-program structure and
 ZIP checks passed: 13,002 bytes, with 310 bytes remaining.
+
+## Symmetric initiative labels
+
+Centered TURN ORDER and EXPEDITION VS RENOIR on the six-diamond row's midpoint
+(canvas x=402). Their middle baselines sit 34 pixels above and below the row
+center at y=60. Visually checked both generated compact and detailed opening
+screens in the built-in browser; the labels form a centered stack with the
+turn-order diamonds. No captured console errors or warnings. Syntax, decoder
+and ZIP checks passed: 13,008 bytes, with 304 bytes remaining.
