@@ -1,0 +1,166 @@
+# Detailed demo browser check
+
+Date: 2026-12-02. Scope: `detailed/index.html` on
+`codex/uniform-text-rendering`, including the typography and scenery-caption
+changes. Checked in the built-in in-app browser through a loopback-only HTTP
+server serving this HTML file. No external hosting or publication was used.
+
+## Typography and scenery
+
+Visually checked the normal HUD, centered battle notices, skill menus, victory
+and defeat screens. The text helper now draws complete strings using native
+Canvas letter spacing where supported, preserving whole-string alignment and
+kerning. The optional `THE PAINTRESS` caption below the glowing 33 is removed.
+The glowing number remains. This initially applied to the detailed variant; the compact follow-up below
+includes these changes too. Original archives are unchanged.
+
+## Battle
+
+- Normal attack with Space dealt 19 damage and added one AP. A separate Z
+  attack was parried by Renoir and caused a nine-HP retaliation.
+- Skills spent AP; unaffordable skills were disabled in the button menu.
+- Perfect QTEs produced 46 damage for Verso's Slash, 69 for Lune's Fire Rain,
+  and 104 for Verso's Breakthrough.
+- Lune's Healing Light restored 44 HP to each living party member. A potion
+  restored 48 HP to the acting hero and reduced the shared count.
+- Passing added AP and advanced the turn order.
+- Missed defense caused individual and party damage. Successful X parries
+  added AP; fully parried sequences triggered 66-damage counterattacks.
+- Successful C dodges protected the whole party from an area attack.
+- Reached both victory and defeat through normal UI actions; restart worked
+  through the button, R after defeat, and clicking the canvas after victory.
+
+Repeated key presses were used to exercise defense timing windows reliably.
+This verifies the mechanics, not their difficulty for a human player.
+
+## Controls and layout
+
+Exercised Z, Space, V, B, N, X, C, Down, Escape and numeric skill shortcuts 2
+and 3, plus action buttons and fullscreen entry/exit. Inspected portrait and
+landscape desktop layouts. Physical touch controls were not tested.
+
+Follow-up on the same date resolved the two control issues found in the first
+check:
+
+- Hints now match the current state: normal actions, skill selection,
+  defense, QTE or waiting. Skill buttons show the direct shortcuts 1-3.
+  Up/Down changed the selected skill, Enter executed it, Space resolved its
+  QTE, and Backspace returned to the main menu in the follow-up browser check.
+- Victory and defeat immediately replace the action controls with one enabled
+  `FIGHT AGAIN` button; the three unused action buttons are hidden and
+  disabled. The footer and canvas show restart instructions. Reached both
+  outcomes again through gameplay. Clicking the button after defeat and
+  pressing Enter after victory restored all four normal action buttons.
+  Pressing V on an end screen did not accidentally restart the battle.
+
+## Character visual follow-up
+
+Maelle and Lune now have connected torsos, hips and legs, fitted waists,
+narrower coat tails and more distinct footwear. Maelle uses a dark and violet
+uniform with short asymmetric tails, auburn ponytail and boots. Lune uses a
+charcoal coat with gold seam work, cropped trousers and bare feet. The party
+stands higher in the frame so the health panels no longer cover the feet.
+
+References viewed: [official character model sheets](https://www.expedition33.com/post/cosplay-guides)
+and a [Maelle gameplay screenshot](https://www.vaudevillegho.st/criticizing-expedition-33s-fencing-postures/).
+The demo retains its procedural Canvas rendering; no reference images were
+embedded or added as runtime dependencies.
+
+Visually checked idle figures, Maelle's attack, defense movement and Lune's
+Fire Rain with a successful Space QTE (69 damage). No errors or warnings
+appeared in the captured browser console during these checks.
+
+## Sound
+
+The sound toggle changed between enabled and disabled labels and back. No
+errors or warnings were reported in the captured browser console during the
+check. Source inspection shows synthesized Web Audio music and effects.
+
+The available browser interface does not provide an audio listening or
+loopback capture channel. Audible playback, volume, clipping and musical
+quality therefore remain unverified. No local soundtrack file was selected
+or uploaded.
+
+## Full cast and menu attachment follow-up
+
+Maelle, Verso, Lune and Renoir now share individually drawn facial features
+between battlefield figures and HUD portraits. Costumes and hair were compared
+with the [official model sheets](https://www.expedition33.com/post/cosplay-guides)
+and [official portraits](https://www.expedition33.com/overview/characters).
+Renoir carries a grounded cane; Verso's sword points outward instead of crossing
+his chest. Maelle's pelvis and thighs are rounded and closer together, with
+narrower lower legs. These remain small procedural 2D interpretations, not
+imported official models.
+
+Checked Verso's idle sword and Slash attack, all four idle faces, and the party
+status panels centered beneath their matching figures. Fan-menu connector dots
+now use the scene camera transform, individual model scale and idle bobbing;
+each dot sits on the acting hero's shoulder. Lune's card angles also keep
+neighboring action and skill names visible. Visually checked both actions and
+skills for Maelle, Verso and Lune. No captured console errors or warnings.
+
+## Generated compact build
+
+Loaded the actual packed compact/index.html through the loopback server in the
+built-in browser. Checked the shared models and status panels in landscape and
+portrait layouts, numeric skill selection, a perfect Maelle Fencing Fury QTE
+(64 damage), passing, potion use, timed X parries and counterattacks. Reached
+victory with five counterattacks after that skill; reached defeat in a separate
+run by leaving attacks undefended. The end-screen button/hidden controls and
+Enter restart restored normal battle actions. Repeated presses were used for
+functional defense checks, as in the detailed run.
+
+The compact sound button toggled off and on without captured console errors
+or warnings. Audible playback remains unverified for the same tooling reason
+described above. The actual ZIP was 13,268 bytes, with one root index.html;
+packing decoded to the same parsed program and ZIP extraction matched the HTML
+byte for byte. See BUILD.md for commands and size details.
+
+## Maelle costume correction
+
+Compared the highlighted waist area with the official Maelle cosplay model
+sheet again. Removed the invented scalloped lower outline below the belt; the
+trouser area now continues without a separate jacket-hem border. The long
+side/back coat panels remain. The visible ponytail extension is omitted in the
+current front-facing battlefield figure and matching HUD portrait, with its
+stray highlight shortened to the hair outline.
+
+Visually checked the detailed and generated compact versions in the built-in
+browser. The compact console reported no errors or warnings. Syntax, packed
+program structure and ZIP extraction checks passed; the updated ZIP is 13,232
+bytes with 80 bytes remaining. This was a visual correction; the previously
+recorded battle checks were not repeated.
+
+## PC combat key bindings
+
+The active bindings now follow the original keyboard combat scheme: F attack,
+E skills/parry, W potion, Q dodge, Tab pass, Space QTE, and Q/W/E for skill
+slots. Arrow selection, Enter confirmation and Escape/Backspace return remain
+available. Letter controls use KeyboardEvent.code so their physical positions
+remain consistent across keyboard layouts; a non-Latin OS layout was not
+exercised in this browser check.
+
+Reference: the [firsthand PC keybind guide and game settings screenshot](https://primagames.com/tips/clair-obscur-expedition-33-complete-controls).
+Only actions implemented by this demo are mapped.
+
+Checked the detailed version: E opens skills, W selects Spark, Space gives a
+perfect QTE (38 damage); F performs a normal attack; E parries and Q dodges
+enemy strikes; W on the main menu spends one potion. In the packed compact
+version Q selects Fencing Fury (64 damage with Space), E selects Virtuose
+Stance (51 with Space), and five native Tab passes plus E parries reached
+victory. R restarted afterward. Repeated defense presses were used to test
+functionality rather than human timing difficulty. Button, fan-card, QTE and
+footer prompts were updated together.
+
+## Mirrored Lune fan
+
+Lune's action and skill cards now use mirrored angles and wider vertical
+spacing, fanning left from her shoulder. Connector endpoints include each
+card's rotation. The heading is placed left of the upper card, and label width
+is limited before the AP badge so long skill names remain readable.
+
+Visually checked both menus in the detailed and packed compact variants.
+Clicked the reflected Ice Lance card directly on the compact canvas; the
+correct skill started and a Space QTE produced 45 damage. No captured console
+errors or warnings. The rebuilt complete ZIP is 13,293 bytes, with 19 bytes
+remaining. Packed-program and ZIP extraction checks passed.

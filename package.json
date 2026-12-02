@@ -1,0 +1,14 @@
+{
+  "name": "expedition33-js-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:compact": "node scripts/build-compact.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "roadroller": "2.1.0",
+    "terser": "5.51.4"
+  }
+}
