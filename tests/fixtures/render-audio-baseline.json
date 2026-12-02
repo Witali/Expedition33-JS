@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "54eb3710de96557d7c161eccd8621a2de165ce6b",
+  "traces": {
+    "maelle": {
+      "operations": 7857,
+      "sha256": "0a2393649362632bb58781d97a38b4860eab6b633d2fb8e63a1b065e0a4186d7"
+    },
+    "verso": {
+      "operations": 7869,
+      "sha256": "e05e1ad34e34e0096b9b916bfe0c20ba8f0d9b61888f339e78885737c521f88b"
+    },
+    "lune": {
+      "operations": 7857,
+      "sha256": "d3ad5f4dcf14db4034f64238d8ace4e5d51f9c36295dfd7f8d04565139464a16"
+    },
+    "maelleStrike": {
+      "operations": 1480,
+      "sha256": "61f48818751bd40351a1e8f698189c0cbbbb579921f80a04c9e725439f350ac6"
+    },
+    "versoStrike": {
+      "operations": 1480,
+      "sha256": "5c9839d05a9f7cdc7c9f06e478cec01901478291189c4f72797b80ccc6967ac9"
+    },
+    "music": {
+      "operations": 375,
+      "sha256": "212aa2ce09f72d970314cc812b644e57a31eefa34cec5015c98f7c10197b6b41"
+    }
+  }
+}
