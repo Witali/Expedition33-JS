@@ -397,7 +397,7 @@ function fanMenu(){
  const anchorX=475+(heroX[actor]+dir*18*scale-475)*1.12,anchorY=306+(heroY[actor]+bob-112*scale-306)*1.12;
  const appear=1-Math.pow(1-cl((T-menuSince)*5.5,0,1),3);
  g.save();g.globalAlpha=.75*appear;glow(anchorX,anchorY,38,'#e9be7a38');
- for(let i=0;i<4;i++){let x=heroX[actor]+shift[i],y=Y[i]-(actor===2?i*5:0),a=dir*angles[i];
+ for(let i=0;i<4;i++){let x=heroX[actor]+shift[i],y=Y[i]-(actor===2?i*5:0),a=angles[i];
    let ex=x+(dir===1?-7:w+7),ey=y+h*.62;
    g.strokeStyle='#d9bc89a6';g.lineWidth=i===1?2:1;g.beginPath();g.moveTo(anchorX,anchorY);g.quadraticCurveTo(anchorX+dir*33,anchorY-60,ex,ey);g.stroke();
  }
@@ -405,7 +405,7 @@ function fanMenu(){
  const headX=heroX[actor]+shift[0],headY=Y[0]-27;
  txt((sk?'SKILLS':'ACTION')+' · '+n,headX,headY,12,'#e8d09c','left','Georgia',.6);
  const actions=[['ATTACK','NORMAL STRIKE · +1 AP'],['SKILLS','SPEND AP'],['ITEM','POTIONS LEFT: '+itemCount],['PASS TURN','END TURN · +1 AP']];
- for(let i=0;i<4;i++){let x=heroX[actor]+shift[i],y=Y[i]-(actor===2?i*5:0),a=dir*angles[i];
+ for(let i=0;i<4;i++){let x=heroX[actor]+shift[i],y=Y[i]-(actor===2?i*5:0),a=angles[i];
   g.save();g.globalAlpha=appear;
   if(sk){let back=i===3,s=back?null:skills[actor][i],ready=back||party[actor].ap>=s[1];
    fanCard(x,y,w,h,back?'↶ BACK':s[0],back?'RETURN TO ACTIONS':s[3],back?null:s[1],i,back?'main3':'skill'+i,ready&&!back&&i===selectedSkill,a);
