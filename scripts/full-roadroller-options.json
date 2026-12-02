@@ -1,0 +1,10 @@
+{
+  "maxMemoryMB": 150,
+  "precision": 15,
+  "sse": true,
+  "modelRecipBaseCount": 21,
+  "modelMaxCount": 4,
+  "sparseSelectors": [0, 1, 2, 3, 7, 13, 25, 46, 50, 341, 393, 480],
+  "recipLearningRate": 1380,
+  "pairRecipLearningRate": 460
+}

@@ -319,3 +319,25 @@ the fourth enemy combo hit. After Verso and Lune fell on its second strike,
 the third strike displayed TARGET: MAELLE and only her target ring; both
 defeated heroes remained at 0 HP. No captured console errors or warnings.
 Syntax, decoder and ZIP checks passed: 13,038 bytes, with 274 bytes remaining.
+
+## Full-feature compression candidate
+
+The full candidate remains over the contest budget: 15,613 bytes with 7-Zip,
+15,391 after ECT. Its publication is not part of this check.
+
+Opened the packed full candidate in the built-in browser. The initial detailed
+scenery, figures and status panels rendered. Skills opened with the expected
+Q/W/E labels; Escape returned to the action menu, F started an attack, and the
+following enemy turn displayed a living target. Renoir's HP changed from 360
+to 341. This was a short smoke check, not a complete victory/defeat playthrough.
+
+Compared computed CSS properties for 23 page/control selectors across six
+viewport sizes, normal and simulated fullscreen layouts, and default, active
+and disabled button states. The only differences were equivalent zero values:
+0% versus 0px at a radial-gradient origin and background positions. No layout
+or color difference was found in this matrix. Native fullscreen interaction,
+local soundtrack selection and audible output were not rechecked in this pass.
+
+The source-level operation baseline and the instrumented Closure/Terser output
+matched exactly for the tested rendering, sword animations and reachable audio
+events. This validates those event sequences, not physical-device sound quality.

@@ -59,7 +59,7 @@ const SONG=atob('MmJkhaOCYjQUNAAyYmSDo2Q2FDQAYoKkpbOigmSEZACCYoSjs6SGVDQAYoKCg2F
 let barIndex=0,noteIndex=0,introPlayed=false;
 function midiHz(n){return 440*2**((n-69)/12)}
 function chordSound(t,i,b){let n=CHORDS[i],r=n[0];instrument(midiHz(r),t,2.35*b,3,.026);instrument(midiHz(r+7),t+2*b,1.8*b,3,.014);for(let j=0;j<3;j++)instrument(midiHz(r+12+n[j+1]),t+b*[.1,1.5,3.04][j],.6*b,1,.010)}
-function bowBar(t,i,b){let n=CHORDS[i],r=n[0],o=audio.createOscillator(),a=audio.createGain(),f=audio.createBiquadFilter(),d=4*b,p=midiHz(r+12+n[3]),q=midiHz(r+12+n[2]);o.setPeriodicWave(waves[2]);f.type='lowpass';f.frequency.value=1750;o.frequency.setValueAtTime(p,t);o.frequency.setValueAtTime(p,t+d*.48);o.frequency.exponentialRampToValueAtTime(q,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(.013,t+.22);a.gain.setValueAtTime(.013,t+d-.20);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(a);a.connect(musicBus);o.start(t);o.stop(t+d+.01)}
+function bowBar(t,i,b){let n=CHORDS[i],r=n[0],o=audio.createOscillator(),a=audio.createGain(),f=audio.createBiquadFilter(),d=4*b,p=midiHz(r+12+n[3]),q=midiHz(r+12+n[2]);o.setPeriodicWave(waves[2]);f.type='lowpass';f.frequency.value=1750;o.frequency.setValueAtTime(p,t);o.frequency.setValueAtTime(p,t+d*.48);o.frequency.exponentialRampToValueAtTime(q,t+d*.6);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(.013,t+.22);a.gain.setValueAtTime(.013,t+d-.20);a.gain.exponentialRampToValueAtTime(.0001,t+d);audioChain(o,f,a,musicBus);o.start(t);o.stop(t+d+.01)}
 function songScheduler(){if(!soundOn||!audio||useTrack)return;let now=audio.currentTime;if(nextSong<now-.6)nextSong=now+.08;for(let j=0;nextSong<now+.38&&j<16;j++){
  if(!introPlayed){chordSound(nextSong,0,.48);bowBar(nextSong,0,.48);nextSong+=1.92;introPlayed=true;continue}
  let b=barIndex<4?.48:.6,q=b/4;
@@ -81,31 +81,34 @@ function instrument(freq,at,duration,k,volume){if(!audio||!soundOn)return;let os
  if(k===2){
   let a=Math.min(.115,duration*.29),r=Math.min(.18,duration*.3),end=at+duration;
   env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(volume*.84,at+a);env.gain.linearRampToValueAtTime(volume,at+Math.max(a+.01,duration-r));env.gain.exponentialRampToValueAtTime(.0001,end);
-  let body=audio.createBiquadFilter();body.type='lowpass';body.Q.value=.6;body.frequency.setValueAtTime(1900,at);body.frequency.linearRampToValueAtTime(3700,at+Math.min(duration*.32,.15));osc.connect(body);body.connect(env);
-  let vib=audio.createOscillator(),depth=audio.createGain();vib.frequency.value=5.35;depth.gain.setValueAtTime(0,at);depth.gain.linearRampToValueAtTime(8,at+Math.min(.28,duration*.6));vib.connect(depth);depth.connect(osc.detune);vib.start(at);vib.stop(end+.025);
-  let brush=audio.createBufferSource(),f=audio.createBiquadFilter(),n=audio.createGain();brush.buffer=noiseBuf;brush.loop=true;f.type='bandpass';f.Q.value=.65;f.frequency.value=2100;n.gain.setValueAtTime(.0001,at);n.gain.linearRampToValueAtTime(volume*.095,at+a);n.gain.exponentialRampToValueAtTime(.0001,end);brush.connect(f);f.connect(n);n.connect(musicBus);brush.start(at);brush.stop(end+.01);
+  let body=audio.createBiquadFilter();body.type='lowpass';body.Q.value=.6;body.frequency.setValueAtTime(1900,at);body.frequency.linearRampToValueAtTime(3700,at+Math.min(duration*.32,.15));audioChain(osc,body,env);
+  let vib=audio.createOscillator(),depth=audio.createGain();vib.frequency.value=5.35;depth.gain.setValueAtTime(0,at);depth.gain.linearRampToValueAtTime(8,at+Math.min(.28,duration*.6));audioChain(vib,depth,osc.detune);vib.start(at);vib.stop(end+.025);
+  let brush=audio.createBufferSource(),f=audio.createBiquadFilter(),n=audio.createGain();brush.buffer=noiseBuf;brush.loop=true;f.type='bandpass';f.Q.value=.65;f.frequency.value=2100;n.gain.setValueAtTime(.0001,at);n.gain.linearRampToValueAtTime(volume*.095,at+a);n.gain.exponentialRampToValueAtTime(.0001,end);audioChain(brush,f,n,musicBus);brush.start(at);brush.stop(end+.01);
  }else{let a=k===1?.055:.008;env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(volume,at+a);if(k===0)env.gain.exponentialRampToValueAtTime(volume*.38,at+Math.min(duration*.73,.14));env.gain.exponentialRampToValueAtTime(.0001,at+duration);osc.connect(env)}
  env.connect(musicBus);osc.start(at);osc.stop(at+duration+.03)}
 function stopTrack(){if(trackAudio){trackAudio.pause();trackAudio.currentTime=0;}}
 function syncTrackPlayback(){if(!trackAudio)return;trackAudio.muted=!soundOn;if(useTrack&&soundOn){trackAudio.play().catch(()=>{});}else trackAudio.pause();}
 function setTrackLabel(name){if(trackBtn)trackBtn.textContent=name?`♪ TRACK: ${name}`:'♪ LOAD MUSIC';}
-function tone(freq=420,duration=.16,type='sine',gain=.055,bend=.5,delay=0){if(!soundOn)return;try{initAudio();let t=audio.currentTime+delay,o=audio.createOscillator(),a=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*bend),t+duration);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(gain,t+.013);a.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(a);a.connect(musicBus);o.start(t);o.stop(t+duration+.025)}catch(e){}}
+// Shared audio graph wiring and impact envelopes keep scheduling in the caller.
+function audioChain(...nodes){for(let i=1;i<nodes.length;i++)nodes[i-1].connect(nodes[i])}
+function impactEnvelope(param,at,peak,peakAt,end){param.setValueAtTime(.0001,at);param.exponentialRampToValueAtTime(peak,peakAt);param.exponentialRampToValueAtTime(.0001,end)}
+function tone(freq=420,duration=.16,type='sine',gain=.055,bend=.5,delay=0){if(!soundOn)return;try{initAudio();let t=audio.currentTime+delay,o=audio.createOscillator(),a=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*bend),t+duration);impactEnvelope(a.gain,t,gain,t+.013,t+duration);audioChain(o,a,musicBus);o.start(t);o.stop(t+duration+.025)}catch(e){}}
 // All battle effects are generated at runtime: no WAV or MP3 files.
 function air(s=1,delay=0,thump=false){if(!soundOn)return;initAudio();if(!audio)return;
  let t=audio.currentTime+delay,d=thump?.19:.31,n=audio.createBufferSource(),f=audio.createBiquadFilter(),a=audio.createGain();n.buffer=noiseBuf;
  f.type=thump?'lowpass':'bandpass';f.Q.value=.7;f.frequency.setValueAtTime(thump?1200:420,t);
  f.frequency.exponentialRampToValueAtTime(thump?90:3600,t+d*.55);
  if(!thump)f.frequency.exponentialRampToValueAtTime(490,t+d);
- a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime((thump?.14:.19)*s,t+d*(thump?.08:.48));a.gain.exponentialRampToValueAtTime(.0001,t+d);
- n.connect(f);f.connect(a);a.connect(musicBus);n.start(t);n.stop(t+d);
+ impactEnvelope(a.gain,t,(thump?.14:.19)*s,t+d*(thump?.08:.48),t+d);
+ audioChain(n,f,a,musicBus);n.start(t);n.stop(t+d);
  if(thump)tone(125,.24,'sine',.10*s,.29,delay);
  else tone(330,.23,'sine',.038*s,3.7,delay+.045);
 }
 function clang(s=1){if(!soundOn)return;initAudio();if(!audio)return;
  let t=audio.currentTime;for(let i=0;i<4;i++){let f=[574,901,1372,2339][i],o=audio.createOscillator(),a=audio.createGain(),d=.55-i*.075;
  o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.97,t+d);
- a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(.105*s/(i+1),t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+d);
- o.connect(a);a.connect(musicBus);o.start(t);o.stop(t+d+.01)}
+ impactEnvelope(a.gain,t,.105*s/(i+1),t+.008,t+d);
+ audioChain(o,a,musicBus);o.start(t);o.stop(t+d+.01)}
 }
 
 function poly(pts,fill,stroke='',width=1){g.beginPath();g.moveTo(pts[0],pts[1]);for(let j=2;j<pts.length;j+=2)g.lineTo(pts[j],pts[j+1]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
@@ -194,7 +197,9 @@ function drawCharacterHead(id,x,y,size=1){
  else{g.beginPath();g.moveTo(-15,-14);g.bezierCurveTo(-20,-29,6,-34,14,-20);g.lineTo(15,-10);g.bezierCurveTo(6,-18,-1,-23,-9,-13);g.lineTo(-13,-2);g.closePath();g.fillStyle=hair;g.fill();g.beginPath();g.moveTo(-13,-21);g.bezierCurveTo(-6,-29,8,-24,9,-18);g.bezierCurveTo(3,-23,-1,-16,-9,-9);g.strokeStyle=old?'#c5ceca':'#c0c9c6';g.lineWidth=old?1.7:3.3;g.stroke();path([-15,-18,-6,-24,3,-22],'#929fa499',1);}
  g.restore();
 }
-function drawBackHero(x,y){const a=attack&&attack.hero===0&&attack.type!=='magic'?cl((T-attack.start)/.7,0,1):0,ac=attack&&attack.hero===0&&attack.type!=='magic'?Math.sin(a*Math.PI):0,d=cl((dodging-T)/.55,0,1),breath=Math.sin(T*2.4)*2;x+=ac*132+d*-48;y+=Math.sin(T*2.2)*1.7-ac*10;g.save();g.translate(x,y);g.scale(1.2,1.2);ell(0,0,54+ac*18,9,'#0306098c');glow(-5,-72,105,'#e4a2a314');if(d>0){g.globalAlpha=.16+d*.36;g.translate(52*d,0);drawBackHeroBody(ac,breath,true);g.translate(-52*d,0)}g.globalAlpha=hurtUntil>T?.48+Math.sin(T*45)*.4:1;drawBackHeroBody(ac,breath,false);g.restore()}
+function attackMotion(id){return attack?.hero===id?Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI):0}
+function dodgeAmount(){return cl((dodging-T)/.55,0,1)}
+function drawBackHero(x,y){const ac=attackMotion(0),d=dodgeAmount(),breath=Math.sin(T*2.4)*2;x+=ac*132+d*-48;y+=Math.sin(T*2.2)*1.7-ac*10;g.save();g.translate(x,y);g.scale(1.2,1.2);ell(0,0,54+ac*18,9,'#0306098c');glow(-5,-72,105,'#e4a2a314');if(d>0){g.globalAlpha=.16+d*.36;g.translate(52*d,0);drawBackHeroBody(ac,breath,true);g.translate(-52*d,0)}g.globalAlpha=hurtUntil>T?.48+Math.sin(T*45)*.4:1;drawBackHeroBody(ac,breath,false);g.restore()}
 function drawBackHeroBody(ac,breath,ghost){
  const sway=Math.sin(T*2)*2,edge='#b59d7799';
  // Short, asymmetric coat tails stay behind a connected waist and trouser silhouette.
@@ -289,8 +294,8 @@ function drawVersoBody(sway,ac){
  poly([-9,-136,7,-136,10,-124,-10,-123],'#b49780');drawCharacterHead(1,0,-151);
 }
 function drawBackAlly(x,y,mage){
- g.save();g.translate(x-cl((dodging-T)/.55,0,1)*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
- const ac=attack?.hero===(mage?2:1)?Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI):0;g.translate(ac*44,-ac*7);
+ g.save();g.translate(x-dodgeAmount()*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
+ const ac=attackMotion(mage?2:1);g.translate(ac*44,-ac*7);
  const w=Math.sin(T*1.5+(mage?1:0))*4,cast=mage&&attack?.hero===2?Math.sin(cl((T-attack.start)/1.04,0,1)*Math.PI):0;
  ell(0,0,48,9,'#04081099');glow(0,-96,85,mage?'#55b9ae19':'#cae4f418');
  if(mage)drawLuneBody(cast,w);else drawVersoBody(w,ac);
