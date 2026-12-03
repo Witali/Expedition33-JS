@@ -4,7 +4,7 @@ Snapshot: 2026-12-03. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
-| `codex/unified-action-ui` | Local | Active | Unified native command buttons/shared CSS, corrected neck/costume connections and reference-guided cheek/hair layering. Keyboard/touch, rendering and audio checks pass. Full ZIP is 14,433 bytes; the 13,312-byte goal remains active. Local validation only; not integrated or published. |
+| `codex/unified-action-ui` | Local | Active | Unified native command buttons/shared CSS, corrected neck/costume connections, cheek/hair layering and a lower Renoir head position. Keyboard/touch, rendering and audio checks pass. Full ZIP is 14,431 bytes; the 13,312-byte compression goal is paused by the user. Local validation only; not integrated or published. |
 | `codex/full-13k` | Local | Integrated | Shared audio/motion refactors, exact behavior checks and reproducible full-build measurements merged into main. Full-feature ZIP remains 15,391 bytes; further compression is still needed. |
 | `codex/living-combo-targets` | Local | Integrated | Refresh Renoir's combo targets before each strike so defeated heroes are excluded; regression checks included and integrated into main. |
 | `codex/center-turn-labels` | Local | Integrated | Centered initiative labels, right-handed allied poses and animated forward sword swings; integrated into main. |
