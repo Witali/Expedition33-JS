@@ -1,10 +1,11 @@
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 
-export function instrumentGame(html,{includeUnusedInstrument=true,includeCommandMenu=true}={}){
+export function instrumentGame(html,{includeUnusedInstrument=true,includeCommandMenu=true,includeFills=false}={}){
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
- const expose=`globalThis['__expTest']={
-  'scene'(id){T=1.25;phase='select';actor=id;menu='skills';bossGuard=true;drawSky(.2);ruins(.1);drawGround(.3);foreground(.2);drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawRenoir(744,436);drawBackHero(312,435);hud()},
+ const filledStates=includeFills?"over='victory';wonAt=T-.4;endScreen();over='defeat';endScreen();over='';notice='CHECK';noticeUntil=T+1;hud();phase='qte';hitAt=T+.1;hud();phase='select';sprinkle(100,100);drawParticles(.016);last=0;flash=.2;frame(1250);":'';
+ const expose=`${includeFills?'function requestAnimationFrame(){}':''}globalThis['__expTest']={
+  'scene'(id){T=1.25;phase='select';actor=id;menu='skills';bossGuard=true;drawSky(.2);ruins(.1);drawGround(.3);foreground(.2);drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawRenoir(744,436);drawBackHero(312,435);hud();${filledStates}},
   'strike'(id){T=.32;phase='playerAnim';attack={hero:id,type:'attack',start:0};drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawBackHero(312,435);swordEffects()},
   'music'(){initAudio();chordSound(1,0,.48);bowBar(1,0,.48);for(let i of ${JSON.stringify(includeUnusedInstrument?[0,1,2,3]:[0,1,3])})instrument(440,1,.7,i,.05);tone();air();air(1,0,true);clang();songScheduler()}
  };`;

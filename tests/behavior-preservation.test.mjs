@@ -18,3 +18,9 @@ test('world and HUD preserve the pre-consolidation baseline with only the replac
  // the rest of the world; head layering has its own regression checks.
  assert.deepEqual(characterize(restoreReferenceHeads(source),{includeCommandMenu:false}),expected.traces);
 });
+
+test('filled scenes, QTE, notices, endings, particles and frame flashes preserve their baseline',()=>{
+ const expected=JSON.parse(readFileSync(new URL('./fixtures/filled-scenes-baseline.json',import.meta.url),'utf8'));
+ const source=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
+ assert.deepEqual(characterize(restoreReferenceHeads(source),{includeUnusedInstrument:false,includeFills:true}),expected.traces);
+});

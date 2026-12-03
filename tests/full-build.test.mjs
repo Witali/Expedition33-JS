@@ -18,8 +18,8 @@ test('Closure and Terser preserve reachable Canvas and audio operations',async()
  const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const optimized=html.replace(script,()=>optimizeGame(script));
- const code=await compileFull(instrumentGame(optimized,{includeUnusedInstrument:false}));
- assert.deepEqual(captureProgram(code),characterize(html,{includeUnusedInstrument:false}));
+ const code=await compileFull(instrumentGame(optimized,{includeUnusedInstrument:false,includeFills:true}));
+ assert.deepEqual(captureProgram(code),characterize(html,{includeUnusedInstrument:false,includeFills:true}));
 });
 
 test('instrument pruning stops when a call uses the bowed branch or a dynamic timbre',()=>{

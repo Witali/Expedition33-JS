@@ -1,0 +1,30 @@
+{
+  "reference": "0ce538e",
+  "description": "Before shared filled rectangles; includes end states, notices, QTE, particles and a flashing frame. Intentional head changes use the existing reference adapter.",
+  "traces": {
+    "maelle": {
+      "operations": 17846,
+      "sha256": "2a49c2e0233c99c5dea8f5c29710f0935d03f44bd33b082a487a96d9ed142941"
+    },
+    "verso": {
+      "operations": 18178,
+      "sha256": "eac821bd8c82aa1c804c0322dbd5acc7cdba5c12e505c98f58e18134c32f664c"
+    },
+    "lune": {
+      "operations": 18500,
+      "sha256": "c61b7141c10b4e892da01cc49cbbf427446a441835f80d2b576e0431d3836804"
+    },
+    "maelleStrike": {
+      "operations": 1480,
+      "sha256": "a60fffe0c79a8d7e9253e3d7bb50ec4805fd9bba9418494f59727607fb1e30f4"
+    },
+    "versoStrike": {
+      "operations": 1480,
+      "sha256": "c488aacaf7887456d7940bc5996889f66caaf6c9e070444914454c2653e44b76"
+    },
+    "music": {
+      "operations": 329,
+      "sha256": "6c3f9336a311a3c165e8f0f17c0c7d8c47a2cb4551f27c75d2d938a9675a5847"
+    }
+  }
+}

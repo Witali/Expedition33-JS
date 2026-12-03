@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 16,927 |
-| Generated contest ZIP | 13,003 |
-| Remaining ZIP budget | 309 |
-| Same build with minification and ZIP only | 15,279 |
+| Generated compact HTML | 16,931 |
+| Generated contest ZIP | 13,001 |
+| Remaining ZIP budget | 311 |
+| Same build with minification and ZIP only | 15,266 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-90b411ae0ffcd0f51053b130cda55c53adeae140100d69aeb896d7a849a053b2
+8cbf5c8353d04b6026618e724a91bb4c384531ff59f5e10bc4879e69867ba122
 
 ## Rebuild
 
@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,891 ZIP bytes** with ECT, down from
-15,391. It still needs a 579-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,099 bytes; packed HTML is 18,510 bytes, compiled
-JavaScript 43,150 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-8cd0835059d449ecf168438fd71525fa7a9662aefd91077339768d4952433cc5
+The complete full build now measures **13,882 ZIP bytes** with ECT, down from
+15,391. It still needs a 570-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,095 bytes; packed HTML is 18,499 bytes, compiled
+JavaScript 42,815 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+b54c05698edbe959b2c63560a3fa2c2df76653bbc3854ea1a683650184027618
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -241,6 +241,18 @@ closing body/html tags are omitted. This saves another 31 full-ZIP bytes and
 39 compact-ZIP bytes. The native 105-case comparison now includes this processed
 body as well as consolidated CSS. String-delimiter experiments were larger and
 remain excluded.
+
+Filled rectangles now use one primitive at 16 drawing sites. The source and
+compiled Canvas traces remain exact, including gradients, HUD, particles,
+notices, QTE, both end screens and a flashing frame. The additional baseline is
+recorded from commit 0ce538e without changing previous fixtures. All 20 Node
+checks pass; the full ZIP saves 9 bytes and the compact ZIP saves 2 bytes.
+
+Other phase/party helpers offered only 3–6 bytes and were not adopted. Larger
+context tables saved 41 bytes while increasing table storage from 84 to 330 MB;
+the maintained memory setting is unchanged. Alternate byte alphabets and
+29–31-bit ANS state experiments did not improve the maintained ZIP and remain
+local experiments.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
