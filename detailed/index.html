@@ -181,7 +181,7 @@ function drawCharacterHead(id,x,y,size=1){
  // Hair volume, face planes and features are reused in the battle and HUD portraits.
  g.beginPath();g.moveTo(-13,-15);g.bezierCurveTo(-23,-28,3,-34,13,-22);g.bezierCurveTo(22,-14,13,4,20,19);g.lineTo(id===0?5:11,id===0?7:25);g.lineTo(-19,23);g.bezierCurveTo(-13,11,-23,0,-13,-15);g.closePath();g.fillStyle=hair;g.fill();
  // The neck overlaps the head behind the jaw, but stays in front of back hair.
- if(id===1||id===2)poly([-7,7,6,7,9,25,-9,25],tone[1]);
+ if(id===1||id===2)poly([-7,0,6,0,7,id===1?18:20,-8,id===1?18:20],tone[1]);
  const skin=g.createLinearGradient(-13,-8,15,7);skin.addColorStop(0,tone[1]);skin.addColorStop(.6,tone[0]);skin.addColorStop(1,tone[1]);
  ell(-10,3,3,5,skin);path([-11,1,-9,5],'#886d5c88',.7);
  g.beginPath();g.moveTo(-10,-13);g.bezierCurveTo(-4,-21,8,-19,11,-10);g.quadraticCurveTo(11,-5,15,0);g.lineTo(12,2);g.bezierCurveTo(13,8,9,14,male?2:1,17);g.quadraticCurveTo(male?-8:-6,16,-10,7);g.quadraticCurveTo(-13,-3,-10,-13);g.closePath();g.fillStyle=skin;g.fill();
@@ -228,7 +228,7 @@ function drawBackHeroBody(ac,breath,ghost){
  poly([25,-111,29,-110,30+sway,-60,27+sway,-58],'#b49a62');
  poly([22,-116,31,-103,28,-82,19,-77,14,-101],'#202630',edge,1);
  ell(23,-78,5,5,'#b9937e');
- poly([-9,-131,5,-131,8,-121,-7,-120],'#c6a18a');drawCharacterHead(0,0,-145+breath);
+ poly([-9,-138,5,-138,8,-121,-7,-120],'#c6a18a');drawCharacterHead(0,0,-145+breath);
  poly([-10,-125,-2,-121,8,-125,10,-119,-2,-116,-12,-121],'#252c34',edge,.7);
  g.save();g.scale(-1,1);g.translate(23,-108);g.rotate(ac*.75);
  poly([-3,0,9,5,22,35,12,43,5,30,-7,15],'#242b31',edge,1);
@@ -247,6 +247,7 @@ function drawLuneBody(cast,sway){
  path([-24,-3,-9,-3],'#8f7665',.8);path([11,-3,26,-3],'#8f7665',.8);
  poly([-16,-95,13,-95,23,-78,20,-65,5,-60,-3,-65,-13,-60,-24,-69,-24,-79],'#282a2e',edge,.8);
  poly([-24,-115,-16,-94,-21,-77,-33+sway*.4,-30,-9,-43,-2,-66,5,-44,31+sway*.4,-40,21,-78,15,-95,24,-116],'#24282d',edge,1);
+ poly([24,-116,34,-100,28,-79,18,-76,14,-100],'#1b242c',edge,.9);
  const back=g.createLinearGradient(-20,-118,24,-79);back.addColorStop(0,'#393b3b');back.addColorStop(.45,'#242a30');back.addColorStop(1,'#141c24');
  poly([-24,-119,-9,-127,12,-124,26,-110,15,-94,17,-86,-16,-86,-17,-97,-28,-111],back,edge,1);
  path([-9,-117,-6,-92],'#aaa18b55',.8);path([7,-117,5,-92],'#aaa18b55',.8);
@@ -258,13 +259,13 @@ function drawLuneBody(cast,sway){
  poly([-25,-124,-9,-132,9,-128,29,-113,12,-109,-5,-117,-29,-111],'#2b3034','#baa471',1);
  path([-22,-120,-8,-126,10,-119,24,-113],'#ceaf6eaa',1);
  path([-5,-125,-8,-121,-4,-119,0,-123,4,-120,8,-122],'#ceaf6e88',.9);
- poly([24,-116,34,-100,28,-79,18,-76,14,-100],'#1b242c',edge,.9);ell(23,-77,5,5,'#283139');
+ ell(23,-77,5,5,'#283139');
  poly([25,-112,29,-112,31+sway*.3,-63,28+sway*.3,-61],'#a99057');
  g.save();g.scale(-1,1);g.translate(24,-111);g.rotate(-.25-cast*.8);
- poly([-4,0,8,6,22,32,17,41,10,28,-7,14],'#b99b84','#d0b18c99',.8);
+ poly([-4,0,8,6,22,32,17,41,10,28,-7,14],'#b99b84');path([8,6,22,32,17,41,10,28],'#d0b18c99',.8);
  path([-2,7,10,14],'#bfa76f',4);path([9,20,15,29],'#786f6599',.8);ell(20,36,5,5,'#b99b84');
  glow(30,-9,34+cast*45,cast?'#80f7c985':'#79d9ce34');ell(30,-9,5+cast*6,5+cast*6,'#a7ebcd');g.restore();
- drawCharacterHead(2,0,-155);
+ poly([-11,-129,9,-128,12,-120,-10,-121],'#141d26',edge,.8);drawCharacterHead(2,0,-148);
 }
 function drawVersoBody(sway,ac){
  const edge='#a8a28e88';
@@ -276,6 +277,7 @@ function drawVersoBody(sway,ac){
  path([-25,-37,-10,-36],'#b4a26d88',1);path([10,-37,24,-38],'#b4a26d88',1);
  poly([-19,-94,17,-94,24,-77,21,-65,4,-58,-4,-63,-12,-58,-25,-66,-24,-79],'#252b32',edge,.9);
  poly([-26,-117,-18,-87,-28,-65,-34+sway*.4,-28,-6,-39,0,-66,7,-37,33+sway*.4,-31,25,-69,19,-93,29,-118],'#252a30',edge,1);
+ poly([27,-116,38,-99,29,-77,19,-75,16,-100],'#202832',edge,.9);path([31,-93,21,-87],'#6d666b',3);
  const coat=g.createLinearGradient(-27,-123,28,-83);coat.addColorStop(0,'#3a3b3c');coat.addColorStop(.55,'#252d33');coat.addColorStop(1,'#17222b');
  poly([-29,-122,-10,-131,13,-127,31,-110,21,-94,21,-85,-21,-85,-22,-99,-32,-113],coat,edge,1);
  poly([-23,-92,21,-90,23,-80,-23,-82],'#635073','#af99b388',.8);
@@ -287,15 +289,15 @@ function drawVersoBody(sway,ac){
  // Broken tufts suggest the grey fur collar without a bright wireframe outline.
  poly([-27,-126,-21,-134,-16,-132,-11,-137,-5,-134,1,-136,7,-132,13,-134,20,-128,24,-124,18,-120,13,-123,8,-120,2,-125,-4,-121,-11,-126,-17,-122,-21,-125],'#aaa99e','#d0cbb76b',.6);
  poly([25,-114,29,-112,32+sway*.2,-64,28+sway*.2,-61],'#ab965e');
- poly([27,-116,38,-99,29,-77,19,-75,16,-100],'#202832',edge,.9);
- path([31,-93,21,-87],'#6d666b',3);ell(24,-75,5,5,'#252b31');
+
+ ell(24,-75,5,5,'#252b31');
  g.save();g.scale(-1,1);g.translate(27,-114);g.rotate(Math.sin(T)*.03+ac*.75);
- poly([-4,0,9,6,22,32,13,41,4,26,-9,10],'#282d36',edge,1);path([8,20,18,30],'#706b7388',3);
+ poly([-4,0,9,6,22,32,13,41,4,26,-9,10],'#282d36');path([9,6,22,32,13,41,4,26],edge,1);path([8,20,18,30],'#706b7388',3);
  ell(17,33,5,6,'#31343a');g.translate(17,33);g.rotate(-.18-ac*1.9);
  g.shadowColor='#b8d9e8';g.shadowBlur=4;
  poly([-5,8,-5,-81,0,-110,7,-87,6,8],'#8cabb9','#c7dce1',.9);poly([-1,-89,0,-105,3,-87,2,7,-1,7],'#4c6472');
  path([-16,7,17,7],'#b5a06d',3);path([1,10,1,25],'#26202b',5);ell(1,26,3,3,'#a99568');g.shadowBlur=0;g.restore();
- drawCharacterHead(1,0,-159);
+ poly([-10,-134,8,-134,12,-125,-12,-125],'#202730',edge,.7);drawCharacterHead(1,0,-151);
 }
 function drawBackAlly(x,y,mage){
  g.save();g.translate(x-dodgeAmount()*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
