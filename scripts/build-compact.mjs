@@ -41,12 +41,9 @@ let compactScript = '(()=>{' + statements.map(node => {
   const code = original.slice(node.start, node.end);
   if (node.type === 'FunctionDeclaration') {
     if (overrides.has(node.id.name)) { replaced.add(node.id.name); return overrides.get(node.id.name); }
-    if (['stopTrack', 'syncTrackPlayback', 'setTrackLabel'].includes(node.id.name)) return '';
   }
   if (node.type === 'VariableDeclaration' && node.declarations.some(d => d.id.name === 'audio')) return audioVariables;
   if (node.type === 'ForStatement' && /(?:petals|flowers)\.push\(/.test(code)) return '';
-  if (/^(?:trackBtn|trackInput)(?:=|\.)/.test(code)) return '';
-  if (code.startsWith('sb.onclick=')) return "sb.onclick=()=>{soundOn=!soundOn;sb.textContent=soundOn?'♫ EVERY STEP':'♫ SOUND: OFF';if(soundOn)initAudio()};";
   return code;
 }).join('\n') + '})();';
 if (replaced.size !== overrides.size) throw new Error('An expected compact override was not applied.');
@@ -76,9 +73,7 @@ function visit(node) {
 visit(parse(compactScript, { ecmaVersion: 'latest' }));
 for (const edit of edits.sort((a, b) => b.start - a.start)) compactScript = compactScript.slice(0, edit.start) + edit.text + compactScript.slice(edit.end);
 
-body = body.replace(/<button\b[^>]*id="music"[\s\S]*?<\/button>/, '')
-  .replace(/<input\b[^>]*id="musicfile"[^>]*>/, '')
-  .replace(/<div class="brand">[\s\S]*?<\/div>/, '')
+body = body.replace(/<div class="brand">[\s\S]*?<\/div>/, '')
   .replace(/<span class="tagline">[\s\S]*?<\/span>/, '')
   .replace(/(<button data-slot="[0-3]">)[\s\S]*?<\/button>/g, '$1</button>');
 

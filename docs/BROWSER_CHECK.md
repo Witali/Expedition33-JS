@@ -402,4 +402,29 @@ The full ZIP is 14,431 bytes after ECT and still exceeds the target by 1,119.
 The compact ZIP is 13,117 bytes. These updated measurements include Renoir's
 subsequent four-unit head adjustment, visually checked in the built-in browser.
 The nine relevant head/world/audio regression checks passed. The compression
-goal remains paused. No push or deployment was performed.
+goal was paused at that checkpoint. No push or deployment was performed.
+
+## External soundtrack removal (2026-12-03)
+
+The user resumed compression work and explicitly requested removing external
+soundtrack loading. Removed its button, file input, object-URL lifecycle,
+HTMLAudioElement playback and scheduler handoff. Built-in score synthesis,
+music/effect quality, mute control, battle rules and rendering remain unchanged.
+The compact builder now shares the sound-toggle handler without an override.
+
+All 19 Node checks passed, including the original exact audio-event baseline,
+compiled keyboard/touch actions and instrument-pruning guards. In the built-in
+browser the 75 layout cases passed. A 42-second native Web Audio render differed
+from the original by at most 4.470348358154297e-8 per sample and RMS
+7.923915603843212e-10; repeating the unchanged reference produced maximum
+4.470348358154297e-8 and RMS 7.66848100734426e-10.
+
+Checked the packed full game: no file inputs, sound off/on, skills/back, F attack
+from the focused canvas and restart. The scene retained the corrected models.
+A captured MutationObserver TypeError had no game source location; neither the
+source nor compiled game contains that API, so its origin remains unconfirmed.
+No listening or physical-device assessment was performed.
+
+Full ZIP: 14,209 bytes after ECT, 222 bytes smaller than the preceding build and
+897 bytes over the target. Compact ZIP: 13,113 bytes. The goal remains active;
+all other preservation requirements still apply. Nothing was pushed or published.

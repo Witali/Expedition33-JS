@@ -14,8 +14,8 @@ procedural 2D interpretations; official character images are not embedded.
 
 Open detailed/index.html or compact/index.html in a modern browser. The HTML
 files are self-contained and need no install or runtime network requests.
-Enable sound through an action or the music button. The detailed version can
-also load a soundtrack file selected locally by the player.
+Enable the built-in music and effects through an action or the music button.
+External soundtrack-file loading was removed at the user's request.
 
 | Situation | Controls |
 | --- | --- |
@@ -35,7 +35,7 @@ context-dependent Q/W/E skill slots and E parry / Q dodge.
 
 The detailed HTML owns shared models, battle rules and UI. The compact file is
 generated from that source with the recovered compact scenery/sound policy and
-a smaller color palette. Its current complete contest ZIP is **13,117 bytes**,
+a smaller color palette. Its current complete contest ZIP is **13,113 bytes**,
 within the **13,312-byte** target; that limit applies to the entire ZIP, not raw
 HTML. The recovered archives remain unchanged under original-archives/.
 

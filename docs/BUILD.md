@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 17,082 |
-| Generated contest ZIP | 13,117 |
-| Remaining ZIP budget | 195 |
-| Same build with minification and ZIP only | 15,475 |
+| Generated compact HTML | 17,072 |
+| Generated contest ZIP | 13,113 |
+| Remaining ZIP budget | 199 |
+| Same build with minification and ZIP only | 15,467 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-c1fb4afc48c0139e9d966ebcb265f785b06a4d9fed76ebdfe1e42dad9ba6d2c4
+6380f7acccf459c943d3f49b5fccca0bbad601dd97f5781e2e6b8aa39ba9bd89
 
 ## Rebuild
 
@@ -56,9 +56,10 @@ The recovered compact background and sound functions are kept in
 scripts/compact-scene.js and scripts/compact-audio.js. Both variants now reuse
 the detailed HTML's command interface and stylesheet, consolidated by
 scripts/styles.mjs; the unused separate compact stylesheet was removed.
-As in the recovered compact variant, scenery is simpler,
-the sound engine uses fewer synthesis layers, and local soundtrack-file loading
-is available only in the detailed variant. The music score remains shared.
+As in the recovered compact variant, scenery is simpler and the sound engine
+uses fewer synthesis layers. The music score remains shared. External soundtrack
+loading was subsequently removed from the detailed variant at the user's request;
+the compact builder no longer needs a separate removal pass for that feature.
 
 Further savings come from Terser minification, explicit internal-record field
 renaming, a four-bit-per-channel compact color palette, Roadroller packing and
@@ -74,7 +75,7 @@ See BROWSER_CHECK.md for observed gameplay results and remaining test limits.
 ## Full-feature compression work
 
 The separate full build preserves the detailed scenery, exact geometry and
-palette, all current synthesis layers, local soundtrack loading and responsive
+palette, all current synthesis layers and responsive
 controls. It is still **over the 13,312-byte limit** and does not replace either
 published HTML variant.
 
@@ -155,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **14,431 ZIP bytes** with ECT, down from
-15,391. It still needs a 1,119-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,646 bytes; packed HTML is 19,239 bytes, compiled
-JavaScript 44,952 bytes and consolidated CSS 3,801 bytes. Full ZIP SHA-256:
-35a97786ee1c670f176efb1dc5b9b4e9e28b6ec7e68e97f6124c4be6dc788aa8
+The complete full build now measures **14,209 ZIP bytes** with ECT, down from
+15,391. It still needs an 897-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,413 bytes; packed HTML is 18,942 bytes, compiled
+JavaScript 44,267 bytes and consolidated CSS 3,774 bytes. Full ZIP SHA-256:
+90039d8af1c110dfac0543194a40c2139b9d12beaacc81ab9f9036f0d7b67a3d
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -179,12 +180,15 @@ introduced in the full build. The original ZIPs remain unchanged.
 
 The formal acceptance target remains the entire standalone ZIP at or below
 13,312 bytes, with all established actions, scene/model detail, full synthesis,
-local soundtrack selection and keyboard/touch input validated. This checkpoint
+keyboard/touch input validated. External soundtrack selection was explicitly
+removed from the acceptance scope by the user on 2026-12-03. This checkpoint
 does not meet that size criterion and has not been pushed or published.
 
-The size goal is paused by the user. The latest rebuild includes only the
-requested four-unit downward adjustment of Renoir's head; experimental packing
-parameters remain excluded from the maintained build.
+The user resumed the size goal and requested removal of external soundtrack
+loading. The file input, button, object-URL lifecycle, HTMLAudioElement playback
+and scheduler handoff are removed; the procedural score and battle effects are
+retained. This is the only newly authorized feature removal. Experimental
+packing parameters remain excluded until measured and verified.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local

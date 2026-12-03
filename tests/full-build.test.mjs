@@ -25,7 +25,7 @@ test('Closure and Terser preserve reachable Canvas and audio operations',async()
 test('instrument pruning stops when a call uses the bowed branch or a dynamic timbre',()=>{
  for(const call of ['instrument(440,0,1,2,.1);','instrument(440,0,1,actor,.1);']){
   const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
-  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('function stopTrack()',call+'function stopTrack()');
+  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('updateControls();requestAnimationFrame(frame);',call+'updateControls();requestAnimationFrame(frame);');
   assert.equal(optimizeGame(script),script);
  }
 });
