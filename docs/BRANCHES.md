@@ -4,7 +4,7 @@ Snapshot: 2026-12-03. Scope: all local branches and remote-tracking refs known t
 
 | Branch | Ref type | Status | Purpose |
 | --- | --- | --- | --- |
-| `codex/unified-action-ui` | Local | Active | Unified native command buttons/shared CSS, shared gradient setup and keyboard dispatch, and corrected character layering/poses. External soundtrack loading removed at the user's request; built-in sound retained. Nineteen Node checks, 75 layout cases and native audio comparison pass. Full ZIP is 13,936 bytes, 624 over the active 13,312-byte goal; compact ZIP is 13,022 bytes. Local checkpoint 73bcc95; not integrated or published. |
+| `codex/unified-action-ui` | Local | Active | Unified native command buttons/shared CSS, gradients, keyboard dispatch, battle initialization and generated HTML, plus corrected character layering/poses. External soundtrack loading removed at the user's request; built-in sound retained. Nineteen Node checks, 105 style/body comparisons, 75 layout cases and native audio comparison pass. Full ZIP is 13,891 bytes, 579 over the active 13,312-byte goal; compact ZIP is 13,003 bytes. Local checkpoint 0ce538e; not integrated or published. |
 | `codex/full-13k` | Local | Integrated | Shared audio/motion refactors, exact behavior checks and reproducible full-build measurements merged into main. Full-feature ZIP remains 15,391 bytes; further compression is still needed. |
 | `codex/living-combo-targets` | Local | Integrated | Refresh Renoir's combo targets before each strike so defeated heroes are excluded; regression checks included and integrated into main. |
 | `codex/center-turn-labels` | Local | Integrated | Centered initiative labels, right-handed allied poses and animated forward sword swings; integrated into main. |
