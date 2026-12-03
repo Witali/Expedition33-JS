@@ -548,6 +548,19 @@ measured 12,973 bytes, but the user subsequently requested retaining compact as
 history. Its committed 13,001-byte snapshot is preserved without this update.
 These changes remain local and unpublished.
 
+## AP alignment (2026-12-03)
+
+The user requested aligning action-point diamonds with the HP-value row and the
+health bar's right edge. All three hero panels share the same alignment helper.
+Visually checked the actual packed full game in the built-in browser. The row
+ends at the bar edge for all heroes; counts through the nine-AP cap are covered
+by the new bounds check. All 21 Node tests pass.
+
+Original world fixtures are unchanged. A narrow adapter restores only the
+requested AP placement when comparing the rest of the HUD/world against old
+fixtures; the native formula checker uses the same explicitly scoped adapter.
+Full ZIP is now 13,823 bytes, 511 over the goal. Compact remains frozen.
+
 The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
 compiled physical-key handlers, with matching button labels. The checks also
 cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the

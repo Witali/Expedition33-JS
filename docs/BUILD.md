@@ -163,11 +163,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,803 ZIP bytes** with ECT, down from
-15,391. It still needs a 491-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,003 bytes; packed HTML is 18,397 bytes, compiled
-JavaScript 42,598 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-187d13264a667fc07c90bf2f51cbbe73acfde8ef0749a02125ee004fcb46a4c4
+The complete full build now measures **13,823 ZIP bytes** with ECT, down from
+15,391. It still needs a 511-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,030 bytes; packed HTML is 18,424 bytes, compiled
+JavaScript 42,624 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+0593e8ee98a1925f8cf0c3b8f8bcbeb5b9a25b8ec9e9adc76f4b06c9df69f311
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -281,6 +281,11 @@ equally before comparison; cold reference copies differed in their first two
 frames. All compared warmed pixel bytes match exactly. Timing is diagnostic
 only, not a physical-device frame-rate guarantee. Attributes are recalculated
 each frame instead of retained in memory.
+
+The later requested AP layout right-aligns diamonds with each HP bar and moves
+them onto the HP-value row. Its narrow baseline adapter restores only that
+intentional HUD change for old world/pixel fixtures; the old hashes are retained.
+All 21 Node checks pass, including the new alignment bounds check.
 
 A shared formula for Maelle/Lune torso contours preserved drawing but increased
 the full ZIP by 48 bytes in isolation, so it remains excluded. Grouped drawing

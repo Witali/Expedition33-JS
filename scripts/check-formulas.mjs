@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {restoreReferenceActionPoints} from '../tests/hud-baseline.mjs';
 
 // Retain the pre-formula source as an independent native-pixel reference.
 const before=execFileSync('git',['show','ec42e03:detailed/index.html'],{encoding:'utf8'});
-const after=fs.readFileSync(process.argv[2]||'detailed/index.html','utf8');
+const after=restoreReferenceActionPoints(fs.readFileSync(process.argv[2]||'detailed/index.html','utf8'));
 const hook=`function requestAnimationFrame(){}soundOn=false;updateBattle=()=>{};Math.random=()=>.5;
 window.formulaFrame=(time,px,id)=>{restart();T=time;parX=mouseX=px;
  if(id>=0){actor=id;phase='playerAnim';attack={hero:id,type:'attack',start:T-.19,impact:T+10,resolved:false};}
