@@ -2,7 +2,7 @@
   "maxMemoryMB": 150,
   "precision": 14,
   "sse": true,
-  "modelRecipBaseCount": 26,
+  "modelRecipBaseCount": 34,
   "modelMaxCount": 4,
   "sparseSelectors": [
     0,
@@ -13,13 +13,13 @@
     13,
     26,
     38,
-    160,
-    340,
-    393,
-    449
+    161,
+    321,
+    441,
+    452
   ],
-  "recipLearningRate": 1736,
-  "pairRecipLearningRate": 434,
+  "recipLearningRate": 1614,
+  "pairRecipLearningRate": 538,
   "numAbbreviations": 0,
   "dynamicModels": 1
 }

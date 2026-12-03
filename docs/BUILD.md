@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,882 ZIP bytes** with ECT, down from
-15,391. It still needs a 570-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,095 bytes; packed HTML is 18,499 bytes, compiled
+The complete full build now measures **13,874 ZIP bytes** with ECT, down from
+15,391. It still needs a 562-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,082 bytes; packed HTML is 18,490 bytes, compiled
 JavaScript 42,815 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-b54c05698edbe959b2c63560a3fa2c2df76653bbc3854ea1a683650184027618
+db702891f79162a2f1e383962dbaa1b1dbc8692c289c2bd33f81a9052881af78
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -253,6 +253,13 @@ context tables saved 41 bytes while increasing table storage from 84 to 330 MB;
 the maintained memory setting is unchanged. Alternate byte alphabets and
 29–31-bit ANS state experiments did not improve the maintained ZIP and remain
 local experiments.
+
+A subsequent deterministic packing search evaluated 229 parameter candidates
+against complete 7-Zip archives and tested the best twelve with ECT. The adopted
+candidate saves 8 more bytes after ECT; the best 7-Zip candidate was not the best
+ECT candidate. The memory setting, precision and unpacked JavaScript are
+unchanged. Two maintained builds produced the same ZIP hash above, and AST and
+ZIP-extraction round trips passed. This is still above the full-build limit.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local

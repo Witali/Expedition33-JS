@@ -498,3 +498,27 @@ the full game, without a game source location; its origin remains unconfirmed.
 
 Full ZIP: 13,891 bytes, 579 over the goal. Compact ZIP: 13,003 bytes.
 These changes are local only; no push or publication was performed.
+
+## Shared rectangle drawing and packing search (2026-12-03)
+
+All 20 Node checks pass, including a new pre-refactor operation baseline for
+filled overlays, particles, QTE, notices, both endings and a flashing frame.
+The compiled drawing comparison includes the same additional states. Existing
+rendering and audio fixtures remain unchanged.
+
+The complete packed full game opened in the built-in browser. Actual controls
+opened skills with E, returned with Backspace, used a potion, started an F attack,
+passed with Tab, restarted and switched sound off/on. Visually inspected the
+scene, healing notice and sword trail; this was not a complete victory/defeat
+playthrough. Captured warning/error logs were empty in this fresh game tab.
+
+The separate native browser check passed 75 layout cases and the 42-second
+Web Audio comparison. Maximum sample difference was 3.725290298461914e-8 and
+RMS difference 7.981185967202228e-10. Repeating the unchanged reference produced
+maximum 2.9802322387695312e-8 and RMS 8.017122583008362e-10. Synthetic touch
+handlers remain covered by the Node checks; no physical-phone or listening
+assessment was performed.
+
+Full ZIP: 13,874 bytes, 562 over the goal. Compact ZIP: 13,001 bytes.
+Two full builds produced the same SHA-256 recorded in BUILD.md. Nothing was
+pushed or published; the full-size acceptance criterion remains unmet.
