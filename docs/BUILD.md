@@ -147,7 +147,7 @@ The download control is excluded from the standalone game's body. It is a
 website transport control; the downloaded archive contains only index.html and
 does not recursively embed or require another ZIP. Its gameplay is self-contained
 and opens locally. On the website the ZIP is a companion static download.
-The current archive is 13,823 bytes, still 511 over the full-size goal; the
+The current archive is 13,847 bytes, still 535 over the full-size goal; the
 download button does not claim that the goal has been reached. Compact stays frozen.
 
 ## Preserved rendering and synthesis
@@ -187,11 +187,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,823 ZIP bytes** with ECT, down from
-15,391. It still needs a 511-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,030 bytes; packed HTML is 18,424 bytes, compiled
-JavaScript 42,624 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-0593e8ee98a1925f8cf0c3b8f8bcbeb5b9a25b8ec9e9adc76f4b06c9df69f311
+The complete full build now measures **13,847 ZIP bytes** with ECT, down from
+15,391. It still needs a 535-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,056 bytes; packed HTML is 18,450 bytes, compiled
+JavaScript 42,721 bytes and consolidated CSS 3,646 bytes. Full ZIP SHA-256:
+559ae3d5802c5a21132983f5b08537629121e0a32913cc8abafbe873b0f4c73c
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls

@@ -576,6 +576,13 @@ an altered ZIP record, then accepted the restored correct pair. The future
 Pages workflow stages that checked pair and the historical compact snapshot.
 No push, workflow dispatch or publication was performed.
 
+The user then requested centering the three header icons. They now share
+28×28 buttons, zero padding, centered flex alignment, 16-pixel icons and a
+16-pixel line height. Native computed styles and a screenshot confirmed the
+alignment, including after switching sound off/on. Rebuilt and reviewed the
+download artifact: full ZIP is 13,847 bytes, 535 over the goal. The extra header
+styling is retained as requested; compact is unchanged.
+
 The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
 compiled physical-key handlers, with matching button labels. The checks also
 cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the
