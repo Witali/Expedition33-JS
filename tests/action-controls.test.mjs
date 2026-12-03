@@ -11,7 +11,7 @@ const hooks=`soundOn=false;updateControls();globalThis['actionsTest']={
  'finish'(result){over=result;phase='done';updateControls()},
  'state'(){return JSON.stringify({'phase':phase,'over':over,'actor':actor,'selected':selectedSkill,'boss':boss,'ap':party.map(p=>p.ap),'hp':party.map(p=>p.hp),'potions':itemCount,'hitAt':getImpact()?.at,'defended':getImpact()?.defended,'attackType':attack?.type})}
 };`;
-const program=source.replace('updateControls();requestAnimationFrame(frame);',hooks);
+const program=source.replace('requestAnimationFrame(frame);',hooks);
 function controller(code){
  const element=(slot='')=>({dataset:{slot},style:{},events:{},getContext:()=>({}),addEventListener(name,fn){this.events[name]=fn;},classList:{toggle(){}}});
  const buttons=Array.from({length:4},(_,i)=>element(String(i))),panel=element(),hint=element(),elements=new Map(),keys={};
@@ -23,6 +23,7 @@ function controller(code){
 }
 
 function keyboardAndTouch(g){
+ assert.equal(g.state().phase,'select');assert.equal(g.state().actor,0);assert.equal(g.state().boss,360);assert.equal(g.state().potions,3);assert.deepEqual(g.state().hp,[116,144,100]);assert.deepEqual(g.state().ap,[3,2,4]);
  for(const [id,name]of ['FENCING FURY','COMBO','ICE LANCE'].entries()){
   g.select(id,9);g.tap(1);assert.ok(g.buttons[0].innerHTML.includes(name));assert.ok(g.buttons[0].innerHTML.includes('Q'));assert.ok(g.buttons[1].innerHTML.includes('W'));assert.ok(g.buttons[2].innerHTML.includes('E'));g.tap(3);assert.ok(g.panel.className.endsWith('main'));
  }

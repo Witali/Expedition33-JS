@@ -25,14 +25,14 @@ test('Closure and Terser preserve reachable Canvas and audio operations',async()
 test('instrument pruning stops when a call uses the bowed branch or a dynamic timbre',()=>{
  for(const call of ['instrument(440,0,1,2,.1);','instrument(440,0,1,actor,.1);']){
   const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
-  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('updateControls();requestAnimationFrame(frame);',call+'updateControls();requestAnimationFrame(frame);');
+  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('requestAnimationFrame(frame);',call+'requestAnimationFrame(frame);');
   assert.equal(optimizeGame(script),script);
  }
 });
 
 test('advanced compilation preserves the dynamic Tab command lookup',async()=>{
  const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
- const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('updateControls();requestAnimationFrame(frame);',"soundOn=false;globalThis['readAP']=()=>party[0].ap;updateControls();");
+ const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('requestAnimationFrame(frame);',"soundOn=false;globalThis['readAP']=()=>party[0].ap;updateControls();");
  const element=()=>({getContext:()=>({}),style:{},dataset:{slot:'0'},addEventListener(){},classList:{toggle(){}}});
  let keydown;
  const runtime={document:{getElementById:element,querySelector:element,querySelectorAll:()=>Array.from({length:4},element),addEventListener(){}},window:{addEventListener(name,fn){if(name==='keydown')keydown=fn;}},atob:s=>Buffer.from(s,'base64').toString('binary')};

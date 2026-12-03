@@ -17,11 +17,11 @@
 (()=>{'use strict';
 const c=document.getElementById('screen'),g=c.getContext('2d',{alpha:false}),W=960,H=540,TAU=Math.PI*2;
 const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
-let T=0,last=0,parX=0,mouseX=0,shake=0,flash=0,phase='select',attack=null,hitAt=0,HP=100,boss=360,AP=3,combo=0,over='',notice='',noticeUntil=0,noticeTone='#ffdfaa',hurtUntil=0,bossHurt=0,dodging=0,wonAt=0,round=0,actor=0,menu='main',bossGuard=false,changeAt=0,enemySeq=null,turnPointer=0,enemyCount=0,goodParries=0,qteEnd=0,qteResult=-1;
-const party=[{name:'MAELLE',hp:116,max:116,ap:3,color:'#d36f7d',abbr:'M'}, {name:'VERSO',hp:144,max:144,ap:2,color:'#abc9da',abbr:'V'}, {name:'LUNE',hp:100,max:100,ap:4,color:'#8cdec4',abbr:'L'}],order=[0,3,1,3,2,3];
+let T,last,parX=0,mouseX=0,shake,flash,phase,attack,hitAt,HP=100,boss,AP=3,combo,over,notice,noticeUntil,noticeTone='#ffdfaa',hurtUntil,bossHurt,dodging,wonAt,round,actor,menu,bossGuard,changeAt,enemySeq,turnPointer,enemyCount,goodParries,qteEnd,qteResult=-1;
+const party=[{name:'MAELLE',max:116,color:'#d36f7d',abbr:'M'}, {name:'VERSO',max:144,color:'#abc9da',abbr:'V'}, {name:'LUNE',max:100,color:'#8cdec4',abbr:'L'}],order=[0,3,1,3,2,3];
 const skills=[[['FENCING FURY',3,40,'Three quick thrusts'],['SPARK',2,24,'Fire bypasses parries'],['VIRTUOSE STANCE',2,32,'Powerful single strike']],[['COMBO',3,44,'Two slashes'],['SLASH',2,29,'Pierces enemy guard'],['BREAKTHROUGH',4,65,'Devastating sword strike']],[['ICE LANCE',2,28,'Ice and brittleness'],['FIRE RAIN',3,43,'Flaming fragments'],['HEALING LIGHT',3,-44,'Restore party health']]];
 const particles=[],textFX=[],petals=[],flowers=[],debris=[];
-let audio,musicTimer,musicBus,noiseBuf,soundOn=true,nextSong=0,barNum=0,octave=2,melPos=0,melTick=0,waves=[],warnSwish=false;
+let audio,musicTimer,musicBus,noiseBuf,soundOn=true,nextSong=0,barNum=0,octave=2,melPos=0,melTick=0,waves=[],warnSwish;
 const rnd=(i)=>{let z=Math.sin(i*127.1+78.233)*43758.5453;return z-Math.floor(z)};
 for(let i=0;i<70;i++)petals.push({x:rnd(i+2)*1000,y:rnd(i+22)*550,sp:13+rnd(i+31)*28,size:1+rnd(i+90)*3,z:rnd(i+101),tone:rnd(i+145)});
 for(let i=0;i<200;i++)flowers.push({x:rnd(i+300)*1050-45,y:362+rnd(i+600)**.67*130,h:rnd(i+800)*17+2,kind:rnd(i+400),z:rnd(i+170)});
@@ -329,10 +329,11 @@ for(let i=textFX.length-1;i>=0;i--){let a=textFX[i];a.life-=dt;if(a.life<=0){tex
 function bar(x,y,w,h,p,col){g.fillStyle='#091017dd';g.fillRect(x,y,w,h);g.fillStyle='#41373b';g.fillRect(x+2,y+2,w-4,h-4);let gr=linearGradient(x,0,x+w,0,0,col,1,'#e9d6b0');g.fillStyle=gr;g.fillRect(x+2,y+2,(w-4)*cl(p/100,0,1),h-4);g.strokeStyle='#baaa8d8e';g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1)}
 function getImpact(){return phase==='enemy'?enemySeq?.hits[enemySeq.index]:null}
 function prepareEnemyHit(){const h=getImpact();if(!h)return;const alive=live();h.targets=enemySeq.aoe?alive:h.targets.filter(i=>alive.includes(i));if(!h.targets.length&&alive.length)h.targets=[alive[(enemyCount+enemySeq.index)%alive.length]]}
-let itemCount=3,baseGuard=0,selectedSkill=0;
+let itemCount,baseGuard=0,selectedSkill;
 const live=()=>party.map((p,i)=>p.hp>0?i:-1).filter(i=>i>=0),allDead=()=>party.every(p=>p.hp<=0);
 const heroX=[312,158,498],heroY=[435,425,425];
-function restart(){T=0;last=0;shake=0;flash=0;phase='select';hitAt=0;attack=null;party[0].hp=116;party[1].hp=144;party[2].hp=100;party.forEach((p,i)=>p.ap=[3,2,4][i]);boss=360;combo=0;over='';notice='';noticeUntil=0;hurtUntil=0;bossHurt=0;dodging=0;wonAt=0;round=0;actor=0;menu='main';bossGuard=false;changeAt=0;enemySeq=null;turnPointer=0;enemyCount=0;goodParries=0;qteEnd=0;qteResult=-1;itemCount=3;selectedSkill=0;particles.length=0;textFX.length=0;warnSwish=false;updateControls()}
+function restart(){T=0;last=0;shake=0;flash=0;phase='select';hitAt=0;attack=null;party.forEach((p,i)=>{p.hp=p.max;p.ap=[3,2,4][i]});boss=360;combo=0;over='';notice='';noticeUntil=0;hurtUntil=0;bossHurt=0;dodging=0;wonAt=0;round=0;actor=0;menu='main';bossGuard=false;changeAt=0;enemySeq=null;turnPointer=0;enemyCount=0;goodParries=0;qteEnd=0;qteResult=-1;itemCount=3;selectedSkill=0;particles.length=0;textFX.length=0;warnSwish=false;updateControls()}
+
 function bossDamage(n,where=760){boss=Math.max(0,boss-n);bossHurt=T+.35;flash=.13;shake=9;floatText('−'+n,where,215,'#ffdfac',28);sprinkle(where,260,'#eacb9a',29);tone(140,.24,'sawtooth',.055,.38);air(.6,0,true);if(!boss){over='victory';phase='done';wonAt=T;message('RENOIR DEFEATED!','#ffdfa0');tone(784,1,'sine',.09,1.4);updateControls()}}
 function hurtHero(i,n){let p=party[i];if(!p||p.hp<=0)return;p.hp=Math.max(0,p.hp-n);hurtUntil=T+.46;floatText('−'+n,heroX[i],270,p.color,24);sprinkle(heroX[i],310,p.color,17,.7);shake=12;air(.3,0,true);if(allDead()){over='defeat';phase='done';wonAt=T;message('THE EXPEDITION HAS FALLEN','#ffb0b6');updateControls()}}
 function goTransition(delay=.6){if(over)return;phase='transition';changeAt=T+delay;updateControls()}
@@ -419,6 +420,6 @@ const fs=document.getElementById('full'),sb=document.getElementById('sound');
 fs.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}try{await document.querySelector('main').requestFullscreen?.();await screen.orientation?.lock?.('landscape')}catch(e){}};
 document.addEventListener('fullscreenchange',()=>fs.textContent=document.fullscreenElement?'▣ WINDOW':'⛶ FULLSCREEN');
 sb.onclick=()=>{soundOn=!soundOn;sb.textContent=soundOn?'♫ EVERY STEP':'♫ SOUND: OFF';if(soundOn)initAudio()};
-updateControls();requestAnimationFrame(frame);
+restart();requestAnimationFrame(frame);
 })();
 </script></body></html>

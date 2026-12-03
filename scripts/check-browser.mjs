@@ -11,14 +11,14 @@ async function audio(html){
  // playback lifecycle operation; the native graph and sample renderer stay real.
  const setup="let seed=1234567,clock=0;Math.random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};window.AudioContext=function(){const context=new OfflineAudioContext(1,44100*42,44100);Object.defineProperty(context,'currentTime',{get:()=>clock});context.resume=()=>Promise.resolve();return context};window.setInterval=()=>1;";
  const test="window.checkAudio=async()=>{seed=1234567;initAudio();for(let k=0;k<4;k++)instrument(440,.1,.7,k,.05);tone();air();air(1,0,true);clang();for(clock=0;clock<41;clock+=.085)songScheduler();const rendered=await audio.startRendering(),samples=rendered.getChannelData(0);let peak=0,power=0;for(const value of samples){peak=Math.max(peak,Math.abs(value));power+=value*value;}const hash=await crypto.subtle.digest('SHA-256',samples.buffer);return {hash:[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join(''),peak,rms:Math.sqrt(power/samples.length),samples:samples.length,pcm:samples};};";
- const replacement=setup+script.replace('updateControls();requestAnimationFrame(frame);',test);
+ const replacement=setup+script.replace('requestAnimationFrame(frame);',test);
  const f=await frame(html.replace(script,()=>replacement),960,540);
  try{return await f.contentWindow.checkAudio();}finally{f.remove();}
 }
 async function layouts(){
  const script=sources[1].match(/<script>([\\s\\S]*?)<\\/script>/)[1];
  const hook="soundOn=false;window.checkState=(id,mode)=>{actor=id;phase=mode==='main'||mode==='skills'?'select':mode;menu=mode;over=mode==='done'?'victory':'';updateControls()};updateControls();";
- const html=sources[1].replace(script,()=>script.replace('updateControls();requestAnimationFrame(frame);',hook));
+ const html=sources[1].replace(script,()=>script.replace('requestAnimationFrame(frame);',hook));
  let cases=0;
  for(const [w,h]of [[375,812],[390,844],[844,390],[960,540],[1280,720]]){
   const f=await frame(html,w,h),d=f.contentDocument,view=f.contentWindow;let errors=[];

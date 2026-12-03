@@ -18,7 +18,7 @@ function game(hp,previousEnemyCount){
     advance(time){T=time;updateBattle()},defend,
     snapshot(){return JSON.stringify({phase,over,party,enemySeq})}
   };`;
-  const startup='updateControls();requestAnimationFrame(frame);';
+  const startup='requestAnimationFrame(frame);';
   assert.equal(script.split(startup).length,2,'expected one game startup');
   const api=new Script(script.replace(startup,expose)).runInNewContext({document,window:{addEventListener(){}},atob:s=>Buffer.from(s,'base64').toString('binary')});
   api.setup(hp,previousEnemyCount);

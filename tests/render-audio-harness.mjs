@@ -8,7 +8,8 @@ export function instrumentGame(html,{includeUnusedInstrument=true,includeCommand
   'strike'(id){T=.32;phase='playerAnim';attack={hero:id,type:'attack',start:0};drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawBackHero(312,435);swordEffects()},
   'music'(){initAudio();chordSound(1,0,.48);bowBar(1,0,.48);for(let i of ${JSON.stringify(includeUnusedInstrument?[0,1,2,3]:[0,1,3])})instrument(440,1,.7,i,.05);tone();air();air(1,0,true);clang();songScheduler()}
  };`;
- const marker='updateControls();requestAnimationFrame(frame);';
+ // Keep production initialization intact; replace only animation scheduling.
+ const marker='requestAnimationFrame(frame);';
  if(!script.includes(marker))throw Error('Game startup marker changed');
  const skipMenu=!includeCommandMenu&&script.includes('function fanMenu()')?'fanMenu=()=>{};':'';
  return script.replace(marker,skipMenu+expose);

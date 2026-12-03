@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 16,961 |
-| Generated contest ZIP | 13,022 |
-| Remaining ZIP budget | 290 |
-| Same build with minification and ZIP only | 15,332 |
+| Generated compact HTML | 16,978 |
+| Generated contest ZIP | 13,042 |
+| Remaining ZIP budget | 270 |
+| Same build with minification and ZIP only | 15,329 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-a41ac274c91959614c8f264d45570c50e6f4711c525c5b0f0e08fa01c6f473ac
+3b525b6b4df96be67b554610a92d6a1f53d322e6cc718052653538e931ea1a11
 
 ## Rebuild
 
@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,936 ZIP bytes** with ECT, down from
-15,391. It still needs a 624-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,148 bytes; packed HTML is 18,574 bytes, compiled
-JavaScript 42,979 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-dbeddc65e7b3dbc964aac2b147dcfec572174d8ab3e43dbc25f3db4e78c5fb85
+The complete full build now measures **13,922 ZIP bytes** with ECT, down from
+15,391. It still needs a 610-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,141 bytes; packed HTML is 18,560 bytes, compiled
+JavaScript 43,293 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+e0db68d5c893fd04b763968c6d404eac1e40d4fcb65d2f401a584eade25c7823
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -222,6 +222,16 @@ Further local experiments with native-call aliases, Path2D contours, arithmetic
 output alphabets, separate integer/coordinate streams, alternative ZIP methods
 and HTML/CSS packing arrangements did not improve the maintained artifact.
 They remain excluded. The full-size acceptance criterion is still unmet.
+
+Cold startup now calls the same restart routine used after a battle. Initial
+HP/AP and resettable primitives have one owner; persistent music, pointer
+parallax, notice color and guard-cycle state retain their previous lifetimes.
+The test/browser hooks replace only initial frame scheduling, leaving production
+initialization intact for both current and historical sources. All 19 checks
+pass, including cold-start HP/AP assertions and unchanged rendering/audio
+fixtures. A local differential compared 864 command-display combinations before
+and after this refactor. This saves 14 further full-ZIP bytes; the compact ZIP
+grows by 20 bytes and remains within its limit.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
