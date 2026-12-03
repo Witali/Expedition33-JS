@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 
-export function instrumentGame(html,{includeUnusedInstrument=true}={}){
+export function instrumentGame(html,{includeUnusedInstrument=true,includeCommandMenu=true}={}){
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const expose=`globalThis['__expTest']={
   'scene'(id){T=1.25;phase='select';actor=id;menu='skills';bossGuard=true;drawSky(.2);ruins(.1);drawGround(.3);foreground(.2);drawBackAlly(158,425,false);drawBackAlly(498,425,true);drawRenoir(744,436);drawBackHero(312,435);hud()},
@@ -10,7 +10,8 @@ export function instrumentGame(html,{includeUnusedInstrument=true}={}){
  };`;
  const marker='updateControls();requestAnimationFrame(frame);';
  if(!script.includes(marker))throw Error('Game startup marker changed');
- return script.replace(marker,expose);
+ const skipMenu=!includeCommandMenu&&script.includes('function fanMenu()')?'fanMenu=()=>{};':'';
+ return script.replace(marker,skipMenu+expose);
 }
 
 export function characterize(html,options){return captureProgram(instrumentGame(html,options));}
