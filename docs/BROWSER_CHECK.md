@@ -547,3 +547,9 @@ Full ZIP is 13,803 bytes, 491 over the goal. A temporary compact regeneration
 measured 12,973 bytes, but the user subsequently requested retaining compact as
 history. Its committed 13,001-byte snapshot is preserved without this update.
 These changes remain local and unpublished.
+
+The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
+compiled physical-key handlers, with matching button labels. The checks also
+cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the
+existing touch-dodge check. Both relevant action tests pass; bindings were not
+changed.

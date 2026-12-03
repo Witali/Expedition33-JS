@@ -35,6 +35,13 @@ function keyboardAndTouch(g){
  g.select(2,4,40);g.tap(2);assert.equal(g.state().potions,2);assert.equal(g.state().hp[2],88);
  g.select(0,3);g.key('Tab');assert.equal(g.state().ap[0],4);g.advance(.49);assert.equal(g.state().phase,'enemy');assert.ok(g.buttons[0].disabled&&g.buttons[3].disabled);assert.ok(!g.buttons[1].disabled&&!g.buttons[2].disabled);
  const at=g.state().hitAt;g.advance(at-.1);g.key('e','KeyE',true);assert.equal(g.state().defended,'parry');g.advance(at+.5);const next=g.state().hitAt;g.advance(next-.25);g.tap(2);assert.equal(g.state().defended,'dodge');
+ for(const [key,code,action,slot]of [['у','KeyE','parry',1],['й','KeyQ','dodge',2]]){
+  g.select(0,3);g.key('Tab');g.advance(.49);
+  assert.ok(g.buttons[slot].innerHTML.includes(action.toUpperCase()));
+  assert.ok(g.buttons[slot].innerHTML.includes(code.slice(3)));
+  g.advance(g.state().hitAt-.1);g.key(key,code,true);
+  assert.equal(g.state().defended,action,code+' must perform its advertised defense');
+ }
  for(const ending of ['victory','defeat']){g.finish(ending);assert.ok(g.buttons[0].innerHTML.includes('FIGHT AGAIN'));assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.tap(0);assert.equal(g.state().over,'');assert.deepEqual(g.state().hp,[116,144,100]);}
  for(const key of ['r','Enter']){g.finish('victory');g.key(key,undefined,true);assert.equal(g.state().over,'victory');g.key(key);assert.equal(g.state().over,'');}
  g.select(0,0);g.tap(1);assert.ok(g.buttons.slice(0,3).every(b=>b.disabled));assert.ok(!g.buttons[3].disabled);g.key('Escape');assert.ok(g.panel.className.endsWith('main'));
