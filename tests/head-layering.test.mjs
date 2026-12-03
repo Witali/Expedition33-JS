@@ -14,7 +14,10 @@ function trace(head,id,name='drawCharacterHead',args=[id,0,0]){
  const g=new Proxy(state,{set(o,k,v){events.push(['set',k,v]);o[k]=v;return true;},get(o,k){
   if(k in o)return o[k];
   if(k==='createLinearGradient')return(...args)=>({gradient:args,addColorStop(...stop){events.push(['gradientStop',...stop]);}});
-  return(...args)=>{events.push([k,...args]);if(k==='beginPath')contour=[];else if(['moveTo','lineTo'].includes(k))contour.push(...args);else if(k==='fill')events.push(['paint',o.fillStyle,[...contour]]);};
+  return(...args)=>{events.push([k,...args]);if(k==='beginPath')contour=[];else if(['moveTo','lineTo'].includes(k))contour.push(...args);else if(k==='bezierCurveTo'||k==='quadraticCurveTo'){
+   const [x,y]=contour.slice(-2),cubic=k==='bezierCurveTo';
+   for(let i=1;i<=32;i++){const t=i/32,u=1-t;for(let axis=0;axis<2;axis++)contour.push(cubic?u**3*[x,y][axis]+3*u*u*t*args[axis]+3*u*t*t*args[axis+2]+t**3*args[axis+4]:u*u*[x,y][axis]+2*u*t*args[axis]+t*t*args[axis+2]);}
+  }else if(k==='fill')events.push(['paint',o.fillStyle,[...contour]]);};
  }});
  new Script(fn('poly')+fn('path')+fn('ell')+head+';'+name+'(...input);').runInNewContext({g,TAU:Math.PI*2,T:1.25,input:args,glow(){},drawCharacterHead(...headArgs){events.push(['head',...headArgs]);}});
  return JSON.parse(JSON.stringify(events));
@@ -30,13 +33,35 @@ test('Lune and Verso paint back hair, overlapping neck, then face in that order'
  }
 });
 
-test('Verso beard is painted in front of every hair fill',()=>{
- const events=trace(fn('drawCharacterHead'),1),lastHair=events.findLastIndex(e=>e[0]==='paint'&&e[1]==='#252a2d'),beard=events.findIndex(e=>e[0]==='paint'&&e[1]==='#353839');
- assert.ok(beard>lastHair);
+test('Verso and Renoir paint beards in front of hair and keep the nape above the beard',()=>{
+ for(const [id,hair,color]of [[1,'#252a2d','#353839'],[3,'#7b858a','#62696c']]){
+  const events=trace(fn('drawCharacterHead'),id),lastHair=events.findLastIndex(e=>e[0]==='paint'&&e[1]===hair),beard=events.findIndex(e=>e[0]==='paint'&&e[1]===color),back=events.find(e=>e[0]==='paint'&&e[1]===hair);
+  assert.ok(beard>lastHair);
+  assert.ok(Math.max(...back[2].filter((v,i)=>i%2))<=12,'back hair must not form a hood below the jaw');
+ }
 });
 
-test('Maelle and Renoir keep exactly their previous head rendering operations',()=>{
- for(const id of [0,3])assert.deepEqual(trace(fn('drawCharacterHead'),id),trace(referenceHead,id));
+test('Maelle keeps exactly her previous head rendering operations',()=>{
+ assert.deepEqual(trace(fn('drawCharacterHead'),0),trace(referenceHead,0));
+});
+
+function contains(contour,x,y){
+ let inside=false;
+ for(let i=0,j=contour.length-2;i<contour.length;j=i,i+=2){const ax=contour[i],ay=contour[i+1],bx=contour[j],by=contour[j+1];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;}
+ return inside;
+}
+
+test('Lune retains a front lock without covering the irises or right cheek',()=>{
+ const events=trace(fn('drawCharacterHead'),2),face=events.findLastIndex(e=>e[0]==='paint'&&e[1]?.gradient),locks=events.slice(face+1).filter(e=>e[0]==='paint'&&e[1]==='#17202a');
+ assert.ok(locks.length>0);
+ for(const lock of locks)for(const [x,y]of [[-2.6,-5.5],[7.4,-4.5],[9,7]])assert.ok(!contains(lock[2],x,y),'foreground hair must leave the facial landmarks visible');
+});
+
+test('Verso, Lune and Renoir have a smooth cheek instead of a second nose in the silhouette',()=>{
+ for(const id of [1,2,3]){
+  const face=trace(fn('drawCharacterHead'),id).findLast(e=>e[0]==='paint'&&e[1]?.gradient);
+  assert.ok(Math.max(...face[2].filter((v,i)=>i%2===0))<=13,'cheek must not project out to the old nose-tip point');
+ }
 });
 
 test('Lune and Verso keep their original head positions while sleeves tuck behind the torso',()=>{
