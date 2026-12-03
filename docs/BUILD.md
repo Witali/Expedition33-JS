@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 16,978 |
-| Generated contest ZIP | 13,042 |
-| Remaining ZIP budget | 270 |
-| Same build with minification and ZIP only | 15,329 |
+| Generated compact HTML | 16,927 |
+| Generated contest ZIP | 13,003 |
+| Remaining ZIP budget | 309 |
+| Same build with minification and ZIP only | 15,279 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-3b525b6b4df96be67b554610a92d6a1f53d322e6cc718052653538e931ea1a11
+90b411ae0ffcd0f51053b130cda55c53adeae140100d69aeb896d7a849a053b2
 
 ## Rebuild
 
@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,922 ZIP bytes** with ECT, down from
-15,391. It still needs a 610-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,141 bytes; packed HTML is 18,560 bytes, compiled
-JavaScript 43,293 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-e0db68d5c893fd04b763968c6d404eac1e40d4fcb65d2f401a584eade25c7823
+The complete full build now measures **13,891 ZIP bytes** with ECT, down from
+15,391. It still needs a 579-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,099 bytes; packed HTML is 18,510 bytes, compiled
+JavaScript 43,150 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+8cd0835059d449ecf168438fd71525fa7a9662aefd91077339768d4952433cc5
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -232,6 +232,15 @@ pass, including cold-start HP/AP assertions and unchanged rendering/audio
 fixtures. A local differential compared 864 command-display combinations before
 and after this refactor. This saves 14 further full-ZIP bytes; the compact ZIP
 grows by 20 bytes and remains within its limit.
+
+Both builders share static-body minification and the standalone HTML wrapper.
+They remove comments, inter-tag whitespace, safe attribute quotes and the hint
+that updateControls fills before rendering. The wrapper retains an explicit
+body for synchronous unpacking, UTF-8, language, title and viewport; only optional
+closing body/html tags are omitted. This saves another 31 full-ZIP bytes and
+39 compact-ZIP bytes. The native 105-case comparison now includes this processed
+body as well as consolidated CSS. String-delimiter experiments were larger and
+remain excluded.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local

@@ -474,3 +474,27 @@ warning/error log was empty during these checks.
 Full ZIP: 13,936 bytes after ECT, 624 over budget. Compact ZIP: 13,022 bytes.
 The final helper representation preserves exactly the same drawing operations
 as the browser-checked version. No push or publication was performed.
+
+## Shared initialization and generated HTML (2026-12-03)
+
+All 19 Node checks pass after startup and restart share battle initialization.
+The original rendering/audio fixtures remain unchanged; cold-start checks verify
+all three HP/AP values, initial actor, boss health and potion count.
+
+The native stylesheet comparison covers the actual minified body and processed
+CSS: 105 cases, zero differences under the existing 0.001-pixel tolerance.
+The separate layout/audio page passed its 75 cases and 42-second native render.
+Maximum sample difference was 2.9802322387695312e-8 and RMS
+7.741155946842216e-10; repeat-reference RMS was 7.417022388376647e-10 with
+the same maximum. This is not a listening or physical-phone assessment.
+
+The complete packed game retained UTF-8, en language, standards mode and the
+same viewport metadata despite omitted optional end tags. In-app-browser checks
+covered E skills, Backspace, Tab pass, restart, sound off/on and the potion
+button. The regenerated compact page also opened, entered/left skills and passed
+with Tab; its captured warning/error log was empty. The previously noted
+MutationObserver error recurred when navigating from the iframe check page to
+the full game, without a game source location; its origin remains unconfirmed.
+
+Full ZIP: 13,891 bytes, 579 over the goal. Compact ZIP: 13,003 bytes.
+These changes are local only; no push or publication was performed.

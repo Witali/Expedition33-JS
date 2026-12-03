@@ -9,12 +9,13 @@ import {parse} from 'acorn';
 import {consolidateStyles} from './styles.mjs';
 import {compileFull} from './full-compile.mjs';
 import {optimizeGame} from './optimize-game.mjs';
+import {minifyGameBody,standalonePage} from './markup.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url)),limit=13312;
 const source=await fs.readFile(path.join(root,'detailed/index.html'),'utf8');
 const css=[...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
 const style=consolidateStyles(css);
-const body=source.match(/<body>([\s\S]*?)<script>/)[1].replace(/<!--[\s\S]*?-->/g,'').trim();
+const body=minifyGameBody(source.match(/<body>([\s\S]*?)<script>/)[1]);
 const game=optimizeGame(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
 const code=await compileFull(game,'<style>'+style+'</style>'+body);
 console.log('Closure output: '+Buffer.byteLength(code)+' bytes.');
@@ -28,7 +29,7 @@ const {firstLine,secondLine}=packer.makeDecoder();const packed=firstLine+secondL
 let decoded;new Script(packed).runInNewContext({eval:v=>decoded=v},{timeout:10000});
 const syntax=js=>JSON.stringify(parse(js,{ecmaVersion:'latest'}),(k,v)=>['start','end','raw'].includes(k)?undefined:v);
 if(syntax(decoded)!==syntax(input))throw Error('Packed game syntax changed.');
-const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Expedition 33</title><body><script>'+packed.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+const html=standalonePage(packed);
 const dist=path.join(root,'dist'),work=path.join(dist,'full');await fs.mkdir(work,{recursive:true});
 const entry=path.join(work,'index.html');await fs.writeFile(entry,html);await fs.writeFile(path.join(dist,'full.min.js'),code);await fs.writeFile(path.join(dist,'full.css'),style);
 const stamp=new Date('2020-01-01T00:00:00Z');await fs.utimes(entry,stamp,stamp);

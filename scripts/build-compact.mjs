@@ -9,6 +9,7 @@ import { minify } from 'terser';
 import { Packer } from 'roadroller';
 import { parse } from 'acorn';
 import { consolidateStyles } from './styles.mjs';
+import { minifyGameBody, standalonePage } from './markup.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const limit = 13 * 1024;
@@ -77,7 +78,7 @@ body = body.replace(/<div class="brand">[\s\S]*?<\/div>/, '')
   .trim();
 
 // Pack markup and CSS together with the game, preserving the same renderer and rules.
-const markup = '<style>' + css.trim() + '</style>' + body.replace(/<!--[\s\S]*?-->/g, '').trim();
+const markup = '<style>' + css.trim() + '</style>' + minifyGameBody(body);
 const payload = 'document.body.innerHTML=' + JSON.stringify(markup) + ';' + compactScript;
 const { code } = await minify(payload, {
   ecma: 2020,
@@ -104,8 +105,7 @@ new Script(packed).runInNewContext({ eval: value => { decoded = value; } }, { ti
 const syntax = js => JSON.stringify(parse(js, { ecmaVersion: 'latest' }), (key, value) => ['start', 'end', 'raw'].includes(key) ? undefined : value);
 if (typeof decoded !== 'string' || syntax(decoded) !== syntax(code)) throw new Error('Packed JavaScript round-trip mismatch.');
 
-const header = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Expedition 33</title><body><script>';
-const page = js => header + js.replace(/<\/script/gi, '<\\/script') + '</script></body></html>';
+const page = standalonePage;
 const dist = path.join(root, 'dist');
 await fs.mkdir(dist, { recursive: true });
 const work = await fs.mkdtemp(path.join(os.tmpdir(), 'exp33-build-'));

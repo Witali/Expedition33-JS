@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {consolidateStyles} from './styles.mjs';
+import {minifyGameBody} from './markup.mjs';
 // Compare the processed styles, including fractional-height breakpoint behavior.
 // The reference commit precedes the responsive-rule consolidation.
 const original=execFileSync('git',['show','86c2336abdec9596477bcec8891dead82521bb66:detailed/index.html'],{encoding:'utf8'});
-const sources=[original,fs.readFileSync('detailed/index.html','utf8')].map(html=>{const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];return html.replace(css,()=>consolidateStyles(css));});
+const sources=[original,fs.readFileSync('detailed/index.html','utf8')].map((html,i)=>{const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];html=html.replace(css,()=>consolidateStyles(css));return i?html.replace(/<body>([\s\S]*?)<script>/,(_,body)=>'<body>'+minifyGameBody(body)+'<script>'):html;});
 const script=`const sources=${JSON.stringify(sources)},props=['color','backgroundImage','font','lineHeight','letterSpacing','textAlign','clipPath','opacity','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','borderRadius'];
 function frame(html,w,h){return new Promise(resolve=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;left:-20000px;border:0;width:'+w+'px;height:'+h+'px';const code=html.match(/<script>([\\s\\S]*?)<\\/script>/)[1],hook="soundOn=false;window.inspectPose=(id,mode)=>{actor=id;phase=mode==='main'||mode==='skills'?'select':mode;menu=mode;over=mode==='done'?'victory':'';updateControls()};updateControls();";f.onload=()=>resolve(f);f.srcdoc=html.replace(code,()=>code.replace('requestAnimationFrame(frame);',hook));document.body.append(f);});}
 function snapshot(f){const d=f.contentDocument,v=f.contentWindow;return [...d.querySelectorAll('main,.arena,.frame,canvas,.topline,.brand,.mini,.foot,.controlhint,#restart,#sound,#full,.controls,[data-slot]')].map(e=>{const s=v.getComputedStyle(e),r=e.getBoundingClientRect(),visible=!e.hidden&&s.display!=='none'&&s.visibility!=='hidden';return {visible,rect:visible?[r.x,r.y,r.width,r.height]:[],style:visible?props.map(p=>s[p]):[]};});}
