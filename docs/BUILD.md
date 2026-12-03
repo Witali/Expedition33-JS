@@ -11,18 +11,18 @@ The size target is **13,312 bytes for the complete ZIP**, with index.html at its
 root, including all JavaScript, CSS and runtime assets. Raw HTML size is a
 separate measurement.
 
-Verified on 2026-12-02 with Node 22.22.3 and 7-Zip:
+Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 16,976 |
-| Generated contest ZIP | 13,040 |
-| Remaining ZIP budget | 272 |
-| Same build with minification and ZIP only | 15,421 |
+| Generated compact HTML | 17,082 |
+| Generated contest ZIP | 13,127 |
+| Remaining ZIP budget | 185 |
+| Same build with minification and ZIP only | 15,474 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-b752ff5c0702ee663767aa6e4e90669f0b40e6e373255b83cb2788deb22c0caa
+ab5b2c2779f8eb6e37974e03db1db8391f728d7e6d562f9725782d148db7d9e8
 
 ## Rebuild
 
@@ -53,8 +53,10 @@ instead of maintaining another hand-edited game. Edit that source and rebuild;
 do not edit generated compact/index.html directly.
 
 The recovered compact background and sound functions are kept in
-scripts/compact-scene.js and scripts/compact-audio.js; compact styles are in
-scripts/compact.css. As in the recovered compact variant, scenery is simpler,
+scripts/compact-scene.js and scripts/compact-audio.js. Both variants now reuse
+the detailed HTML's command interface and stylesheet, consolidated by
+scripts/styles.mjs; the unused separate compact stylesheet was removed.
+As in the recovered compact variant, scenery is simpler,
 the sound engine uses fewer synthesis layers, and local soundtrack-file loading
 is available only in the detailed variant. The music score remains shared.
 
@@ -137,7 +139,7 @@ quality on physical devices.
 
 Final ZIP size is the deciding measurement. Most scenery detail, particles and
 the sound noise buffer are already generated procedurally rather than stored as
-random data files. The JavaScript contains 147 polyline/polygon coordinate lists
+random data files. The 2026-12-02 JavaScript contained 147 polyline/polygon coordinate lists
 with 1,302 coordinates, and 366 distinct hex color literals, 345 used once.
 
 Lossless experiments with per-axis coordinate differences, printable variable
@@ -146,7 +148,44 @@ tables, SVG paths and drawing operation streams made the measured ZIP larger.
 They were excluded from the maintained build. This does not establish that every
 possible representation is worse, but shorter source text alone was insufficient.
 
-For the same minified full JavaScript, the tested LZ4 frame was 29,852 bytes and
+For that earlier minified full JavaScript, the tested LZ4 frame was 29,852 bytes and
 the smallest tested LZMA stream was 18,400 bytes, before decoder and HTML costs.
 Neither replaced Roadroller. See the primary format implementations at
 https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
+
+## Unified command interface checkpoint (2026-12-03)
+
+The complete full build now measures **14,433 ZIP bytes** with ECT, down from
+15,391. It still needs a 1,121-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,640 bytes; packed HTML is 19,238 bytes, compiled
+JavaScript 44,952 bytes and consolidated CSS 3,801 bytes. Full ZIP SHA-256:
+49493470a31821dc5222a068d9ffb6b24742a3449b69a9883ce7124e1cbdf11e
+
+One set of native HTML buttons owns all battle commands. Desktop commands fan
+out beside the acting hero, skill rows remain parallel, and the same controls
+become a large grid or side rails on narrow screens. Removed the duplicate
+Canvas cards, hit-region list, menu-only clock and accumulated layout overrides.
+Keyboard actions, touch/pointer commands, pass, skill back, QTE, defense,
+potions and both restart outcomes remain available. Quoted the dynamic keyboard
+lookup keys so Closure cannot rename Tab's property and break the binding.
+
+The user separately requested corrected head/neck layering and costume joins.
+These are focused visual changes, not compression approximations: heads retain
+their original positions, necks overlap behind the jaws, both men's beards sit
+in front of hair, and sleeve roots sit behind the jacket fronts. The subsequent
+reference-guided face/hair corrections are recorded in CHARACTER_CHECK.md. No palette
+quantization, coordinate rounding, scenery deletion or synthesis reduction was
+introduced in the full build. The original ZIPs remain unchanged.
+
+The formal acceptance target remains the entire standalone ZIP at or below
+13,312 bytes, with all established actions, scene/model detail, full synthesis,
+local soundtrack selection and keyboard/touch input validated. This checkpoint
+does not meet that size criterion and has not been pushed or published.
+
+Run npm run check:browser to generate dist/checks.html for a local browser
+server. The check requires the recorded a826e16 baseline commit in the local
+Git history. It exercises 75 actor/state/viewport combinations and compares
+42-second OfflineAudioContext renders with the baseline, including a repeat
+baseline render to measure native floating-point variation. Sample differences
+must remain below 1e-6 and RMS differences below 1e-8; source audio event traces
+remain exact. No output audio or player-selected files are committed.

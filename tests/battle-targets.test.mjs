@@ -6,7 +6,7 @@ import test from 'node:test';
 const source=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
 function game(hp,previousEnemyCount){
-  const element=()=>({getContext:()=>({}),addEventListener(){},classList:{toggle(){}},dataset:{slot:'0'}});
+  const element=()=>({getContext:()=>({}),addEventListener(){},classList:{toggle(){}},style:{},dataset:{slot:'0'}});
   const controls=Array.from({length:4},element);
   const elements=new Map();
   const document={

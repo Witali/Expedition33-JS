@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+import {compileFull} from '../scripts/full-compile.mjs';
+
+const source=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const hooks=`soundOn=false;updateControls();globalThis['actionsTest']={
+ 'select'(id,ap,hp){restart();actor=id;if(ap!=null)party[id].ap=ap;if(hp!=null)party[id].hp=hp;updateControls()},
+ 'advance'(time){T=time;updateBattle()},
+ 'finish'(result){over=result;phase='done';updateControls()},
+ 'state'(){return JSON.stringify({'phase':phase,'over':over,'actor':actor,'selected':selectedSkill,'boss':boss,'ap':party.map(p=>p.ap),'hp':party.map(p=>p.hp),'potions':itemCount,'hitAt':getImpact()?.at,'defended':getImpact()?.defended,'attackType':attack?.type})}
+};`;
+const program=source.replace('updateControls();requestAnimationFrame(frame);',hooks);
+function controller(code){
+ const element=(slot='')=>({dataset:{slot},style:{},events:{},getContext:()=>({}),addEventListener(name,fn){this.events[name]=fn;},classList:{toggle(){}}});
+ const buttons=Array.from({length:4},(_,i)=>element(String(i))),panel=element(),hint=element(),elements=new Map(),keys={};
+ const document={getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},querySelector:s=>s==='.controls'?panel:hint,querySelectorAll:()=>buttons,addEventListener(){}};
+ const math=Object.create(Math);math.random=()=>.5;
+ const runtime={document,window:{addEventListener(name,fn){keys[name]=fn;}},Math:math,atob:s=>Buffer.from(s,'base64').toString('binary')};
+ new Script(code).runInNewContext(runtime);const api=runtime.actionsTest;
+ return {...api,buttons,panel,hint,state:()=>JSON.parse(api.state()),key(key,code,repeat=false){keys.keydown({key,code,repeat,preventDefault(){}});},tap(slot){const b=buttons[slot];assert.ok(!b.disabled&&!b.hidden,'touch target must be enabled and visible');b.events.pointerdown({pointerType:'touch',preventDefault(){}});}};
+}
+
+function keyboardAndTouch(g){
+ for(const [id,name]of ['FENCING FURY','COMBO','ICE LANCE'].entries()){
+  g.select(id,9);g.tap(1);assert.ok(g.buttons[0].innerHTML.includes(name));assert.ok(g.buttons[0].innerHTML.includes('Q'));assert.ok(g.buttons[1].innerHTML.includes('W'));assert.ok(g.buttons[2].innerHTML.includes('E'));g.tap(3);assert.ok(g.panel.className.endsWith('main'));
+ }
+ g.select(0,3);g.key('а','KeyF');assert.equal(g.state().phase,'playerAnim');assert.equal(g.state().ap[0],4);g.key('а','KeyF',true);assert.equal(g.state().ap[0],4);g.advance(.47);assert.equal(g.state().boss,341);
+ g.select(0,3);g.key('e','KeyE');g.key('ArrowDown');assert.equal(g.state().selected,1);g.key('Backspace');assert.ok(g.panel.className.endsWith('main'));
+ g.select(0,9);g.key('e','KeyE');g.key('ArrowDown');g.key('Enter');assert.equal(g.state().phase,'playerAnim');assert.equal(g.state().ap[0],7);
+ g.select(0,3);
+ g.key('e','KeyE');g.key('q','KeyQ');assert.equal(g.state().ap[0],0);g.advance(.45);assert.equal(g.state().phase,'qte');assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.advance(1.2);g.tap(0);assert.equal(g.state().boss,296);
+ g.select(2,4,40);g.tap(2);assert.equal(g.state().potions,2);assert.equal(g.state().hp[2],88);
+ g.select(0,3);g.key('Tab');assert.equal(g.state().ap[0],4);g.advance(.49);assert.equal(g.state().phase,'enemy');assert.ok(g.buttons[0].disabled&&g.buttons[3].disabled);assert.ok(!g.buttons[1].disabled&&!g.buttons[2].disabled);
+ const at=g.state().hitAt;g.advance(at-.1);g.key('e','KeyE');assert.equal(g.state().defended,'parry');g.advance(at+.5);const next=g.state().hitAt;g.advance(next-.25);g.tap(2);assert.equal(g.state().defended,'dodge');
+ for(const ending of ['victory','defeat']){g.finish(ending);assert.ok(g.buttons[0].innerHTML.includes('FIGHT AGAIN'));assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.tap(0);assert.equal(g.state().over,'');assert.deepEqual(g.state().hp,[116,144,100]);}
+ g.select(0,0);g.tap(1);assert.ok(g.buttons.slice(0,3).every(b=>b.disabled));assert.ok(!g.buttons[3].disabled);g.key('Escape');assert.ok(g.panel.className.endsWith('main'));
+}
+
+test('native buttons and physical keyboard bindings preserve battle, skill, QTE and restart actions',()=>keyboardAndTouch(controller(program)));
+test('compiled full game retains keyboard and touch command behavior',async()=>keyboardAndTouch(controller(await compileFull(program))));

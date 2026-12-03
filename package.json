@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build:compact": "node scripts/build-compact.mjs",
-    "build:full": "node scripts/build-full.mjs"
+    "build:full": "node scripts/build-full.mjs",
+    "check:browser": "node scripts/check-browser.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0",

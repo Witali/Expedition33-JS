@@ -8,11 +8,12 @@ import { Script } from 'node:vm';
 import { minify } from 'terser';
 import { Packer } from 'roadroller';
 import { parse } from 'acorn';
+import { consolidateStyles } from './styles.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const limit = 13 * 1024;
 const source = await fs.readFile(path.join(root, 'detailed/index.html'), 'utf8');
-const css = await fs.readFile(path.join(root, 'scripts/compact.css'), 'utf8');
+const css = consolidateStyles([...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n'));
 const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected one inline game script.');
 let body = source.match(/<body>([\s\S]*?)<script>/)?.[1];

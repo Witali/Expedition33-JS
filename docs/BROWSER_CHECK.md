@@ -341,3 +341,62 @@ local soundtrack selection and audible output were not rechecked in this pass.
 The source-level operation baseline and the instrumented Closure/Terser output
 matched exactly for the tested rendering, sword animations and reachable audio
 events. This validates those event sequences, not physical-device sound quality.
+
+## Unified commands and character connections (2026-12-03)
+
+Local-only work on codex/unified-action-ui. The original archives are unchanged.
+The detailed and compact builds share one native command-button interface and
+stylesheet. Desktop commands form a fan beside the active hero; portrait
+screens use a two-column grid and short landscape screens use side rails.
+The Canvas command-card renderer and its separate hit testing were removed.
+
+The user requested corrected neck/hair layering and costume connections for
+Lune and Verso, and more neck overlap behind Maelle's head. All head positions
+retain their previous values. Back hair is behind the neck and face; Verso's
+beard is drawn after front hair. Neck geometry overlaps the jaw rather than
+moving the heads. Free sleeve roots are painted before the torso fronts,
+interior shoulder outlines are removed, and shirt/collar panels connect the
+costumes beneath the necks. Checked the visible results in the built-in browser.
+
+Original operation fixtures are retained. A reference adapter restores only
+the explicitly changed head/body functions when comparing the untouched world,
+sword effects and audio against those fixtures. Separate checks cover head
+positions, paint ordering, Maelle's breathing overlap and unchanged Maelle
+head rendering. Later requested cheek/hair corrections for Verso, Lune and Renoir
+are recorded separately in CHARACTER_CHECK.md. The artwork changes are not hidden by refreshing
+the old hashes.
+
+Automated input checks exercise real keyboard/pointer handlers before and after
+Closure compilation: physical KeyF with a Cyrillic key value, Q/W/E skill
+slots for every hero, arrow selection, Enter/Back/Escape, potions, pass, QTE,
+parry, dodge and victory/defeat restart. A compiled regression revealed Closure
+renaming the unquoted Tab lookup key; the key is now protected and tested.
+
+The browser check page passed 75 combinations of three heroes, five UI states
+and five viewports (375×812, 390×844, 844×390, 960×540 and 1280×720). Visible
+command bounding boxes remain within the viewport, at least 44 pixels in both
+dimensions and clear of the tested face regions. Also visually inspected and
+clicked commands in portrait and short landscape layouts. These are simulated
+viewports and touch-handler checks, not physical-phone tests.
+
+Through ordinary built-in-browser controls, opened/closed skills, passed turns
+with Tab, reached Lune, used Healing Light and clicked its QTE boost, used a
+potion, restarted and toggled sound. Selected a generated local WAV and observed
+the track label change. This was not a full victory/defeat playthrough. Native
+fullscreen entry changed the button to WINDOW; the browser released that tab
+before exit could be verified, so fullscreen exit remains unconfirmed in this pass.
+
+Native 42-second Web Audio output was finite and nonzero. Maximum sample
+difference against the original was 4.470348358154297e-8, with RMS difference
+7.942425434133706e-10; repeating the unchanged original produced a maximum
+difference of 2.9802322387695312e-8 and RMS difference 7.893881384719372e-10. All ten synthesis/scheduling
+functions were byte-identical to the baseline, and the exact event oracle also
+passed. No listening or physical-device audio-quality judgment was performed.
+No captured errors or warnings were present in the final source-page smoke check.
+
+The offline adapter ignores realtime resume requests, which are invalid for an
+OfflineAudioContext; its graph and renderer remain native. Packed full-game
+Tab pass, skill open/back and pointer attack were also checked in the browser.
+
+The full ZIP is 14,433 bytes after ECT and still exceeds the target by 1,121.
+The compact ZIP is 13,127 bytes. No push or deployment was performed.

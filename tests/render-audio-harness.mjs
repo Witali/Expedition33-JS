@@ -36,7 +36,7 @@ export function captureProgram(program){
  const canvas={getContext:()=>g,addEventListener(){}};
  const controls=Array.from({length:4},(_,i)=>({dataset:{slot:String(i)},addEventListener(){},classList:{toggle(){}}}));
  const elements=new Map([['screen',canvas]]);
- const document={getElementById(id){if(!elements.has(id))elements.set(id,{});return elements.get(id);},querySelector:()=>({}),querySelectorAll:()=>controls,addEventListener(){}};
+ const document={getElementById(id){if(!elements.has(id))elements.set(id,{});return elements.get(id);},querySelector:()=>({style:{}}),querySelectorAll:()=>controls,addEventListener(){}};
  class AudioContext{
   constructor(){this.currentTime=.25;this.sampleRate=64;this.state='running';this.destination=resource('destination');}
   createGain(){const n=resource('gain');n.gain=resource('param');return n;}
