@@ -561,6 +561,21 @@ requested AP placement when comparing the rest of the HUD/world against old
 fixtures; the native formula checker uses the same explicitly scoped adapter.
 Full ZIP is now 13,823 bytes, 511 over the goal. Compact remains frozen.
 
+## Website download button (2026-12-03)
+
+Added a download link immediately left of music. In the built-in browser its
+28×28 bounds share the music button's top edge and sit to its left. Clicking it
+completed a native ZIP download. The fresh page's captured warning/error log was
+empty. The reviewed archive is 13,823 bytes and contains only index.html; ZIP
+extraction and packed-script decoding passed, with no sensitive-data findings.
+
+The link is a website transport control and is excluded from the standalone
+game ZIP, whose hash remains unchanged. A build manifest binds the download to
+its source and HTML; site preparation rejected both a stale source record and
+an altered ZIP record, then accepted the restored correct pair. The future
+Pages workflow stages that checked pair and the historical compact snapshot.
+No push, workflow dispatch or publication was performed.
+
 The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
 compiled physical-key handlers, with matching button labels. The checks also
 cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the

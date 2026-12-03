@@ -2,6 +2,8 @@
 // updateControls supplies the initial hint before the first animation frame.
 export function minifyGameBody(body){
  return body.replace(/<!--[\s\S]*?-->/g,'')
+  // Website transport controls are outside the standalone game archive.
+  .replace(/<a\b[^>]*\bdata-web-only\b[^>]*>[\s\S]*?<\/a>/g,'')
   .replace(/(<span class="controlhint">)[^<]*(<\/span>)/,'$1$2')
   .replace(/(\s[\w-]+)="([A-Za-z0-9_:-]+)"/g,'$1=$2')
   .replace(/>\s+</g,'><').trim();

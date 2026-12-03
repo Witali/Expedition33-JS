@@ -22,3 +22,4 @@ __pycache__/
 # Local build dependencies and generated release archives
 /node_modules/
 /dist/
+/_site/

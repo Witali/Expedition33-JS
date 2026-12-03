@@ -17,6 +17,10 @@ files are self-contained and need no install or runtime network requests.
 Enable the built-in music and effects through an action or the music button.
 External soundtrack-file loading was removed at the user's request.
 
+The website's down-arrow button, immediately left of music, downloads the
+standalone detailed game ZIP. The downloadable build is recorded under
+downloads/. It currently exceeds the 13 KiB goal; its exact size is listed below.
+
 | Situation | Controls |
 | --- | --- |
 | Hero turn | F: attack; E: skills; W: potion; Tab: pass |
@@ -49,7 +53,7 @@ and the [branch catalog](docs/BRANCHES.md).
 
 ## GitHub Pages
 
-The Pages workflow deploys detailed/index.html at the site root and
-compact/index.html under /compact/. It uploads only those two HTML files from
-main. Repository documentation, source archives and local build files are not
-part of the website artifact.
+The Pages workflow prepares detailed/index.html at the site root, the historical
+compact/index.html under /compact/, and the reviewed standalone ZIP under
+/downloads/. Preparation rejects a stale source/archive pair. Repository
+documentation, original archives and unrelated local files are excluded.

@@ -128,6 +128,30 @@ SSE, precision and the memory budget, and records the complete ZIP hash. Without
 parameters; adopt changes only after comparing the complete ZIP and verifying
 behavior. Existing published files are never overwritten by this command.
 
+## Website ZIP download
+
+The website-only download link sits immediately left of the music toggle.
+To update its reviewed artifact and provenance record locally, run:
+
+    npm run build:full -- --measure --ect --download
+    npm run build:site
+
+The first command also writes downloads/expedition33-full.zip and
+downloads/build.json. The manifest binds the ZIP to the detailed source and
+standalone HTML through SHA-256. The website preparation command checks that
+source, ZIP size and ZIP hash match before staging the two HTML pages and ZIP
+under ignored _site/. The Pages workflow uses that same preparation command.
+These commands do not upload or publish anything.
+
+The download control is excluded from the standalone game's body. It is a
+website transport control; the downloaded archive contains only index.html and
+does not recursively embed or require another ZIP. Its gameplay is self-contained
+and opens locally. On the website the ZIP is a companion static download.
+The current archive is 13,823 bytes, still 511 over the full-size goal; the
+download button does not claim that the goal has been reached. Compact stays frozen.
+
+## Preserved rendering and synthesis
+
 The source refactor shares audio graph wiring, impact envelopes and allied
 attack/dodge progress. Full-only compilation drops a private instrument branch
 only after proving no game call can select it; the separately scheduled bowed

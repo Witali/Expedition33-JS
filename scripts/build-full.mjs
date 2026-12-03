@@ -43,6 +43,12 @@ if(process.argv.includes('--ect')){
  if(ect.status!==0)throw Error('ECT failed; set ECT to its executable path. '+(ect.error?.message||ect.stderr));
 }
 const bytes=await fs.readFile(archive),roundtrip=spawnSync(seven,['x','-so',archive,'index.html']);if(!roundtrip.stdout.equals(Buffer.from(html)))throw Error('ZIP extraction changed the HTML.');
-const report={limit,zipBytes:bytes.length,remainingBytes:limit-bytes.length,deflateBytes,htmlBytes:Buffer.byteLength(html),minifiedJsBytes:Buffer.byteLength(code),cssBytes:Buffer.byteLength(style),sha256:createHash('sha256').update(bytes).digest('hex'),parameters:{...options,...optimization.best}};
+const hash=data=>createHash('sha256').update(data).digest('hex');
+const report={limit,zipBytes:bytes.length,remainingBytes:limit-bytes.length,deflateBytes,htmlBytes:Buffer.byteLength(html),minifiedJsBytes:Buffer.byteLength(code),cssBytes:Buffer.byteLength(style),sha256:hash(bytes),sourceSha256:hash(source),htmlSha256:hash(html),parameters:{...options,...optimization.best}};
 await fs.writeFile(path.join(dist,'full-build-report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 if(bytes.length>limit&&!process.argv.includes('--measure'))throw Error('Full build exceeds the ZIP limit; published files were preserved.');
+if(process.argv.includes('--download')){
+ const downloads=path.join(root,'downloads');await fs.mkdir(downloads,{recursive:true});
+ await fs.writeFile(path.join(downloads,'expedition33-full.zip'),bytes);
+ await fs.writeFile(path.join(downloads,'build.json'),JSON.stringify({limit,zipBytes:bytes.length,sha256:report.sha256,sourceSha256:report.sourceSha256,htmlSha256:report.htmlSha256},null,2)+'\n');
+}
