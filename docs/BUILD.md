@@ -1,17 +1,21 @@
-# Compact 13 KiB build
+# Detailed game and historical compact build
 
-The project has two self-contained HTML variants. Open detailed/index.html for
-the full scenery and audio engine, or compact/index.html for the generated
-contest build. Neither HTML needs a server or runtime dependency after loading.
-The original recovered ZIPs under original-archives/ are unchanged.
+The detailed version is the active game and the subject of the full-feature
+13 KiB ZIP goal. Open detailed/index.html for the full scenery and audio engine.
+At the user's request on 2026-12-03, compact/index.html is retained for history
+and is no longer developed or automatically regenerated. Neither HTML needs a
+server or runtime dependency for gameplay after loading. The recovered ZIPs
+under original-archives/ are unchanged.
 
-## Budget and outputs
+## Historical compact snapshot
 
 The size target is **13,312 bytes for the complete ZIP**, with index.html at its
 root, including all JavaScript, CSS and runtime assets. Raw HTML size is a
 separate measurement.
 
-Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
+Frozen source: commit ec42e03, compact/index.html, 16,931 bytes, HTML SHA-256
+99851a3767369f8813000f3bbedf65476bafedd8e1ba2349c64100d1bbb1a45c .
+Last maintained measurements on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
@@ -24,9 +28,11 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 Generated ZIP SHA-256:
 8cbf5c8353d04b6026618e724a91bb4c384531ff59f5e10bc4879e69867ba122
 
-## Rebuild
+## Historical compact reproduction only
 
-Install Node.js and 7-Zip. From the repository root:
+Do not run the compact builder during active detailed-version development.
+For historical reproduction from the recorded snapshot, install Node.js and
+7-Zip and run:
 
     npm ci
     npm run build:compact
@@ -45,12 +51,13 @@ parameters. The optional --optimize flag searches for new parameters; copy an
 improved report's parameters into that JSON only after checking the actual ZIP
 size and gameplay again.
 
-## Shared source and compact policy
+## Historical source ownership and compact policy
 
 Detailed/index.html owns the character geometry, faces, battle rules, control
 hints, fan menu, status panels and end screens. The build reuses those parts
-instead of maintaining another hand-edited game. Edit that source and rebuild;
-do not edit generated compact/index.html directly.
+instead of maintaining another hand-edited game. This describes how the frozen
+snapshot was generated. Ongoing edits and builds target detailed only; preserve
+compact/index.html unchanged unless the user explicitly resumes that variant.
 
 The recovered compact background and sound functions are kept in
 scripts/compact-scene.js and scripts/compact-audio.js. Both variants now reuse

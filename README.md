@@ -31,13 +31,18 @@ use parallel rows. Pass and Back remain on the outer controls.
 The implemented combat actions use the original PC defaults, including the
 context-dependent Q/W/E skill slots and E parry / Q dodge.
 
-## Source and compact build
+## Active version and historical compact snapshot
 
-The detailed HTML owns shared models, battle rules and UI. The compact file is
-generated from that source with the recovered compact scenery/sound policy and
-a smaller color palette. Its current complete contest ZIP is **13,001 bytes**,
-within the **13,312-byte** target; that limit applies to the entire ZIP, not raw
-HTML. The recovered archives remain unchanged under original-archives/.
+Development and the **13,312-byte full-ZIP goal** now apply to the detailed
+version. Its current complete ZIP is **13,803 bytes**, still 491 over the goal.
+This target preserves its full scenery, character detail and synthesized sound.
+
+At the user's request, compact/index.html is frozen as a historical snapshot
+from commit ec42e03, with its simpler scenery/sound and smaller color palette.
+Its last maintained ZIP was **13,001 bytes**. Do not rebuild or update compact
+as part of ongoing detailed-version work. Its old build tools remain available
+for historical reproduction. The recovered archives remain unchanged under
+original-archives/.
 
 See [build instructions](docs/BUILD.md), [browser verification](docs/BROWSER_CHECK.md)
 and the [branch catalog](docs/BRANCHES.md).
