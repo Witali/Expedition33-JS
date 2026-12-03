@@ -19,7 +19,7 @@ function trace(head,id,name='drawCharacterHead',args=[id,0,0]){
    for(let i=1;i<=32;i++){const t=i/32,u=1-t;for(let axis=0;axis<2;axis++)contour.push(cubic?u**3*[x,y][axis]+3*u*u*t*args[axis]+3*u*t*t*args[axis+2]+t**3*args[axis+4]:u*u*[x,y][axis]+2*u*t*args[axis]+t*t*args[axis+2]);}
   }else if(k==='fill')events.push(['paint',o.fillStyle,[...contour]]);};
  }});
- new Script(fn('poly')+fn('path')+fn('ell')+head+';'+name+'(...input);').runInNewContext({g,TAU:Math.PI*2,T:1.25,input:args,glow(){},drawCharacterHead(...headArgs){events.push(['head',...headArgs]);}});
+ new Script(fn('poly')+fn('path')+fn('ell')+fn('linearGradient')+head+';'+name+'(...input);').runInNewContext({g,TAU:Math.PI*2,T:1.25,input:args,glow(){},drawCharacterHead(...headArgs){events.push(['head',...headArgs]);}});
  return JSON.parse(JSON.stringify(events));
 }
 

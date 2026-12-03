@@ -27,14 +27,15 @@ function keyboardAndTouch(g){
   g.select(id,9);g.tap(1);assert.ok(g.buttons[0].innerHTML.includes(name));assert.ok(g.buttons[0].innerHTML.includes('Q'));assert.ok(g.buttons[1].innerHTML.includes('W'));assert.ok(g.buttons[2].innerHTML.includes('E'));g.tap(3);assert.ok(g.panel.className.endsWith('main'));
  }
  g.select(0,3);g.key('а','KeyF');assert.equal(g.state().phase,'playerAnim');assert.equal(g.state().ap[0],4);g.key('а','KeyF',true);assert.equal(g.state().ap[0],4);g.advance(.47);assert.equal(g.state().boss,341);
- g.select(0,3);g.key('e','KeyE');g.key('ArrowDown');assert.equal(g.state().selected,1);g.key('Backspace');assert.ok(g.panel.className.endsWith('main'));
+ g.select(0,3);g.key('e','KeyE',true);assert.ok(g.panel.className.endsWith('main'));g.key('e','KeyE');g.key('q','KeyQ',true);assert.equal(g.state().phase,'select');g.key('ArrowDown');assert.equal(g.state().selected,1);g.key('Backspace');assert.ok(g.panel.className.endsWith('main'));
  g.select(0,9);g.key('e','KeyE');g.key('ArrowDown');g.key('Enter');assert.equal(g.state().phase,'playerAnim');assert.equal(g.state().ap[0],7);
  g.select(0,3);
- g.key('e','KeyE');g.key('q','KeyQ');assert.equal(g.state().ap[0],0);g.advance(.45);assert.equal(g.state().phase,'qte');assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.advance(1.2);g.tap(0);assert.equal(g.state().boss,296);
+ g.key('e','KeyE');g.key('q','KeyQ');assert.equal(g.state().ap[0],0);g.advance(.45);assert.equal(g.state().phase,'qte');assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.advance(1.2);g.key(' ','Space',true);assert.equal(g.state().phase,'qte');g.tap(0);assert.equal(g.state().boss,296);
  g.select(2,4,40);g.tap(2);assert.equal(g.state().potions,2);assert.equal(g.state().hp[2],88);
  g.select(0,3);g.key('Tab');assert.equal(g.state().ap[0],4);g.advance(.49);assert.equal(g.state().phase,'enemy');assert.ok(g.buttons[0].disabled&&g.buttons[3].disabled);assert.ok(!g.buttons[1].disabled&&!g.buttons[2].disabled);
- const at=g.state().hitAt;g.advance(at-.1);g.key('e','KeyE');assert.equal(g.state().defended,'parry');g.advance(at+.5);const next=g.state().hitAt;g.advance(next-.25);g.tap(2);assert.equal(g.state().defended,'dodge');
+ const at=g.state().hitAt;g.advance(at-.1);g.key('e','KeyE',true);assert.equal(g.state().defended,'parry');g.advance(at+.5);const next=g.state().hitAt;g.advance(next-.25);g.tap(2);assert.equal(g.state().defended,'dodge');
  for(const ending of ['victory','defeat']){g.finish(ending);assert.ok(g.buttons[0].innerHTML.includes('FIGHT AGAIN'));assert.ok(g.buttons.slice(1).every(b=>b.hidden));g.tap(0);assert.equal(g.state().over,'');assert.deepEqual(g.state().hp,[116,144,100]);}
+ for(const key of ['r','Enter']){g.finish('victory');g.key(key,undefined,true);assert.equal(g.state().over,'victory');g.key(key);assert.equal(g.state().over,'');}
  g.select(0,0);g.tap(1);assert.ok(g.buttons.slice(0,3).every(b=>b.disabled));assert.ok(!g.buttons[3].disabled);g.key('Escape');assert.ok(g.panel.className.endsWith('main'));
 }
 

@@ -450,3 +450,27 @@ styles. Cases include 375×812, 390×844, 844×390, 960×500, 960×501, 960×540
 
 Full ZIP after ECT: 13,997 bytes, still 685 over budget. Compact ZIP: 13,078 bytes.
 No scene, model geometry, color precision or synthesis changes were made.
+
+## Shared gradient and command dispatch (2026-12-03)
+
+All 19 Node checks pass with the shared gradient helper and keyboard dispatch.
+Source and compiled command checks now also cover ignored key repeats for
+main actions, skills, QTE and restart, and retained repeats for enemy defense.
+The original Canvas and audio-event fixtures remain unchanged.
+
+The built-in browser passed the 75 actor/state/viewport layout cases and a
+42-second native audio comparison: maximum sample difference
+2.9802322387695312e-8, RMS 7.795839010491384e-10. Repeating the unchanged
+reference gave the same maximum and RMS 7.786400824719414e-10.
+
+Checked the packed game using actual controls: physical E opens skills,
+Backspace returns, F attacks, Tab passes, restart resets the battle, and the
+sound button switches off/on. Fullscreen entry and exit both changed the button
+label as expected. At 390×844, pointer buttons opened/closed skills and used a
+potion. Synthetic touch input remains covered by the Node checks; no physical
+phone or listening assessment was performed. The packed game's captured
+warning/error log was empty during these checks.
+
+Full ZIP: 13,936 bytes after ECT, 624 over budget. Compact ZIP: 13,022 bytes.
+The final helper representation preserves exactly the same drawing operations
+as the browser-checked version. No push or publication was performed.

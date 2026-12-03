@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 17,031 |
-| Generated contest ZIP | 13,078 |
-| Remaining ZIP budget | 234 |
-| Same build with minification and ZIP only | 15,437 |
+| Generated compact HTML | 16,961 |
+| Generated contest ZIP | 13,022 |
+| Remaining ZIP budget | 290 |
+| Same build with minification and ZIP only | 15,332 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-6ec331ba155bb48d96bd9d447d594d8dd0b6b90cc53ff2363d30b9374c40c686
+a41ac274c91959614c8f264d45570c50e6f4711c525c5b0f0e08fa01c6f473ac
 
 ## Rebuild
 
@@ -156,19 +156,19 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,997 ZIP bytes** with ECT, down from
-15,391. It still needs a 685-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,212 bytes; packed HTML is 18,659 bytes, compiled
-JavaScript 43,859 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-81e92ef229277d9a7597b617afc4dbc1af0ca17f8ed6bf90f72a0298e321e2f3
+The complete full build now measures **13,936 ZIP bytes** with ECT, down from
+15,391. It still needs a 624-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,148 bytes; packed HTML is 18,574 bytes, compiled
+JavaScript 42,979 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+dbeddc65e7b3dbc964aac2b147dcfec572174d8ab3e43dbc25f3db4e78c5fb85
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
 become a large grid or side rails on narrow screens. Removed the duplicate
 Canvas cards, hit-region list, menu-only clock and accumulated layout overrides.
 Keyboard actions, touch/pointer commands, pass, skill back, QTE, defense,
-potions and both restart outcomes remain available. Quoted the dynamic keyboard
-lookup keys so Closure cannot rename Tab's property and break the binding.
+potions and both restart outcomes remain available. Keyboard binding arrays
+keep Tab as a string so advanced compilation cannot rename its lookup key.
 
 The user separately requested corrected head/neck layering and costume joins.
 These are focused visual changes, not compression approximations: allied heads retain
@@ -209,6 +209,19 @@ visible element bounds, fonts, colors, gradients, padding and borders at seven
 viewports, including both sides of the 500-pixel breakpoint. Like check:browser,
 it requires the recorded baseline in the local Git history and overwrites the
 generated check page, not a game file.
+
+Shared linear-gradient setup and command dispatch now remove repeated Canvas
+setup and keyboard action bodies. Redundant trailing arguments use the existing
+helper defaults. Removed the unused fifth chord-table column and empty QTE
+button-label rows; active chord voices and the hidden-button fallback remain.
+Exact rendering/audio traces match before and after compilation. No geometric
+or color approximation is involved. These changes save 61 full-ZIP bytes and
+56 compact-ZIP bytes relative to the preceding stylesheet checkpoint.
+
+Further local experiments with native-call aliases, Path2D contours, arithmetic
+output alphabets, separate integer/coordinate streams, alternative ZIP methods
+and HTML/CSS packing arrangements did not improve the maintained artifact.
+They remain excluded. The full-size acceptance criterion is still unmet.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
