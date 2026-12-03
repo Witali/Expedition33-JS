@@ -428,3 +428,8 @@ No listening or physical-device assessment was performed.
 Full ZIP: 14,209 bytes after ECT, 222 bytes smaller than the preceding build and
 897 bytes over the target. Compact ZIP: 13,113 bytes. The goal remains active;
 all other preservation requirements still apply. Nothing was pushed or published.
+
+The subsequent packing-only checkpoint is 14,090 bytes after ECT (778 over the
+target). JavaScript AST and ZIP-extraction round trips pass; the compiled game
+itself is unchanged. Opened that packed build in the built-in browser and
+verified the scene, physical Tab pass and restart.

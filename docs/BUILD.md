@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **14,209 ZIP bytes** with ECT, down from
-15,391. It still needs an 897-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,413 bytes; packed HTML is 18,942 bytes, compiled
+The complete full build now measures **14,090 ZIP bytes** with ECT, down from
+15,391. It still needs a 778-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,299 bytes; packed HTML is 18,778 bytes, compiled
 JavaScript 44,267 bytes and consolidated CSS 3,774 bytes. Full ZIP SHA-256:
-90039d8af1c110dfac0543194a40c2139b9d12beaacc81ab9f9036f0d7b67a3d
+c9c98e9c3b3f1d10d4105773a1b9442eba155285ce005c2b4c1a035f341f6d15
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -189,6 +189,12 @@ loading. The file input, button, object-URL lifecycle, HTMLAudioElement playback
 and scheduler handoff are removed; the procedural score and battle effects are
 retained. This is the only newly authorized feature removal. Experimental
 packing parameters remain excluded until measured and verified.
+
+The accepted packing parameters were measured on complete 7-Zip archives and
+the best candidates compared after ECT. They save another 119 bytes without
+changing the compiler output. The decoder restores the same JavaScript AST;
+packed-browser Tab pass and restart were checked. The packer's precision of 14
+is entropy-coder arithmetic precision, independent of image or audio precision.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
