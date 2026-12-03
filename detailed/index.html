@@ -180,14 +180,17 @@ function drawCharacterHead(id,x,y,size=1){
  const tone=[['#debca1','#b88974'],['#c8ab91','#95775f'],['#c6a78a','#987863'],['#cfb39c','#a08270']][id];
  // Hair volume, face planes and features are reused in the battle and HUD portraits.
  g.beginPath();g.moveTo(-13,-15);g.bezierCurveTo(-23,-28,3,-34,13,-22);g.bezierCurveTo(22,-14,13,4,20,19);g.lineTo(id===0?5:11,id===0?7:25);g.lineTo(-19,23);g.bezierCurveTo(-13,11,-23,0,-13,-15);g.closePath();g.fillStyle=hair;g.fill();
+ // The neck overlaps the head behind the jaw, but stays in front of back hair.
+ if(id===1||id===2)poly([-7,7,6,7,9,25,-9,25],tone[1]);
  const skin=g.createLinearGradient(-13,-8,15,7);skin.addColorStop(0,tone[1]);skin.addColorStop(.6,tone[0]);skin.addColorStop(1,tone[1]);
  ell(-10,3,3,5,skin);path([-11,1,-9,5],'#886d5c88',.7);
  g.beginPath();g.moveTo(-10,-13);g.bezierCurveTo(-4,-21,8,-19,11,-10);g.quadraticCurveTo(11,-5,15,0);g.lineTo(12,2);g.bezierCurveTo(13,8,9,14,male?2:1,17);g.quadraticCurveTo(male?-8:-6,16,-10,7);g.quadraticCurveTo(-13,-3,-10,-13);g.closePath();g.fillStyle=skin;g.fill();
  poly([-10,-2,-5,2,-3,12,-8,9],'#6f51421b');
  for(let i=0;i<2;i++){let ex=i?7:-3,ey=i?-4.5:-5.5,w=i?2.1:1.5;ell(ex,ey,w,1.05,'#e1d6c5bb');ell(ex+.4,ey,.85,.85,['#688c91','#6e7e70','#655b42','#6f7162'][id]);ell(ex+.55,ey,.4,.65,'#253239');path([ex-w,ey-.6,ex+.5,ey-1.2,ex+w,ey-.5],'#53473f',.65);path([ex-w-.5,ey-3.3,ex+.2,ey-(male?4.5:4),ex+w+.4,ey-3.7],old?'#646e73':id===0?'#7a4634':'#343b3d',male?1.4:.95);}
  path([5,-3,7,1,5,3],'#94715d99',.7);path([9,2,11,2],'#f0cdb57a',.6);
- if(male){poly([-9,5,-3,7,2,5,10,5,12,10,8,18,0,21,-8,16,-12,9],old?'#62696c':'#353839');path([1,6,5,4.5,10,6],old?'#545d61':'#2b3031',2);for(let i=0;i<4;i++)path([-7+i*4,11,-5+i*3,17],old?'#c0c4bd88':'#726c6255',.6);}
- g.beginPath();g.moveTo(3,9);g.quadraticCurveTo(7,8.5,10,9.1);g.strokeStyle=male?'#bc9380':id===0?'#a77568':'#8c625b';g.lineWidth=.8;g.stroke();path([5,11,9,11],'#6e554733',.6);
+ const lowerFace=()=>{if(male){poly([-9,5,-3,7,2,5,10,5,12,10,8,18,0,21,-8,16,-12,9],old?'#62696c':'#353839');path([1,6,5,4.5,10,6],old?'#545d61':'#2b3031',2);for(let i=0;i<4;i++)path([-7+i*4,11,-5+i*3,17],old?'#c0c4bd88':'#726c6255',.6);}
+ g.beginPath();g.moveTo(3,9);g.quadraticCurveTo(7,8.5,10,9.1);g.strokeStyle=male?'#bc9380':id===0?'#a77568':'#8c625b';g.lineWidth=.8;g.stroke();path([5,11,9,11],'#6e554733',.6);};
+ if(id!==1)lowerFace();
  if(old){path([-6,-13,5,-12],'#8d746555',.7);path([-7,-10,2,-9],'#8d746555',.6);path([-6,-2,-3,-.7],'#8d746577',.6);path([5,-1,6,4,4,7],'#8d746577',.7);}
  if(id===1)path([7,-1,6,3,8,6],'#87786d99',.7);
  if(id===0){for(let i=0;i<3;i++)ell(2+i*3,2+(i%2),.35,.35,'#966f5877');}
@@ -195,6 +198,7 @@ function drawCharacterHead(id,x,y,size=1){
  if(id===0){g.beginPath();g.moveTo(-13,-14);g.bezierCurveTo(-16,-29,7,-33,13,-18);g.bezierCurveTo(6,-20,1,-11,-9,-6);g.lineTo(-10,5);g.lineTo(-16,9);g.lineTo(-13,-14);g.closePath();g.fillStyle=hair;g.fill();path([-13,-19,-7,-24,4,-25,10,-20],'#b3754d88',1.2);path([-15,-8,-14,4,-13,12],'#a3613e88',1.1);ell(-15,-16,2,1.5,'#c2a578');}
  else if(id===2){g.beginPath();g.moveTo(-17,-12);g.bezierCurveTo(-18,-28,8,-32,14,-17);g.bezierCurveTo(6,-25,4,-16,11,-6);g.lineTo(15,11);g.lineTo(19,20);g.lineTo(10,21);g.bezierCurveTo(7,10,10,-9,1,-18);g.bezierCurveTo(-8,-12,-7,8,-17,19);g.lineTo(-21,20);g.bezierCurveTo(-13,8,-20,0,-17,-12);g.closePath();g.fillStyle=hair;g.fill();path([-9,-19,-14,-10,-12,2,-18,14],'#4b566177',1);path([6,-21,12,-10,12,4,17,15],'#4b566166',1);}
  else{g.beginPath();g.moveTo(-15,-14);g.bezierCurveTo(-20,-29,6,-34,14,-20);g.lineTo(15,-10);g.bezierCurveTo(6,-18,-1,-23,-9,-13);g.lineTo(-13,-2);g.closePath();g.fillStyle=hair;g.fill();g.beginPath();g.moveTo(-13,-21);g.bezierCurveTo(-6,-29,8,-24,9,-18);g.bezierCurveTo(3,-23,-1,-16,-9,-9);g.strokeStyle=old?'#c5ceca':'#c0c9c6';g.lineWidth=old?1.7:3.3;g.stroke();path([-15,-18,-6,-24,3,-22],'#929fa499',1);}
+ if(id===1)lowerFace();
  g.restore();
 }
 function attackMotion(id){return attack?.hero===id?Math.sin(cl((T-attack.start)/.7,0,1)*Math.PI):0}
@@ -260,7 +264,7 @@ function drawLuneBody(cast,sway){
  poly([-4,0,8,6,22,32,17,41,10,28,-7,14],'#b99b84','#d0b18c99',.8);
  path([-2,7,10,14],'#bfa76f',4);path([9,20,15,29],'#786f6599',.8);ell(20,36,5,5,'#b99b84');
  glow(30,-9,34+cast*45,cast?'#80f7c985':'#79d9ce34');ell(30,-9,5+cast*6,5+cast*6,'#a7ebcd');g.restore();
- poly([-8,-133,5,-133,9,-123,-10,-122],'#bd9f87');drawCharacterHead(2,0,-148);
+ drawCharacterHead(2,0,-155);
 }
 function drawVersoBody(sway,ac){
  const edge='#a8a28e88';
@@ -291,7 +295,7 @@ function drawVersoBody(sway,ac){
  g.shadowColor='#b8d9e8';g.shadowBlur=4;
  poly([-5,8,-5,-81,0,-110,7,-87,6,8],'#8cabb9','#c7dce1',.9);poly([-1,-89,0,-105,3,-87,2,7,-1,7],'#4c6472');
  path([-16,7,17,7],'#b5a06d',3);path([1,10,1,25],'#26202b',5);ell(1,26,3,3,'#a99568');g.shadowBlur=0;g.restore();
- poly([-9,-136,7,-136,10,-124,-10,-123],'#b49780');drawCharacterHead(1,0,-151);
+ drawCharacterHead(1,0,-159);
 }
 function drawBackAlly(x,y,mage){
  g.save();g.translate(x-dodgeAmount()*42,y+Math.sin(T*1.9+(mage?1:0))*1.6);g.scale(1.08,1.08);
