@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {characterize,instrumentGame,captureProgram} from './render-audio-harness.mjs';
 import {optimizeGame} from '../scripts/optimize-game.mjs';
 import {compileFull} from '../scripts/full-compile.mjs';
+import {Script} from 'node:vm';
 
 test('unreachable instrument pruning preserves reachable rendering and sound',()=>{
  const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
@@ -27,4 +28,16 @@ test('instrument pruning stops when a call uses the bowed branch or a dynamic ti
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('function stopTrack()',call+'function stopTrack()');
   assert.equal(optimizeGame(script),script);
  }
+});
+
+test('advanced compilation preserves the dynamic Tab command lookup',async()=>{
+ const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
+ const source=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('updateControls();requestAnimationFrame(frame);',"soundOn=false;globalThis['readAP']=()=>party[0].ap;updateControls();");
+ const element=()=>({getContext:()=>({}),style:{},dataset:{slot:'0'},addEventListener(){},classList:{toggle(){}}});
+ let keydown;
+ const runtime={document:{getElementById:element,querySelector:element,querySelectorAll:()=>Array.from({length:4},element),addEventListener(){}},window:{addEventListener(name,fn){if(name==='keydown')keydown=fn;}},atob:s=>Buffer.from(s,'base64').toString('binary')};
+ new Script(await compileFull(source)).runInNewContext(runtime);
+ assert.equal(runtime.readAP(),3);
+ keydown({key:'Tab',code:'Tab',repeat:false,preventDefault(){}});
+ assert.equal(runtime.readAP(),4);
 });
