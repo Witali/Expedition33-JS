@@ -16,13 +16,13 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 | Artifact | Bytes |
 | --- | ---: |
 | Generated compact HTML | 17,082 |
-| Generated contest ZIP | 13,127 |
-| Remaining ZIP budget | 185 |
-| Same build with minification and ZIP only | 15,474 |
+| Generated contest ZIP | 13,117 |
+| Remaining ZIP budget | 195 |
+| Same build with minification and ZIP only | 15,475 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-ab5b2c2779f8eb6e37974e03db1db8391f728d7e6d562f9725782d148db7d9e8
+c1fb4afc48c0139e9d966ebcb265f785b06a4d9fed76ebdfe1e42dad9ba6d2c4
 
 ## Rebuild
 
@@ -155,11 +155,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **14,433 ZIP bytes** with ECT, down from
-15,391. It still needs a 1,121-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,640 bytes; packed HTML is 19,238 bytes, compiled
+The complete full build now measures **14,431 ZIP bytes** with ECT, down from
+15,391. It still needs a 1,119-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,646 bytes; packed HTML is 19,239 bytes, compiled
 JavaScript 44,952 bytes and consolidated CSS 3,801 bytes. Full ZIP SHA-256:
-49493470a31821dc5222a068d9ffb6b24742a3449b69a9883ce7124e1cbdf11e
+35a97786ee1c670f176efb1dc5b9b4e9e28b6ec7e68e97f6124c4be6dc788aa8
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -170,7 +170,7 @@ potions and both restart outcomes remain available. Quoted the dynamic keyboard
 lookup keys so Closure cannot rename Tab's property and break the binding.
 
 The user separately requested corrected head/neck layering and costume joins.
-These are focused visual changes, not compression approximations: heads retain
+These are focused visual changes, not compression approximations: allied heads retain
 their original positions, necks overlap behind the jaws, both men's beards sit
 in front of hair, and sleeve roots sit behind the jacket fronts. The subsequent
 reference-guided face/hair corrections are recorded in CHARACTER_CHECK.md. No palette
@@ -181,6 +181,10 @@ The formal acceptance target remains the entire standalone ZIP at or below
 13,312 bytes, with all established actions, scene/model detail, full synthesis,
 local soundtrack selection and keyboard/touch input validated. This checkpoint
 does not meet that size criterion and has not been pushed or published.
+
+The size goal is paused by the user. The latest rebuild includes only the
+requested four-unit downward adjustment of Renoir's head; experimental packing
+parameters remain excluded from the maintained build.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local

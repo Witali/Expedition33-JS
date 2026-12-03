@@ -351,7 +351,7 @@ screens use a two-column grid and short landscape screens use side rails.
 The Canvas command-card renderer and its separate hit testing were removed.
 
 The user requested corrected neck/hair layering and costume connections for
-Lune and Verso, and more neck overlap behind Maelle's head. All head positions
+Lune and Verso, and more neck overlap behind Maelle's head. Allied head positions
 retain their previous values. Back hair is behind the neck and face; Verso's
 beard is drawn after front hair. Neck geometry overlaps the jaw rather than
 moving the heads. Free sleeve roots are painted before the torso fronts,
@@ -398,5 +398,8 @@ The offline adapter ignores realtime resume requests, which are invalid for an
 OfflineAudioContext; its graph and renderer remain native. Packed full-game
 Tab pass, skill open/back and pointer attack were also checked in the browser.
 
-The full ZIP is 14,433 bytes after ECT and still exceeds the target by 1,121.
-The compact ZIP is 13,127 bytes. No push or deployment was performed.
+The full ZIP is 14,431 bytes after ECT and still exceeds the target by 1,119.
+The compact ZIP is 13,117 bytes. These updated measurements include Renoir's
+subsequent four-unit head adjustment, visually checked in the built-in browser.
+The nine relevant head/world/audio regression checks passed. The compression
+goal remains paused. No push or deployment was performed.
