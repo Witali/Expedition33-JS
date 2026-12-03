@@ -74,8 +74,7 @@ visit(parse(compactScript, { ecmaVersion: 'latest' }));
 for (const edit of edits.sort((a, b) => b.start - a.start)) compactScript = compactScript.slice(0, edit.start) + edit.text + compactScript.slice(edit.end);
 
 body = body.replace(/<div class="brand">[\s\S]*?<\/div>/, '')
-  .replace(/<span class="tagline">[\s\S]*?<\/span>/, '')
-  .replace(/(<button data-slot="[0-3]">)[\s\S]*?<\/button>/g, '$1</button>');
+  .trim();
 
 // Pack markup and CSS together with the game, preserving the same renderer and rules.
 const markup = '<style>' + css.trim() + '</style>' + body.replace(/<!--[\s\S]*?-->/g, '').trim();

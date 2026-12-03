@@ -433,3 +433,20 @@ The subsequent packing-only checkpoint is 14,090 bytes after ECT (778 over the
 target). JavaScript AST and ZIP-extraction round trips pass; the compiled game
 itself is unchanged. Opened that packed build in the built-in browser and
 verified the scene, physical Tab pass and restart.
+
+## Responsive stylesheet consolidation (2026-12-03)
+
+Scoped the fan/skill positioning rules to desktop landscape instead of
+resetting them in both mobile layouts. Removed only always-hidden markup and
+initial command labels overwritten before the first animation frame. The game
+JavaScript is byte-identical to the preceding source revision.
+
+The native browser comparison passed 105 actor/state/viewport combinations
+with zero differences in visible element bounds (tolerance 0.001 CSS pixel)
+and exact agreement for the sampled fonts, colors, backgrounds, clip paths,
+padding, border and opacity values. Both inputs use the actual consolidated
+styles. Cases include 375×812, 390×844, 844×390, 960×500, 960×501, 960×540 and
+1280×720. The checked generator is available as npm run check:styles.
+
+Full ZIP after ECT: 13,997 bytes, still 685 over budget. Compact ZIP: 13,078 bytes.
+No scene, model geometry, color precision or synthesis changes were made.

@@ -15,14 +15,14 @@ Verified on 2026-12-03 with Node 22.22.3 and 7-Zip:
 
 | Artifact | Bytes |
 | --- | ---: |
-| Generated compact HTML | 17,072 |
-| Generated contest ZIP | 13,113 |
-| Remaining ZIP budget | 199 |
-| Same build with minification and ZIP only | 15,467 |
+| Generated compact HTML | 17,031 |
+| Generated contest ZIP | 13,078 |
+| Remaining ZIP budget | 234 |
+| Same build with minification and ZIP only | 15,437 |
 | Original recovered compact ZIP | 13,105 |
 
 Generated ZIP SHA-256:
-6380f7acccf459c943d3f49b5fccca0bbad601dd97f5781e2e6b8aa39ba9bd89
+6ec331ba155bb48d96bd9d447d594d8dd0b6b90cc53ff2363d30b9374c40c686
 
 ## Rebuild
 
@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **14,090 ZIP bytes** with ECT, down from
-15,391. It still needs a 778-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,299 bytes; packed HTML is 18,778 bytes, compiled
-JavaScript 44,267 bytes and consolidated CSS 3,774 bytes. Full ZIP SHA-256:
-c9c98e9c3b3f1d10d4105773a1b9442eba155285ce005c2b4c1a035f341f6d15
+The complete full build now measures **13,997 ZIP bytes** with ECT, down from
+15,391. It still needs a 685-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,212 bytes; packed HTML is 18,659 bytes, compiled
+JavaScript 43,859 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+81e92ef229277d9a7597b617afc4dbc1af0ca17f8ed6bf90f72a0298e321e2f3
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -195,6 +195,20 @@ the best candidates compared after ECT. They save another 119 bytes without
 changing the compiler output. The decoder restores the same JavaScript AST;
 packed-browser Tab pass and restart were checked. The packer's precision of 14
 is entropy-coder arithmetic precision, independent of image or audio precision.
+
+Responsive styles now scope desktop card positioning to landscape viewports
+above 500 pixels, instead of applying it everywhere and undoing it twice with
+important declarations. Nested legacy media syntax preserves the exact
+fractional-height boundary and works with the pinned CSS minifier. Removed the
+always-hidden tagline and the initial button labels that updateControls
+replaces before the first frame. Runtime JavaScript is unchanged by this step.
+
+Run npm run check:styles to generate dist/checks.html with a 105-case native
+browser comparison against commit 86c2336. It checks actual consolidated CSS,
+visible element bounds, fonts, colors, gradients, padding and borders at seven
+viewports, including both sides of the 500-pixel breakpoint. Like check:browser,
+it requires the recorded baseline in the local Git history and overwrites the
+generated check page, not a game file.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
