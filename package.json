@@ -8,7 +8,8 @@
     "build:compact": "node scripts/build-compact.mjs",
     "build:full": "node scripts/build-full.mjs",
     "check:browser": "node scripts/check-browser.mjs",
-    "check:styles": "node scripts/check-styles.mjs"
+    "check:styles": "node scripts/check-styles.mjs",
+    "check:formulas": "node scripts/check-formulas.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0",

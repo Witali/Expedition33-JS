@@ -522,3 +522,28 @@ assessment was performed.
 Full ZIP: 13,874 bytes, 562 over the goal. Compact ZIP: 13,001 bytes.
 Two full builds produced the same SHA-256 recorded in BUILD.md. Nothing was
 pushed or published; the full-size acceptance criterion remains unmet.
+
+## Indexed decorative formulas (2026-12-03)
+
+Petals, flowers and floating debris now compute the same seeded attributes
+inside their drawing loops. All 20 Node tests pass without changing the
+original fixtures, including exact compiled rendering/audio and keyboard/touch
+behavior. Both builders pass AST decoding and ZIP extraction checks.
+
+The new npm run check:formulas native browser page compares 48 complete frames
+with commit ec42e03: four times, three parallax positions and idle/all three
+hero attack states. A separate unchanged-reference render acts as a control.
+Cold contexts differed by at most 2/255 in the first two frames, including the
+unchanged control. After equal warmup, both comparisons had zero differing
+pixel bytes. An initial test-page version also accidentally scheduled extra
+animation loops; animation scheduling is now disabled only in its test hook.
+
+Diagnostic median scenery times were approximately 0.99 ms before and 0.97 ms
+after in this run, with large scheduling outliers. They do not establish a
+speedup or a physical-phone performance guarantee. Rendering, object counts,
+model geometry and color precision are unchanged; audio code is untouched.
+
+Full ZIP is 13,803 bytes, 491 over the goal. A temporary compact regeneration
+measured 12,973 bytes, but the user subsequently requested retaining compact as
+history. Its committed 13,001-byte snapshot is preserved without this update.
+These changes remain local and unpublished.

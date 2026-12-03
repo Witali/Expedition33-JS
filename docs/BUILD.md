@@ -156,11 +156,11 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,874 ZIP bytes** with ECT, down from
-15,391. It still needs a 562-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,082 bytes; packed HTML is 18,490 bytes, compiled
-JavaScript 42,815 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
-db702891f79162a2f1e383962dbaa1b1dbc8692c289c2bd33f81a9052881af78
+The complete full build now measures **13,803 ZIP bytes** with ECT, down from
+15,391. It still needs a 491-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 14,003 bytes; packed HTML is 18,397 bytes, compiled
+JavaScript 42,598 bytes and consolidated CSS 3,549 bytes. Full ZIP SHA-256:
+187d13264a667fc07c90bf2f51cbbe73acfde8ef0749a02125ee004fcb46a4c4
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -260,6 +260,25 @@ candidate saves 8 more bytes after ECT; the best 7-Zip candidate was not the bes
 ECT candidate. The memory setting, precision and unpacked JavaScript are
 unchanged. Two maintained builds produced the same ZIP hash above, and AST and
 ZIP-extraction round trips passed. This is still above the full-build limit.
+
+Decorative petals, flowers and floating debris now derive their attributes
+directly from their index using the existing seeded formula. Counts (70, 200
+and 56), seeds, coordinates, sizes, colors and animation equations are unchanged;
+the intermediate object arrays are gone. This saves 71 full-ZIP bytes. The
+source/compiled Canvas and audio baselines still pass.
+
+Run npm run check:formulas to compare 48 full native Canvas frames with commit
+ec42e03 at four times, three parallax offsets and four hero/attack states. It
+also renders the unchanged reference again. The check warms native caches
+equally before comparison; cold reference copies differed in their first two
+frames. All compared warmed pixel bytes match exactly. Timing is diagnostic
+only, not a physical-device frame-rate guarantee. Attributes are recalculated
+each frame instead of retained in memory.
+
+A shared formula for Maelle/Lune torso contours preserved drawing but increased
+the full ZIP by 48 bytes in isolation, so it remains excluded. Grouped drawing
+records, numeric word contexts, coordinate bit planes and case-run preprocessing
+also failed to improve the complete ZIP and remain local experiments.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
