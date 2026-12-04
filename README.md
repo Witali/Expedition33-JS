@@ -19,7 +19,7 @@ External soundtrack-file loading was removed at the user's request.
 
 The website's down-arrow button, immediately left of music, downloads the
 standalone detailed game ZIP. The downloadable build is recorded under
-downloads/. It currently exceeds the 13 KiB goal; its exact size is listed below.
+downloads/. The local full build now meets the 13 KiB ZIP goal.
 
 | Situation | Controls |
 | --- | --- |
@@ -38,8 +38,11 @@ context-dependent Q/W/E skill slots and E parry / Q dodge.
 ## Active version and historical compact snapshot
 
 Development and the **13,312-byte full-ZIP goal** now apply to the detailed
-version. Its current complete ZIP is **13,714 bytes**, still 402 over the goal.
-This target preserves its full scenery, character detail and synthesized sound.
+version. Its complete ZIP is **13,312 bytes**, exactly at the limit, preserving
+its full scenery, character detail and synthesized sound. There is no remaining
+ZIP budget. The structural-context decoder uses about 120 MB of prediction/count
+tables while unpacking; physical-phone memory/performance has not been measured.
+This milestone is local and has not been pushed or deployed.
 
 At the user's request, compact/index.html is frozen as a historical snapshot
 from commit ec42e03, with its simpler scenery/sound and smaller color palette.

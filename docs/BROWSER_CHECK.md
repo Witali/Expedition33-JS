@@ -632,3 +632,35 @@ The check page also logged a MutationObserver observe error without a URL;
 no project source uses MutationObserver, and the check's pass results completed.
 Physical-phone touch behavior was not measured; simulated touch handlers pass
 the Node command checks and browser layouts meet their touch-size assertions.
+
+## Full-feature 13 KiB milestone (2026-12-04)
+
+The complete standalone archive is 13,312 bytes. Two strict builds produced
+ZIP SHA-256 55ad52d4005be5f3aae41b3b58d8458fb298273602d514bee8be98a64bf1f8d1.
+All 26 Node checks passed. The build verified the full decoded JavaScript AST
+and byte-for-byte ZIP extraction. The reviewed download contains only index.html
+and has no sensitive-data findings. Source, original archives and frozen compact
+snapshot are unchanged by this final packaging step.
+
+Opened the actual final packed HTML in the built-in browser. Keyboard E opened
+skills; Escape from a visible button returned; screen buttons opened the menu
+and launched Fencing Fury. The boss fell to 329/360 HP and enemy attacks advanced
+the battle. Potion, Tab pass, restart, keyboard F attack and music off/on worked.
+The actual game's captured warning/error log was empty. Focusing body for Escape
+again timed out in the automation; targeting the visible Back button succeeded.
+
+The fresh native comparison passed all 105 source/compiled layouts and all 48
+warmed complete frames with zero differences; its repeated-source control also
+matched. The native audio/layout page passed all 75 combinations, including
+375x812 and 844x390 embedded frames. A requested top-level viewport override did
+not change the observed game viewport (956x966), so only the embedded-frame checks
+prove the specified small layouts. The temporary override was reset.
+
+The fresh 42-second Web Audio comparison had maximum sample difference
+2.9802322387695312e-8 and RMS difference 8.057608391994449e-10. The repeated old
+reference varied by 3.725290298461914e-8 maximum / 7.953442814976092e-10 RMS.
+Both are below the existing thresholds; the 60-second event schedule remains
+exact in Node. Physical-phone memory, touch hardware and speaker listening were
+not measured. Simulated touch events, real browser pointer buttons, native
+layouts and synthesized samples were checked. Prediction/count tables during
+unpacking are approximately 120 MB. There was no push, upload or deployment.

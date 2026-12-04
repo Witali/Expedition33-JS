@@ -83,11 +83,11 @@ See BROWSER_CHECK.md for observed gameplay results and remaining test limits.
 
 The separate full build preserves the detailed scenery, exact geometry and
 palette, all current synthesis layers and responsive
-controls. It is still **over the 13,312-byte limit** and does not replace either
-published HTML variant.
+controls. Its local standalone ZIP now meets the **13,312-byte limit**; the
+published HTML variants have not been updated by this local milestone.
 
-Measured on 2026-12-02 with the pinned build dependencies, Java 25, 7-Zip and
-ECT 0.9.5:
+Historical comparisons were measured on 2026-12-02 with the pinned build
+dependencies, Java 25, 7-Zip and ECT 0.9.5; current rows are from 2026-12-04:
 
 | Full detailed build | Complete ZIP bytes |
 | --- | ---: |
@@ -95,9 +95,11 @@ ECT 0.9.5:
 | Same source with JS/HTML comments removed, 7-Zip | 22,299 |
 | Minification and 7-Zip | 19,499 |
 | Earlier Roadroller packing, 7-Zip | 16,375 |
-| Current full build, 7-Zip | 15,613 |
-| Current full build, ECT Deflate recompression | 15,391 |
-| Remaining reduction needed after ECT | 2,079 |
+| 2026-12-02 full checkpoint, 7-Zip | 15,613 |
+| 2026-12-02 full checkpoint, ECT | 15,391 |
+| Current full build, 7-Zip | 13,489 |
+| Current full build, ECT | 13,312 |
+| Remaining ZIP budget | 0 |
 
 Only index.html is stored in these ZIPs. Documentation, tests, original archives,
 build dependencies and development source files are excluded. The source keeps
@@ -107,7 +109,6 @@ Install Java 25 or newer and run:
 
     npm ci
     npm test
-    npm run build:full -- --measure
 
 The repository npm configuration skips install scripts and unused optional
 native dependencies. The full build uses Closure Compiler, Terser and the
@@ -119,7 +120,7 @@ The unpacked game needs no network access or external runtime assets.
 To apply ECT, install it from its official release, put its executable on PATH
 or set ECT to its executable path, then run:
 
-    npm run build:full -- --measure --ect
+    npm run build:full -- --ect
 
 Outputs are dist/full/index.html, dist/expedition33-full.zip and
 dist/full-build-report.json. The report includes all packing options, including
@@ -133,7 +134,7 @@ behavior. Existing published files are never overwritten by this command.
 The website-only download link sits immediately left of the music toggle.
 To update its reviewed artifact and provenance record locally, run:
 
-    npm run build:full -- --measure --ect --download
+    npm run build:full -- --ect --download
     npm run build:site
 
 The first command also writes downloads/expedition33-full.zip and
@@ -147,8 +148,9 @@ The download control is excluded from the standalone game's body. It is a
 website transport control; the downloaded archive contains only index.html and
 does not recursively embed or require another ZIP. Its gameplay is self-contained
 and opens locally. On the website the ZIP is a companion static download.
-The current archive is 13,714 bytes, still 402 over the full-size goal; the
-download button does not claim that the goal has been reached. Compact stays frozen.
+The current archive is exactly 13,312 bytes and meets the full-size goal with
+zero bytes to spare. Compact stays frozen. The reviewed download and source pair
+are local; no publication is performed by these commands.
 
 ## Preserved rendering and synthesis
 
@@ -185,14 +187,19 @@ the smallest tested LZMA stream was 18,400 bytes, before decoder and HTML costs.
 Neither replaced Roadroller. See the primary format implementations at
 https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
-## Unified command interface checkpoint (2026-12-03)
+## Full-feature ZIP milestone (2026-12-04)
 
-The complete full build now measures **13,714 ZIP bytes** with ECT, down from
-15,391. It still needs a 402-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 13,931 bytes; packed HTML is 18,274 bytes, compiled
+The complete full build now measures **13,312 ZIP bytes** with ECT, down from
+15,391. It meets the 13,312-byte goal exactly, with no remaining size budget.
+Its 7-Zip-only size is 13,489 bytes; packed HTML is 17,763 bytes, compiled
 JavaScript 41,749 bytes and consolidated CSS 3,646 bytes before symbol packing.
 Full ZIP SHA-256:
-4b5f1df3aebf92a9224ae9e448a9ffa98652184908080e6a2785bc0d9c8a3743
+55ad52d4005be5f3aae41b3b58d8458fb298273602d514bee8be98a64bf1f8d1
+
+Two strict builds (without --measure) produced that identical hash. Build-time
+dependencies remain pinned; the measurements use Node 22.22.3, Java 25, 7-Zip
+26 and ECT 0.9.5. Omitting ECT currently exceeds the size limit. The archive has
+only index.html, containing all runtime JavaScript/CSS and generated assets.
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -213,8 +220,8 @@ introduced in the full build. The original ZIPs remain unchanged.
 The formal acceptance target remains the entire standalone ZIP at or below
 13,312 bytes, with all established actions, scene/model detail, full synthesis,
 keyboard/touch input validated. External soundtrack selection was explicitly
-removed from the acceptance scope by the user on 2026-12-03. This checkpoint
-does not meet that size criterion and has not been pushed or published.
+removed from the acceptance scope by the user on 2026-12-03. The current
+milestone meets that size criterion and has not been pushed or published.
 
 The user resumed the size goal and requested removal of external soundtrack
 loading. The file input, button, object-URL lifecycle, HTMLAudioElement playback
@@ -253,7 +260,8 @@ or color approximation is involved. These changes save 61 full-ZIP bytes and
 Further local experiments with native-call aliases, Path2D contours, arithmetic
 output alphabets, separate integer/coordinate streams, alternative ZIP methods
 and HTML/CSS packing arrangements did not improve the maintained artifact.
-They remain excluded. The full-size acceptance criterion is still unmet.
+They remain excluded. The full-size acceptance criterion was still unmet at
+that earlier checkpoint.
 
 Cold startup now calls the same restart routine used after a battle. Initial
 HP/AP and resettable primitives have one owner; persistent music, pointer
@@ -362,8 +370,33 @@ Fourteen additional exact-coordinate variants kept ordinary numeric arrays:
 eight used per-axis deltas and six shifted the local Y origin. Their best ZIPs
 were 13,766 and 13,786 bytes respectively, so both remain excluded. Numeric
 private-state experiments saved at most eight bytes while adding state/class
-conversion rules; that complexity was not adopted. The maintained ZIP is still
-13,714 bytes. These measurements do not rule out other lossless formats.
+conversion rules; that complexity was not adopted. The ZIP at that checkpoint
+was 13,714 bytes. These measurements do not rule out other lossless formats.
+
+The accepted structural-context adapter in scripts/context-packer.mjs adds six
+sparse histories that classify ASCII digits, uppercase and lowercase letters
+when predicting the next byte. It never replaces the actual input bytes. Raw
+history models and the original rolling-word model remain available. A selector's
+bit 16 tags classified history; its low 16 bits retain the ordinary history mask.
+The six masks are 3, 7, 13, 31, 127 and 511. Encoder and generated decoder apply
+the same mapping, and the entire decoded JavaScript AST matches the input.
+
+The adapter verifies the pinned Roadroller-bc source hash and requires exact
+patch markers. It loads an adapted module in memory, resolving the dependency's
+local support modules without modifying node_modules or fetching anything.
+The build recipe retains the 150 MB memory cap and entropy precision 14; its
+prediction/count tables are approximately 120 MB instead of the preceding 84 MB.
+Tables are used during unpacking, not for subsequent game rendering. This is a
+startup memory tradeoff, not a numeric-precision or visual/audio reduction.
+
+Measured candidates included digit-length/bucket prediction, three character
+class mappings, history sets and encoder parameter combinations. The selected
+model maximum count is 5 and reciprocal base count 20. These settings plus the
+six classified histories save the remaining 402 ZIP bytes. The detailed source,
+compiled program, CSS, controls and sounds are unchanged by this final step.
+All 26 Node checks pass, including byte/UTF-8/JavaScript round trips, scope and
+invalid-selector guards. Native game, frame/layout and audio results are in
+BROWSER_CHECK.md. No experimental geometry or color representation is included.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
