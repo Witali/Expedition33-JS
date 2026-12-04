@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "a826e168d7d0721f528750cdc7e0ad9837184232",
+  "scope": "Original world, HUD, sword motion and all audio operations; only the Canvas command menu is excluded for its intentional replacement with one native-button interface.",
+  "traces": {
+    "maelle": {
+      "operations": 7683,
+      "sha256": "f296d4949b30c035b1931f80dede2e4c3f158db7f0a334d0ec859e9faa35fdcf"
+    },
+    "verso": {
+      "operations": 7683,
+      "sha256": "b750eb3fb7ec011f7b60392188a5dd6b45d7a1da1357b1a1282efeb217ea9aac"
+    },
+    "lune": {
+      "operations": 7683,
+      "sha256": "9bb480a85bce1df1f667bcbb1be6ca9a8b738d3a5a21e816eca008a619d828b7"
+    },
+    "maelleStrike": {
+      "operations": 1480,
+      "sha256": "61f48818751bd40351a1e8f698189c0cbbbb579921f80a04c9e725439f350ac6"
+    },
+    "versoStrike": {
+      "operations": 1480,
+      "sha256": "5c9839d05a9f7cdc7c9f06e478cec01901478291189c4f72797b80ccc6967ac9"
+    },
+    "music": {
+      "operations": 375,
+      "sha256": "212aa2ce09f72d970314cc812b644e57a31eefa34cec5015c98f7c10197b6b41"
+    }
+  }
+}

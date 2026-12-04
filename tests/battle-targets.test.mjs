@@ -6,7 +6,7 @@ import test from 'node:test';
 const source=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
 function game(hp,previousEnemyCount){
-  const element=()=>({getContext:()=>({}),addEventListener(){},classList:{toggle(){}},dataset:{slot:'0'}});
+  const element=()=>({getContext:()=>({}),addEventListener(){},classList:{toggle(){}},style:{},dataset:{slot:'0'}});
   const controls=Array.from({length:4},element);
   const elements=new Map();
   const document={
@@ -18,7 +18,7 @@ function game(hp,previousEnemyCount){
     advance(time){T=time;updateBattle()},defend,
     snapshot(){return JSON.stringify({phase,over,party,enemySeq})}
   };`;
-  const startup='updateControls();requestAnimationFrame(frame);';
+  const startup='requestAnimationFrame(frame);';
   assert.equal(script.split(startup).length,2,'expected one game startup');
   const api=new Script(script.replace(startup,expose)).runInNewContext({document,window:{addEventListener(){}},atob:s=>Buffer.from(s,'base64').toString('binary')});
   api.setup(hp,previousEnemyCount);

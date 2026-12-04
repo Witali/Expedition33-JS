@@ -1,0 +1,8 @@
+{
+  "reference": "7b8caba",
+  "description": "Isolated 60-second verse/chorus schedule before removing the duplicate final chord row.",
+  "music": {
+    "operations": 4350,
+    "sha256": "5d2ea9cc489dd5fe7060e6335876546eefdb3182ffe65b65a49da6029cf0f5db"
+  }
+}

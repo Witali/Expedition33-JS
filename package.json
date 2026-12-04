@@ -6,7 +6,12 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build:compact": "node scripts/build-compact.mjs",
-    "build:full": "node scripts/build-full.mjs"
+    "build:full": "node scripts/build-full.mjs",
+    "build:site": "node scripts/prepare-site.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
+    "check:styles": "node scripts/check-styles.mjs",
+    "check:formulas": "node scripts/check-formulas.mjs",
+    "check:packed": "node scripts/check-packed.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0",

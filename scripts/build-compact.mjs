@@ -8,11 +8,13 @@ import { Script } from 'node:vm';
 import { minify } from 'terser';
 import { Packer } from 'roadroller';
 import { parse } from 'acorn';
+import { consolidateStyles } from './styles.mjs';
+import { minifyGameBody, standalonePage } from './markup.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const limit = 13 * 1024;
 const source = await fs.readFile(path.join(root, 'detailed/index.html'), 'utf8');
-const css = await fs.readFile(path.join(root, 'scripts/compact.css'), 'utf8');
+const css = consolidateStyles([...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n'));
 const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected one inline game script.');
 let body = source.match(/<body>([\s\S]*?)<script>/)?.[1];
@@ -40,12 +42,9 @@ let compactScript = '(()=>{' + statements.map(node => {
   const code = original.slice(node.start, node.end);
   if (node.type === 'FunctionDeclaration') {
     if (overrides.has(node.id.name)) { replaced.add(node.id.name); return overrides.get(node.id.name); }
-    if (['stopTrack', 'syncTrackPlayback', 'setTrackLabel'].includes(node.id.name)) return '';
   }
   if (node.type === 'VariableDeclaration' && node.declarations.some(d => d.id.name === 'audio')) return audioVariables;
   if (node.type === 'ForStatement' && /(?:petals|flowers)\.push\(/.test(code)) return '';
-  if (/^(?:trackBtn|trackInput)(?:=|\.)/.test(code)) return '';
-  if (code.startsWith('sb.onclick=')) return "sb.onclick=()=>{soundOn=!soundOn;sb.textContent=soundOn?'♫ EVERY STEP':'♫ SOUND: OFF';if(soundOn)initAudio()};";
   return code;
 }).join('\n') + '})();';
 if (replaced.size !== overrides.size) throw new Error('An expected compact override was not applied.');
@@ -75,14 +74,11 @@ function visit(node) {
 visit(parse(compactScript, { ecmaVersion: 'latest' }));
 for (const edit of edits.sort((a, b) => b.start - a.start)) compactScript = compactScript.slice(0, edit.start) + edit.text + compactScript.slice(edit.end);
 
-body = body.replace(/<button\b[^>]*id="music"[\s\S]*?<\/button>/, '')
-  .replace(/<input\b[^>]*id="musicfile"[^>]*>/, '')
-  .replace(/<div class="brand">[\s\S]*?<\/div>/, '')
-  .replace(/<span class="tagline">[\s\S]*?<\/span>/, '')
-  .replace(/(<button data-slot="[0-3]">)[\s\S]*?<\/button>/g, '$1</button>');
+body = body.replace(/<div class="brand">[\s\S]*?<\/div>/, '')
+  .trim();
 
 // Pack markup and CSS together with the game, preserving the same renderer and rules.
-const markup = '<style>' + css.trim() + '</style>' + body.replace(/<!--[\s\S]*?-->/g, '').trim();
+const markup = '<style>' + css.trim() + '</style>' + minifyGameBody(body);
 const payload = 'document.body.innerHTML=' + JSON.stringify(markup) + ';' + compactScript;
 const { code } = await minify(payload, {
   ecma: 2020,
@@ -109,8 +105,7 @@ new Script(packed).runInNewContext({ eval: value => { decoded = value; } }, { ti
 const syntax = js => JSON.stringify(parse(js, { ecmaVersion: 'latest' }), (key, value) => ['start', 'end', 'raw'].includes(key) ? undefined : value);
 if (typeof decoded !== 'string' || syntax(decoded) !== syntax(code)) throw new Error('Packed JavaScript round-trip mismatch.');
 
-const header = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Expedition 33</title><body><script>';
-const page = js => header + js.replace(/<\/script/gi, '<\\/script') + '</script></body></html>';
+const page = standalonePage;
 const dist = path.join(root, 'dist');
 await fs.mkdir(dist, { recursive: true });
 const work = await fs.mkdtemp(path.join(os.tmpdir(), 'exp33-build-'));

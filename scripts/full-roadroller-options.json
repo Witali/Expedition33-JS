@@ -1,10 +1,31 @@
 {
   "maxMemoryMB": 150,
-  "precision": 15,
+  "precision": 14,
   "sse": true,
-  "modelRecipBaseCount": 21,
-  "modelMaxCount": 4,
-  "sparseSelectors": [0, 1, 2, 3, 7, 13, 25, 46, 50, 341, 393, 480],
-  "recipLearningRate": 1380,
-  "pairRecipLearningRate": 460
+  "modelRecipBaseCount": 20,
+  "modelMaxCount": 5,
+  "sparseSelectors": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    13,
+    26,
+    38,
+    161,
+    321,
+    441,
+    452,
+    65539,
+    65543,
+    65549,
+    65567,
+    65663,
+    66047
+  ],
+  "recipLearningRate": 1614,
+  "pairRecipLearningRate": 538,
+  "numAbbreviations": 0,
+  "dynamicModels": 1
 }

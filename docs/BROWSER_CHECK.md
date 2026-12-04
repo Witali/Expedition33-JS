@@ -341,3 +341,326 @@ local soundtrack selection and audible output were not rechecked in this pass.
 The source-level operation baseline and the instrumented Closure/Terser output
 matched exactly for the tested rendering, sword animations and reachable audio
 events. This validates those event sequences, not physical-device sound quality.
+
+## Unified commands and character connections (2026-12-03)
+
+Local-only work on codex/unified-action-ui. The original archives are unchanged.
+The detailed and compact builds share one native command-button interface and
+stylesheet. Desktop commands form a fan beside the active hero; portrait
+screens use a two-column grid and short landscape screens use side rails.
+The Canvas command-card renderer and its separate hit testing were removed.
+
+The user requested corrected neck/hair layering and costume connections for
+Lune and Verso, and more neck overlap behind Maelle's head. Allied head positions
+retain their previous values. Back hair is behind the neck and face; Verso's
+beard is drawn after front hair. Neck geometry overlaps the jaw rather than
+moving the heads. Free sleeve roots are painted before the torso fronts,
+interior shoulder outlines are removed, and shirt/collar panels connect the
+costumes beneath the necks. Checked the visible results in the built-in browser.
+
+Original operation fixtures are retained. A reference adapter restores only
+the explicitly changed head/body functions when comparing the untouched world,
+sword effects and audio against those fixtures. Separate checks cover head
+positions, paint ordering, Maelle's breathing overlap and unchanged Maelle
+head rendering. Later requested cheek/hair corrections for Verso, Lune and Renoir
+are recorded separately in CHARACTER_CHECK.md. The artwork changes are not hidden by refreshing
+the old hashes.
+
+Automated input checks exercise real keyboard/pointer handlers before and after
+Closure compilation: physical KeyF with a Cyrillic key value, Q/W/E skill
+slots for every hero, arrow selection, Enter/Back/Escape, potions, pass, QTE,
+parry, dodge and victory/defeat restart. A compiled regression revealed Closure
+renaming the unquoted Tab lookup key; the key is now protected and tested.
+
+The browser check page passed 75 combinations of three heroes, five UI states
+and five viewports (375×812, 390×844, 844×390, 960×540 and 1280×720). Visible
+command bounding boxes remain within the viewport, at least 44 pixels in both
+dimensions and clear of the tested face regions. Also visually inspected and
+clicked commands in portrait and short landscape layouts. These are simulated
+viewports and touch-handler checks, not physical-phone tests.
+
+Through ordinary built-in-browser controls, opened/closed skills, passed turns
+with Tab, reached Lune, used Healing Light and clicked its QTE boost, used a
+potion, restarted and toggled sound. Selected a generated local WAV and observed
+the track label change. This was not a full victory/defeat playthrough. Native
+fullscreen entry changed the button to WINDOW; the browser released that tab
+before exit could be verified, so fullscreen exit remains unconfirmed in this pass.
+
+Native 42-second Web Audio output was finite and nonzero. Maximum sample
+difference against the original was 4.470348358154297e-8, with RMS difference
+7.942425434133706e-10; repeating the unchanged original produced a maximum
+difference of 2.9802322387695312e-8 and RMS difference 7.893881384719372e-10. All ten synthesis/scheduling
+functions were byte-identical to the baseline, and the exact event oracle also
+passed. No listening or physical-device audio-quality judgment was performed.
+No captured errors or warnings were present in the final source-page smoke check.
+
+The offline adapter ignores realtime resume requests, which are invalid for an
+OfflineAudioContext; its graph and renderer remain native. Packed full-game
+Tab pass, skill open/back and pointer attack were also checked in the browser.
+
+The full ZIP is 14,431 bytes after ECT and still exceeds the target by 1,119.
+The compact ZIP is 13,117 bytes. These updated measurements include Renoir's
+subsequent four-unit head adjustment, visually checked in the built-in browser.
+The nine relevant head/world/audio regression checks passed. The compression
+goal was paused at that checkpoint. No push or deployment was performed.
+
+## External soundtrack removal (2026-12-03)
+
+The user resumed compression work and explicitly requested removing external
+soundtrack loading. Removed its button, file input, object-URL lifecycle,
+HTMLAudioElement playback and scheduler handoff. Built-in score synthesis,
+music/effect quality, mute control, battle rules and rendering remain unchanged.
+The compact builder now shares the sound-toggle handler without an override.
+
+All 19 Node checks passed, including the original exact audio-event baseline,
+compiled keyboard/touch actions and instrument-pruning guards. In the built-in
+browser the 75 layout cases passed. A 42-second native Web Audio render differed
+from the original by at most 4.470348358154297e-8 per sample and RMS
+7.923915603843212e-10; repeating the unchanged reference produced maximum
+4.470348358154297e-8 and RMS 7.66848100734426e-10.
+
+Checked the packed full game: no file inputs, sound off/on, skills/back, F attack
+from the focused canvas and restart. The scene retained the corrected models.
+A captured MutationObserver TypeError had no game source location; neither the
+source nor compiled game contains that API, so its origin remains unconfirmed.
+No listening or physical-device assessment was performed.
+
+Full ZIP: 14,209 bytes after ECT, 222 bytes smaller than the preceding build and
+897 bytes over the target. Compact ZIP: 13,113 bytes. The goal remains active;
+all other preservation requirements still apply. Nothing was pushed or published.
+
+The subsequent packing-only checkpoint is 14,090 bytes after ECT (778 over the
+target). JavaScript AST and ZIP-extraction round trips pass; the compiled game
+itself is unchanged. Opened that packed build in the built-in browser and
+verified the scene, physical Tab pass and restart.
+
+## Responsive stylesheet consolidation (2026-12-03)
+
+Scoped the fan/skill positioning rules to desktop landscape instead of
+resetting them in both mobile layouts. Removed only always-hidden markup and
+initial command labels overwritten before the first animation frame. The game
+JavaScript is byte-identical to the preceding source revision.
+
+The native browser comparison passed 105 actor/state/viewport combinations
+with zero differences in visible element bounds (tolerance 0.001 CSS pixel)
+and exact agreement for the sampled fonts, colors, backgrounds, clip paths,
+padding, border and opacity values. Both inputs use the actual consolidated
+styles. Cases include 375×812, 390×844, 844×390, 960×500, 960×501, 960×540 and
+1280×720. The checked generator is available as npm run check:styles.
+
+Full ZIP after ECT: 13,997 bytes, still 685 over budget. Compact ZIP: 13,078 bytes.
+No scene, model geometry, color precision or synthesis changes were made.
+
+## Shared gradient and command dispatch (2026-12-03)
+
+All 19 Node checks pass with the shared gradient helper and keyboard dispatch.
+Source and compiled command checks now also cover ignored key repeats for
+main actions, skills, QTE and restart, and retained repeats for enemy defense.
+The original Canvas and audio-event fixtures remain unchanged.
+
+The built-in browser passed the 75 actor/state/viewport layout cases and a
+42-second native audio comparison: maximum sample difference
+2.9802322387695312e-8, RMS 7.795839010491384e-10. Repeating the unchanged
+reference gave the same maximum and RMS 7.786400824719414e-10.
+
+Checked the packed game using actual controls: physical E opens skills,
+Backspace returns, F attacks, Tab passes, restart resets the battle, and the
+sound button switches off/on. Fullscreen entry and exit both changed the button
+label as expected. At 390×844, pointer buttons opened/closed skills and used a
+potion. Synthetic touch input remains covered by the Node checks; no physical
+phone or listening assessment was performed. The packed game's captured
+warning/error log was empty during these checks.
+
+Full ZIP: 13,936 bytes after ECT, 624 over budget. Compact ZIP: 13,022 bytes.
+The final helper representation preserves exactly the same drawing operations
+as the browser-checked version. No push or publication was performed.
+
+## Shared initialization and generated HTML (2026-12-03)
+
+All 19 Node checks pass after startup and restart share battle initialization.
+The original rendering/audio fixtures remain unchanged; cold-start checks verify
+all three HP/AP values, initial actor, boss health and potion count.
+
+The native stylesheet comparison covers the actual minified body and processed
+CSS: 105 cases, zero differences under the existing 0.001-pixel tolerance.
+The separate layout/audio page passed its 75 cases and 42-second native render.
+Maximum sample difference was 2.9802322387695312e-8 and RMS
+7.741155946842216e-10; repeat-reference RMS was 7.417022388376647e-10 with
+the same maximum. This is not a listening or physical-phone assessment.
+
+The complete packed game retained UTF-8, en language, standards mode and the
+same viewport metadata despite omitted optional end tags. In-app-browser checks
+covered E skills, Backspace, Tab pass, restart, sound off/on and the potion
+button. The regenerated compact page also opened, entered/left skills and passed
+with Tab; its captured warning/error log was empty. The previously noted
+MutationObserver error recurred when navigating from the iframe check page to
+the full game, without a game source location; its origin remains unconfirmed.
+
+Full ZIP: 13,891 bytes, 579 over the goal. Compact ZIP: 13,003 bytes.
+These changes are local only; no push or publication was performed.
+
+## Shared rectangle drawing and packing search (2026-12-03)
+
+All 20 Node checks pass, including a new pre-refactor operation baseline for
+filled overlays, particles, QTE, notices, both endings and a flashing frame.
+The compiled drawing comparison includes the same additional states. Existing
+rendering and audio fixtures remain unchanged.
+
+The complete packed full game opened in the built-in browser. Actual controls
+opened skills with E, returned with Backspace, used a potion, started an F attack,
+passed with Tab, restarted and switched sound off/on. Visually inspected the
+scene, healing notice and sword trail; this was not a complete victory/defeat
+playthrough. Captured warning/error logs were empty in this fresh game tab.
+
+The separate native browser check passed 75 layout cases and the 42-second
+Web Audio comparison. Maximum sample difference was 3.725290298461914e-8 and
+RMS difference 7.981185967202228e-10. Repeating the unchanged reference produced
+maximum 2.9802322387695312e-8 and RMS 8.017122583008362e-10. Synthetic touch
+handlers remain covered by the Node checks; no physical-phone or listening
+assessment was performed.
+
+Full ZIP: 13,874 bytes, 562 over the goal. Compact ZIP: 13,001 bytes.
+Two full builds produced the same SHA-256 recorded in BUILD.md. Nothing was
+pushed or published; the full-size acceptance criterion remains unmet.
+
+## Indexed decorative formulas (2026-12-03)
+
+Petals, flowers and floating debris now compute the same seeded attributes
+inside their drawing loops. All 20 Node tests pass without changing the
+original fixtures, including exact compiled rendering/audio and keyboard/touch
+behavior. Both builders pass AST decoding and ZIP extraction checks.
+
+The new npm run check:formulas native browser page compares 48 complete frames
+with commit ec42e03: four times, three parallax positions and idle/all three
+hero attack states. A separate unchanged-reference render acts as a control.
+Cold contexts differed by at most 2/255 in the first two frames, including the
+unchanged control. After equal warmup, both comparisons had zero differing
+pixel bytes. An initial test-page version also accidentally scheduled extra
+animation loops; animation scheduling is now disabled only in its test hook.
+
+Diagnostic median scenery times were approximately 0.99 ms before and 0.97 ms
+after in this run, with large scheduling outliers. They do not establish a
+speedup or a physical-phone performance guarantee. Rendering, object counts,
+model geometry and color precision are unchanged; audio code is untouched.
+
+Full ZIP is 13,803 bytes, 491 over the goal. A temporary compact regeneration
+measured 12,973 bytes, but the user subsequently requested retaining compact as
+history. Its committed 13,001-byte snapshot is preserved without this update.
+These changes remain local and unpublished.
+
+## AP alignment (2026-12-03)
+
+The user requested aligning action-point diamonds with the HP-value row and the
+health bar's right edge. All three hero panels share the same alignment helper.
+Visually checked the actual packed full game in the built-in browser. The row
+ends at the bar edge for all heroes; counts through the nine-AP cap are covered
+by the new bounds check. All 21 Node tests pass.
+
+Original world fixtures are unchanged. A narrow adapter restores only the
+requested AP placement when comparing the rest of the HUD/world against old
+fixtures; the native formula checker uses the same explicitly scoped adapter.
+Full ZIP is now 13,823 bytes, 511 over the goal. Compact remains frozen.
+
+## Website download button (2026-12-03)
+
+Added a download link immediately left of music. In the built-in browser its
+28×28 bounds share the music button's top edge and sit to its left. Clicking it
+completed a native ZIP download. The fresh page's captured warning/error log was
+empty. The reviewed archive is 13,823 bytes and contains only index.html; ZIP
+extraction and packed-script decoding passed, with no sensitive-data findings.
+
+The link is a website transport control and is excluded from the standalone
+game ZIP, whose hash remains unchanged. A build manifest binds the download to
+its source and HTML; site preparation rejected both a stale source record and
+an altered ZIP record, then accepted the restored correct pair. The future
+Pages workflow stages that checked pair and the historical compact snapshot.
+No push, workflow dispatch or publication was performed.
+
+The user then requested centering the three header icons. They now share
+28×28 buttons, zero padding, centered flex alignment, 16-pixel icons and a
+16-pixel line height. Native computed styles and a screenshot confirmed the
+alignment, including after switching sound off/on. Rebuilt and reviewed the
+download artifact: full ZIP is 13,847 bytes, 535 over the goal. The extra header
+styling is retained as requested; compact is unchanged.
+
+## Full-only private symbol packing (2026-12-04)
+
+All 22 Node checks pass, including physical keyboard/touch actions after full
+compilation and symbol packing, exact Canvas/audio operations and public-key/
+platform-selector guards. Only private state/DOM names are normalized by test
+adapters; the game is not given those expanded names at runtime. Original
+rendering/audio fixtures are unchanged.
+
+The native packed check compares real source and compiled DOM/CSS: 105 layout
+cases had zero differences and 48 warmed complete frames had zero differing
+pixel bytes. The repeated-source pixel control also matched exactly. It uses
+numeric case arguments instead of exposing private state names to its host.
+
+Full ZIP: 13,741 bytes, 429 over the goal. Repeated maintained builds produced
+the same ZIP hash recorded in BUILD.md. Download and site-preparation hashes
+match, the archive contains only index.html, and its decoded payload review
+found no sensitive data. Compact remains frozen; nothing was pushed or published.
+
+The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
+compiled physical-key handlers, with matching button labels. The checks also
+cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the
+existing touch-dodge check. Both relevant action tests pass; bindings were not
+changed.
+
+## Duplicate chord and pointer cleanup (2026-12-04)
+
+All 23 Node checks pass. A separately captured, isolated 60-second score from
+7b8caba covers every chord progression entry: all 4,350 audio operations match
+in source and production-compiled code. Pointer X arithmetic is unchanged;
+unused Y calculation and its height constant are removed. The maintained ZIP
+is 13,714 bytes, 402 over the goal. These changes do not lower numeric precision.
+
+The fresh built-in-browser check again passed 105 source/compiled layout cases
+and 48 warmed native frames with zero differences, including the repeated-source
+control. In the actual packed game, keyboard E opened skills, Escape returned,
+screen-button selection launched Fencing Fury, restart restored hero actions,
+keyboard F launched an attack and the sound button toggled off/on. The game's
+captured warning/error log was empty. One attempt to focus body for a key press
+timed out; input succeeded after targeting the visible action button.
+
+The separate native audio/layout page passed all 75 combinations and its
+42-second Web Audio render: maximum sample difference was 3.7253e-8 and RMS
+difference 7.7245e-10 against the old reference. A repeated old-reference render
+varied by 2.9802e-8 maximum / 7.9762e-10 RMS, below the existing thresholds.
+This validates synthesis numerically, not physical-speaker listening quality.
+The check page also logged a MutationObserver observe error without a URL;
+no project source uses MutationObserver, and the check's pass results completed.
+Physical-phone touch behavior was not measured; simulated touch handlers pass
+the Node command checks and browser layouts meet their touch-size assertions.
+
+## Full-feature 13 KiB milestone (2026-12-04)
+
+The complete standalone archive is 13,312 bytes. Two strict builds produced
+ZIP SHA-256 55ad52d4005be5f3aae41b3b58d8458fb298273602d514bee8be98a64bf1f8d1.
+All 26 Node checks passed. The build verified the full decoded JavaScript AST
+and byte-for-byte ZIP extraction. The reviewed download contains only index.html
+and has no sensitive-data findings. Source, original archives and frozen compact
+snapshot are unchanged by this final packaging step.
+
+Opened the actual final packed HTML in the built-in browser. Keyboard E opened
+skills; Escape from a visible button returned; screen buttons opened the menu
+and launched Fencing Fury. The boss fell to 329/360 HP and enemy attacks advanced
+the battle. Potion, Tab pass, restart, keyboard F attack and music off/on worked.
+The actual game's captured warning/error log was empty. Focusing body for Escape
+again timed out in the automation; targeting the visible Back button succeeded.
+
+The fresh native comparison passed all 105 source/compiled layouts and all 48
+warmed complete frames with zero differences; its repeated-source control also
+matched. The native audio/layout page passed all 75 combinations, including
+375x812 and 844x390 embedded frames. A requested top-level viewport override did
+not change the observed game viewport (956x966), so only the embedded-frame checks
+prove the specified small layouts. The temporary override was reset.
+
+The fresh 42-second Web Audio comparison had maximum sample difference
+2.9802322387695312e-8 and RMS difference 8.057608391994449e-10. The repeated old
+reference varied by 3.725290298461914e-8 maximum / 7.953442814976092e-10 RMS.
+Both are below the existing thresholds; the 60-second event schedule remains
+exact in Node. Physical-phone memory, touch hardware and speaker listening were
+not measured. Simulated touch events, real browser pointer buttons, native
+layouts and synthesized samples were checked. Prediction/count tables during
+unpacking are approximately 120 MB. There was no push, upload or deployment.
