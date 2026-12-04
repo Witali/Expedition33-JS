@@ -614,3 +614,21 @@ All 23 Node checks pass. A separately captured, isolated 60-second score from
 in source and production-compiled code. Pointer X arithmetic is unchanged;
 unused Y calculation and its height constant are removed. The maintained ZIP
 is 13,714 bytes, 402 over the goal. These changes do not lower numeric precision.
+
+The fresh built-in-browser check again passed 105 source/compiled layout cases
+and 48 warmed native frames with zero differences, including the repeated-source
+control. In the actual packed game, keyboard E opened skills, Escape returned,
+screen-button selection launched Fencing Fury, restart restored hero actions,
+keyboard F launched an attack and the sound button toggled off/on. The game's
+captured warning/error log was empty. One attempt to focus body for a key press
+timed out; input succeeded after targeting the visible action button.
+
+The separate native audio/layout page passed all 75 combinations and its
+42-second Web Audio render: maximum sample difference was 3.7253e-8 and RMS
+difference 7.7245e-10 against the old reference. A repeated old-reference render
+varied by 2.9802e-8 maximum / 7.9762e-10 RMS, below the existing thresholds.
+This validates synthesis numerically, not physical-speaker listening quality.
+The check page also logged a MutationObserver observe error without a URL;
+no project source uses MutationObserver, and the check's pass results completed.
+Physical-phone touch behavior was not measured; simulated touch handlers pass
+the Node command checks and browser layouts meet their touch-size assertions.

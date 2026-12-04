@@ -358,6 +358,13 @@ and audio constants are retained. Seven reversible color predictors and eight
 integer/color reconstruction variants were also larger: their best full ZIPs
 were 13,769 and 13,894 bytes against 13,714. No precision was reduced.
 
+Fourteen additional exact-coordinate variants kept ordinary numeric arrays:
+eight used per-axis deltas and six shifted the local Y origin. Their best ZIPs
+were 13,766 and 13,786 bytes respectively, so both remain excluded. Numeric
+private-state experiments saved at most eight bytes while adding state/class
+conversion rules; that complexity was not adopted. The maintained ZIP is still
+13,714 bytes. These measurements do not rule out other lossless formats.
+
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
 Git history. It exercises 75 actor/state/viewport combinations and compares
