@@ -606,3 +606,11 @@ compiled physical-key handlers, with matching button labels. The checks also
 cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the
 existing touch-dodge check. Both relevant action tests pass; bindings were not
 changed.
+
+## Duplicate chord and pointer cleanup (2026-12-04)
+
+All 23 Node checks pass. A separately captured, isolated 60-second score from
+7b8caba covers every chord progression entry: all 4,350 audio operations match
+in source and production-compiled code. Pointer X arithmetic is unchanged;
+unused Y calculation and its height constant are removed. The maintained ZIP
+is 13,714 bytes, 402 over the goal. These changes do not lower numeric precision.

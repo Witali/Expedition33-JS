@@ -38,7 +38,7 @@ context-dependent Q/W/E skill slots and E parry / Q dodge.
 ## Active version and historical compact snapshot
 
 Development and the **13,312-byte full-ZIP goal** now apply to the detailed
-version. Its current complete ZIP is **13,741 bytes**, still 429 over the goal.
+version. Its current complete ZIP is **13,714 bytes**, still 402 over the goal.
 This target preserves its full scenery, character detail and synthesized sound.
 
 At the user's request, compact/index.html is frozen as a historical snapshot

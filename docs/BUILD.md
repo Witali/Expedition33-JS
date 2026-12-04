@@ -147,7 +147,7 @@ The download control is excluded from the standalone game's body. It is a
 website transport control; the downloaded archive contains only index.html and
 does not recursively embed or require another ZIP. Its gameplay is self-contained
 and opens locally. On the website the ZIP is a companion static download.
-The current archive is 13,741 bytes, still 429 over the full-size goal; the
+The current archive is 13,714 bytes, still 402 over the full-size goal; the
 download button does not claim that the goal has been reached. Compact stays frozen.
 
 ## Preserved rendering and synthesis
@@ -187,12 +187,12 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,741 ZIP bytes** with ECT, down from
-15,391. It still needs a 429-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 13,941 bytes; packed HTML is 18,302 bytes, compiled
-JavaScript 41,799 bytes and consolidated CSS 3,646 bytes before symbol packing.
+The complete full build now measures **13,714 ZIP bytes** with ECT, down from
+15,391. It still needs a 402-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 13,931 bytes; packed HTML is 18,274 bytes, compiled
+JavaScript 41,749 bytes and consolidated CSS 3,646 bytes before symbol packing.
 Full ZIP SHA-256:
-fb73e9117555ae8203194951f7bc7e8b3169fc37565ad28e99811377cd55ec0b
+4b5f1df3aebf92a9224ae9e448a9ffa98652184908080e6a2785bc0d9c8a3743
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -335,6 +335,28 @@ palette references and optional translate/scale/rotate/mirror instructions.
 Their best complete ZIP was 14,292 bytes, versus 13,741 without that interpreter.
 All checked drawing/audio traces matched, but the ZIP grew even when raw
 JavaScript became shorter. Those bytecode variants remain excluded.
+
+The repeated final chord now references the identical first chord. Pointer
+parallax computes only its consumed X coordinate, retaining arithmetic order.
+Together these save 27 more ZIP bytes. The isolated 60-second verse/chorus
+baseline was captured from commit 7b8caba before chord deduplication; all 4,350
+audio operations retain its hash in source and production-compiled code. All
+23 Node checks pass, and the old rendering/audio baselines are unchanged.
+
+A full tracked-file audit confirms that detailed/index.html is the runtime
+input; tests, documentation, original archives and compact history are excluded
+from the standalone ZIP. Temporary subsystem-removal probes attribute about
+3,301 ZIP bytes to character drawing, 2,347 to battle logic, 1,991 to the
+interface, 1,291 to scenery and 1,272 to synthesis. Zeroing color literals or
+static point data gives marginal deltas of 1,422 and 1,264 bytes respectively.
+These estimates overlap and are not additive or behavior-preserving savings;
+none of the removal/zeroing variants is adopted.
+
+Of 492 fractional source literals, only the decoration seed 43758.5453 exceeds
+six characters. Rounding it changes generated scenery. Existing short geometry
+and audio constants are retained. Seven reversible color predictors and eight
+integer/color reconstruction variants were also larger: their best full ZIPs
+were 13,769 and 13,894 bytes against 13,714. No precision was reduced.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local
