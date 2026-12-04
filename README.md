@@ -42,7 +42,7 @@ version. Its complete ZIP is **13,312 bytes**, exactly at the limit, preserving
 its full scenery, character detail and synthesized sound. There is no remaining
 ZIP budget. The structural-context decoder uses about 120 MB of prediction/count
 tables while unpacking; physical-phone memory/performance has not been measured.
-This milestone is local and has not been pushed or deployed.
+The website's download button serves this complete standalone archive.
 
 At the user's request, compact/index.html is frozen as a historical snapshot
 from commit ec42e03, with its simpler scenery/sound and smaller color palette.

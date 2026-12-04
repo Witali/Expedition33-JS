@@ -83,8 +83,8 @@ See BROWSER_CHECK.md for observed gameplay results and remaining test limits.
 
 The separate full build preserves the detailed scenery, exact geometry and
 palette, all current synthesis layers and responsive
-controls. Its local standalone ZIP now meets the **13,312-byte limit**; the
-published HTML variants have not been updated by this local milestone.
+controls. Its standalone ZIP now meets the **13,312-byte limit**. The website
+workflow stages the detailed page, historical compact page and reviewed ZIP.
 
 Historical comparisons were measured on 2026-12-02 with the pinned build
 dependencies, Java 25, 7-Zip and ECT 0.9.5; current rows are from 2026-12-04:
@@ -149,8 +149,8 @@ website transport control; the downloaded archive contains only index.html and
 does not recursively embed or require another ZIP. Its gameplay is self-contained
 and opens locally. On the website the ZIP is a companion static download.
 The current archive is exactly 13,312 bytes and meets the full-size goal with
-zero bytes to spare. Compact stays frozen. The reviewed download and source pair
-are local; no publication is performed by these commands.
+zero bytes to spare. Compact stays frozen. These preparation commands do not
+publish; the main-branch Pages workflow publishes the reviewed source/ZIP pair.
 
 ## Preserved rendering and synthesis
 
@@ -221,7 +221,8 @@ The formal acceptance target remains the entire standalone ZIP at or below
 13,312 bytes, with all established actions, scene/model detail, full synthesis,
 keyboard/touch input validated. External soundtrack selection was explicitly
 removed from the acceptance scope by the user on 2026-12-03. The current
-milestone meets that size criterion and has not been pushed or published.
+milestone meets that size criterion. The user subsequently authorized merging
+it into main and updating GitHub Pages on 2026-12-04.
 
 The user resumed the size goal and requested removal of external soundtrack
 loading. The file input, button, object-URL lifecycle, HTMLAudioElement playback

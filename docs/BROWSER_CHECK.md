@@ -664,3 +664,15 @@ exact in Node. Physical-phone memory, touch hardware and speaker listening were
 not measured. Simulated touch events, real browser pointer buttons, native
 layouts and synthesized samples were checked. Prediction/count tables during
 unpacking are approximately 120 MB. There was no push, upload or deployment.
+
+## Main integration for Pages (2026-12-04)
+
+The user subsequently authorized merging the completed branch into main and
+pushing it to update GitHub Pages, including the website download button. Merge
+fc06369 integrates source checkpoint 484c87b without conflicts. All 26 Node
+checks pass on merged main. Site preparation produces only index.html,
+compact/index.html and downloads/expedition33-full.zip; the ZIP remains 13,312
+bytes with the SHA-256 recorded above. The down-arrow link sits left of music
+and points to that standalone archive. The compact snapshot and original
+archives are retained. Outgoing history and embedded archives are reviewed
+separately before the authorized push.
