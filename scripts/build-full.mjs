@@ -8,6 +8,7 @@ import {Packer} from 'roadroller-bc';
 import {parse} from 'acorn';
 import {consolidateStyles} from './styles.mjs';
 import {compileFull} from './full-compile.mjs';
+import {compactGameSymbols} from './pack-symbols.mjs';
 import {optimizeGame} from './optimize-game.mjs';
 import {minifyGameBody,standalonePage} from './markup.mjs';
 
@@ -17,7 +18,7 @@ const css=[...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join(
 const style=consolidateStyles(css);
 const body=minifyGameBody(source.match(/<body>([\s\S]*?)<script>/)[1]);
 const game=optimizeGame(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
-const code=await compileFull(game,'<style>'+style+'</style>'+body);
+const code=compactGameSymbols(await compileFull(game,'<style>'+style+'</style>'+body));
 console.log('Closure output: '+Buffer.byteLength(code)+' bytes.');
 new Script(code);
 const input=code;

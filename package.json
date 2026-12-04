@@ -10,7 +10,8 @@
     "build:site": "node scripts/prepare-site.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:styles": "node scripts/check-styles.mjs",
-    "check:formulas": "node scripts/check-formulas.mjs"
+    "check:formulas": "node scripts/check-formulas.mjs",
+    "check:packed": "node scripts/check-packed.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0",

@@ -147,7 +147,7 @@ The download control is excluded from the standalone game's body. It is a
 website transport control; the downloaded archive contains only index.html and
 does not recursively embed or require another ZIP. Its gameplay is self-contained
 and opens locally. On the website the ZIP is a companion static download.
-The current archive is 13,847 bytes, still 535 over the full-size goal; the
+The current archive is 13,741 bytes, still 429 over the full-size goal; the
 download button does not claim that the goal has been reached. Compact stays frozen.
 
 ## Preserved rendering and synthesis
@@ -187,11 +187,12 @@ https://github.com/lz4/lz4 and https://github.com/LZMA-JS/LZMA-JS .
 
 ## Unified command interface checkpoint (2026-12-03)
 
-The complete full build now measures **13,847 ZIP bytes** with ECT, down from
-15,391. It still needs a 535-byte reduction to satisfy the 13,312-byte goal.
-Its 7-Zip-only size is 14,056 bytes; packed HTML is 18,450 bytes, compiled
-JavaScript 42,721 bytes and consolidated CSS 3,646 bytes. Full ZIP SHA-256:
-559ae3d5802c5a21132983f5b08537629121e0a32913cc8abafbe873b0f4c73c
+The complete full build now measures **13,741 ZIP bytes** with ECT, down from
+15,391. It still needs a 429-byte reduction to satisfy the 13,312-byte goal.
+Its 7-Zip-only size is 13,941 bytes; packed HTML is 18,302 bytes, compiled
+JavaScript 41,799 bytes and consolidated CSS 3,646 bytes before symbol packing.
+Full ZIP SHA-256:
+fb73e9117555ae8203194951f7bc7e8b3169fc37565ad28e99811377cd55ec0b
 
 One set of native HTML buttons owns all battle commands. Desktop commands fan
 out beside the acting hero, skill rows remain parallel, and the same controls
@@ -315,6 +316,25 @@ A shared formula for Maelle/Lune torso contours preserved drawing but increased
 the full ZIP by 48 bytes in isolation, so it remains excluded. Grouped drawing
 records, numeric word contexts, coordinate bit planes and case-run preprocessing
 also failed to improve the complete ZIP and remain local experiments.
+
+Full-only symbol packing now shortens a fixed list of private phase/action
+values, CSS class names and DOM IDs consistently across JavaScript and markup.
+It retains platform selectors/enums, public property keys and displayed text.
+Readable source and the frozen compact snapshot are unchanged. This saves 106
+full-ZIP bytes without adding a runtime interpreter. All 22 Node tests pass,
+including the source/compiled command and exact rendering/audio comparisons.
+Test adapters expand only private IDs/state names at their host boundary.
+
+Run npm run check:packed for a native comparison of actual compiled markup/CSS
+and source: 105 actor/state/viewport layouts and 48 complete Canvas frames,
+with a repeated-source control. All layout and warmed pixel differences were
+zero. The check disables animation scheduling only in its test hook.
+
+Sixteen local drawing-VM variants used four-bit opcodes, exact numeric operands,
+palette references and optional translate/scale/rotate/mirror instructions.
+Their best complete ZIP was 14,292 bytes, versus 13,741 without that interpreter.
+All checked drawing/audio traces matched, but the ZIP grew even when raw
+JavaScript became shorter. Those bytecode variants remain excluded.
 
 Run npm run check:browser to generate dist/checks.html for a local browser
 server. The check requires the recorded a826e16 baseline commit in the local

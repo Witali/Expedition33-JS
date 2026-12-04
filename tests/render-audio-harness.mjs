@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
+import {expandGameId} from '../scripts/pack-symbols.mjs';
 
 export function instrumentGame(html,{includeUnusedInstrument=true,includeCommandMenu=true,includeFills=false}={}){
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -18,7 +19,7 @@ export function instrumentGame(html,{includeUnusedInstrument=true,includeCommand
 
 export function characterize(html,options){return captureProgram(instrumentGame(html,options));}
 
-export function captureProgram(program){
+export function captureProgram(program,{compactSymbols=false}={}){
  const log=[];let nextId=0,seed=1234567;
  const normalize=v=>ArrayBuffer.isView(v)?Array.from(v):v&&typeof v==='object'?v.traceId??v:v;
  const call=(name,args)=>log.push([name,...Array.from(args,normalize)]);
@@ -38,7 +39,7 @@ export function captureProgram(program){
  const canvas={getContext:()=>g,addEventListener(){}};
  const controls=Array.from({length:4},(_,i)=>({dataset:{slot:String(i)},addEventListener(){},classList:{toggle(){}}}));
  const elements=new Map([['screen',canvas]]);
- const document={getElementById(id){if(!elements.has(id))elements.set(id,{});return elements.get(id);},querySelector:()=>({style:{}}),querySelectorAll:()=>controls,addEventListener(){}};
+ const document={getElementById(id){if(compactSymbols)id=expandGameId(id);if(!elements.has(id))elements.set(id,{});return elements.get(id);},querySelector:()=>({style:{}}),querySelectorAll:()=>controls,addEventListener(){}};
  class AudioContext{
   constructor(){this.currentTime=.25;this.sampleRate=64;this.state='running';this.destination=resource('destination');}
   createGain(){const n=resource('gain');n.gain=resource('param');return n;}

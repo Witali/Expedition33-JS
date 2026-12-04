@@ -583,6 +583,24 @@ alignment, including after switching sound off/on. Rebuilt and reviewed the
 download artifact: full ZIP is 13,847 bytes, 535 over the goal. The extra header
 styling is retained as requested; compact is unchanged.
 
+## Full-only private symbol packing (2026-12-04)
+
+All 22 Node checks pass, including physical keyboard/touch actions after full
+compilation and symbol packing, exact Canvas/audio operations and public-key/
+platform-selector guards. Only private state/DOM names are normalized by test
+adapters; the game is not given those expanded names at runtime. Original
+rendering/audio fixtures are unchanged.
+
+The native packed check compares real source and compiled DOM/CSS: 105 layout
+cases had zero differences and 48 warmed complete frames had zero differing
+pixel bytes. The repeated-source pixel control also matched exactly. It uses
+numeric case arguments instead of exposing private state names to its host.
+
+Full ZIP: 13,741 bytes, 429 over the goal. Repeated maintained builds produced
+the same ZIP hash recorded in BUILD.md. Download and site-preparation hashes
+match, the archive contains only index.html, and its decoded payload review
+found no sensitive data. Compact remains frozen; nothing was pushed or published.
+
 The subsequent Q/E audit confirmed E parry and Q dodge in both the source and
 compiled physical-key handlers, with matching button labels. The checks also
 cover Cyrillic key values while using physical KeyE/KeyQ codes, and retain the

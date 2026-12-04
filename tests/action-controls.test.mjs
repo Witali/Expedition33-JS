@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 import {compileFull} from '../scripts/full-compile.mjs';
+import {compactGameSymbols,gameSymbols,expandGameSymbol,expandGameId} from '../scripts/pack-symbols.mjs';
 
 const source=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const hooks=`soundOn=false;updateControls();globalThis['actionsTest']={
@@ -12,14 +13,15 @@ const hooks=`soundOn=false;updateControls();globalThis['actionsTest']={
  'state'(){return JSON.stringify({'phase':phase,'over':over,'actor':actor,'selected':selectedSkill,'boss':boss,'ap':party.map(p=>p.ap),'hp':party.map(p=>p.hp),'potions':itemCount,'hitAt':getImpact()?.at,'defended':getImpact()?.defended,'attackType':attack?.type})}
 };`;
 const program=source.replace('requestAnimationFrame(frame);',hooks);
-function controller(code){
+function controller(code,compactSymbols=false){
  const element=(slot='')=>({dataset:{slot},style:{},events:{},getContext:()=>({}),addEventListener(name,fn){this.events[name]=fn;},classList:{toggle(){}}});
  const buttons=Array.from({length:4},(_,i)=>element(String(i))),panel=element(),hint=element(),elements=new Map(),keys={};
- const document={getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},querySelector:s=>s==='.controls'?panel:hint,querySelectorAll:()=>buttons,addEventListener(){}};
+ const document={getElementById(id){if(compactSymbols)id=expandGameId(id);if(!elements.has(id))elements.set(id,element());return elements.get(id);},querySelector:s=>s===(compactSymbols?'.'+gameSymbols.controls:'.controls')?panel:hint,querySelectorAll:()=>buttons,addEventListener(){}};
  const math=Object.create(Math);math.random=()=>.5;
  const runtime={document,window:{addEventListener(name,fn){keys[name]=fn;}},Math:math,atob:s=>Buffer.from(s,'base64').toString('binary')};
  new Script(code).runInNewContext(runtime);const api=runtime.actionsTest;
- return {...api,buttons,panel,hint,state:()=>JSON.parse(api.state()),key(key,code,repeat=false){keys.keydown({key,code,repeat,preventDefault(){}});},tap(slot){const b=buttons[slot];assert.ok(!b.disabled&&!b.hidden,'touch target must be enabled and visible');b.events.pointerdown({pointerType:'touch',preventDefault(){}});}};
+ const visiblePanel=compactSymbols?{get className(){return panel.className.split(' ').map(expandGameSymbol).join(' ');}}:panel;
+ return {...api,buttons,panel:visiblePanel,hint,finish(result){api.finish(compactSymbols?gameSymbols[result]:result);},state(){const state=JSON.parse(api.state());if(compactSymbols)for(const field of ['phase','over','defended','attackType'])state[field]=expandGameSymbol(state[field]);return state;},key(key,code,repeat=false){keys.keydown({key,code,repeat,preventDefault(){}});},tap(slot){const b=buttons[slot];assert.ok(!b.disabled&&!b.hidden,'touch target must be enabled and visible');b.events.pointerdown({pointerType:'touch',preventDefault(){}});}};
 }
 
 function keyboardAndTouch(g){
@@ -48,4 +50,4 @@ function keyboardAndTouch(g){
 }
 
 test('native buttons and physical keyboard bindings preserve battle, skill, QTE and restart actions',()=>keyboardAndTouch(controller(program)));
-test('compiled full game retains keyboard and touch command behavior',async()=>keyboardAndTouch(controller(await compileFull(program))));
+test('compiled full game retains keyboard and touch command behavior',async()=>keyboardAndTouch(controller(compactGameSymbols(await compileFull(program)),true)));

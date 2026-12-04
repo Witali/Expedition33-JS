@@ -5,6 +5,7 @@ import {characterize,instrumentGame,captureProgram} from './render-audio-harness
 import {optimizeGame} from '../scripts/optimize-game.mjs';
 import {compileFull} from '../scripts/full-compile.mjs';
 import {Script} from 'node:vm';
+import {compactGameSymbols} from '../scripts/pack-symbols.mjs';
 
 test('unreachable instrument pruning preserves reachable rendering and sound',()=>{
  const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
@@ -18,8 +19,8 @@ test('Closure and Terser preserve reachable Canvas and audio operations',async()
  const html=readFileSync(new URL('../detailed/index.html',import.meta.url),'utf8');
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const optimized=html.replace(script,()=>optimizeGame(script));
- const code=await compileFull(instrumentGame(optimized,{includeUnusedInstrument:false,includeFills:true}));
- assert.deepEqual(captureProgram(code),characterize(html,{includeUnusedInstrument:false,includeFills:true}));
+ const code=compactGameSymbols(await compileFull(instrumentGame(optimized,{includeUnusedInstrument:false,includeFills:true})));
+ assert.deepEqual(captureProgram(code,{compactSymbols:true}),characterize(html,{includeUnusedInstrument:false,includeFills:true}));
 });
 
 test('instrument pruning stops when a call uses the bowed branch or a dynamic timbre',()=>{
